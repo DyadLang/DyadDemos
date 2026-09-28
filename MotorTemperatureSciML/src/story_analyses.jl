@@ -89,7 +89,9 @@ end
 
 """
     build_experiment(sys; tspan = (0.0, <profile end>), name,
-                     overrides = (), abstol = 1e-6, reltol = 1e-6)
+                     overrides = (), abstol = 1e-6, reltol = 1e-6,
+                     prob_kwargs = (; fully_determined = true, optimize = :aggressive),
+                     kwargs...)
 
 DMO `Experiment` fitting the model's normalized temperature states to the
 measurements the harness carries in its `interp_meas` interpolator, over
@@ -100,10 +102,16 @@ disagree.
 The initial state is warm-started from the first measured sample, as the
 PyTorch reference does: the model default `T_init = 0.15` (30 C) is 5-12 C off
 the data, a bias the networks would otherwise have to absorb. `overrides`
-(pairs) are appended to those initial-state overrides.
+(pairs) are appended to those initial-state overrides. Other keywords (e.g.
+`sensealg`) are passed on to `Experiment`.
 """
 function build_experiment(sys; tspan = nothing, name,
-        overrides = (), abstol = 1e-6, reltol = 1e-6)
+        overrides = (), abstol = 1e-6, reltol = 1e-6,
+        # `optimize = :aggressive` enables the DyadCompilerPasses codegen
+        # rewrites (static arrays for the small NN input literals, fused
+        # matmuls) -- roughly 2x faster gradients on this model.
+        prob_kwargs = (; fully_determined = true, optimize = :aggressive),
+        kwargs...)
     (; t, meas) = profile_data(sys)
     span = something(tspan, (0.0, t[end]))
     keep = t .<= span[2]
@@ -118,10 +126,8 @@ function build_experiment(sys; tspan = nothing, name,
         # and doesn't scramble AugLag's penalty schedule.
         loss = meansquaredl2loss,
         overrides = all_overrides,
-        # `optimize = :aggressive` enables the DyadCompilerPasses codegen
-        # rewrites (static arrays for the small NN input literals, fused
-        # matmuls) -- roughly 2x faster gradients on this model.
-        prob_kwargs = (; fully_determined = true, optimize = :aggressive))
+        prob_kwargs,
+        kwargs...)
 end
 
 """The `build_experiment` keywords an analysis spec carries."""
