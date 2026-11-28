@@ -185,8 +185,9 @@ compound along the trajectory. `scripts/train_stochastic_ms.jl` instead uses
   augmented Lagrangian outer loop (`OptimizationAuglag.AugLag`); each outer
   iteration updates the multipliers and penalty, and the inner problem is
   minimised by Adam;
-- gradients are ForwardDiff over the mini-batch, with the differentiated
-  parameter buffer restricted to the 537 trained values.
+- derivatives are adjoint solves with Enzyme vector-Jacobian products: the
+  objective gradient over the mini-batch segments, and the constraint
+  vector-Jacobian product over all 96 segments.
 
 ![Stochastic multiple shooting during training](assets/sms_training.gif)
 

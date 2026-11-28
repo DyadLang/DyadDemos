@@ -15,6 +15,10 @@ forcing*: data the model is driven by, never calibrated. The type exists so that
 AD backend can be told, in user code, that nothing reachable from it is differentiable
 (e.g. `EnzymeRules.inactive_type` on the type + `EnzymeRules.inactive` on the call),
 without making that claim about `DataInterpolations` types in general.
+
+The `inactive` rule also drops the derivative with respect to the evaluation point, so
+the interpolator must be evaluated at time only (as `interp_*.u = time` in the test
+harness). Driven by a state, its Enzyme sensitivities would be silently zero.
 """
 struct ForcingInterpolation{I}
     itp::I

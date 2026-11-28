@@ -21,7 +21,7 @@ using Printf
 using SciMLBase: successful_retcode
 using DyadModelOptimizer: compute_residual, calibration_parameters
 using Base.Threads: nthreads
-using ADTypes, ForwardDiff
+using ADTypes
 
 training_paths = output_paths(ARGS; default_dir = joinpath(RUNS_DIR, "training"))
 mkpath(training_paths.out_dir)
@@ -83,7 +83,7 @@ steps_per_epoch = N_SEGMENTS ÷ BATCH_SIZE
 # ── Calibrate ────────────────────────────────────────────────────────────────
 @info "Calibrating…"
 flush(stderr)
-calres = calibrate(invprob, alg; adtype = AutoForwardDiff())
+calres = calibrate(invprob, alg; adtype = AutoEnzyme())
 
 # `Success` means every segment junction closed to within CONTINUITY_TOL_C
 # before OUTER_MAXITERS ran out; `ConvergenceFailure` means it did not.

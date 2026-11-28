@@ -31,7 +31,7 @@ using Statistics: mean
 using LinearAlgebra: norm
 using Printf
 using Base.Threads: nthreads
-using ADTypes, ForwardDiff
+using ADTypes
 using OrdinaryDiffEqTsit5: Tsit5   # build_integrator reconstructs frames segment by segment
 using Serialization: serialize, deserialize
 using CairoMakie
@@ -134,7 +134,7 @@ if isfile(CACHE_PATH) && get(ENV, "FORCE_RETRAIN", "0") != "1"
     @info "Loaded cached snapshots" path = CACHE_PATH n_frames = length(SNAPSHOTS) final_loss = cached.final_loss
 else
     @info "Calibrating for the animation…" julia_threads = nthreads() ANIM_N_SEGMENTS ANIM_BATCH_SIZE ANIM_INNER_EPOCHS ANIM_OUTER_ITERS
-    calres = calibrate(invprob, alg; adtype = AutoForwardDiff())
+    calres = calibrate(invprob, alg; adtype = AutoEnzyme())
     training_retcode = calres.retcode
     push!(SNAPSHOTS, (; iter = STEP_COUNT[], u = collect(calres.original.u),
         loss = float(calres.original.objective), batch = Int[], grad_norm = NaN))
