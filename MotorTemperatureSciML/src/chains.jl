@@ -41,4 +41,15 @@ function power_loss_chain()
     )
 end
 
-scaled_kaiming(scale) = (rng, a...) -> scale * Lux.kaiming_uniform(rng, a...)
+"""
+    scaled_kaiming(scale)
+
+`scale * kaiming_uniform` as a weight initializer. The scale is a type parameter, not a
+captured value: the initializer is stored in the `Dense` layer, and a `Float64` field there
+makes Enzyme walk the whole chain (it sits in the model's parameter object) whenever it
+zeroes a parameter shadow, i.e. before every adjoint VJP.
+"""
+scaled_kaiming(scale) = ScaledKaiming{Float64(scale)}()
+
+struct ScaledKaiming{S} end
+(::ScaledKaiming{S})(rng, a...) where {S} = S * Lux.kaiming_uniform(rng, a...)

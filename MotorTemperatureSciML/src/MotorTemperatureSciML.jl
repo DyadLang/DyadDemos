@@ -18,5 +18,6 @@ include("story_plots.jl")
 include("../generated/module.jl")
 # Needs the generated `Models.Tests.TestTNNProfile`.
 include("profiles.jl")
+include("precompile.jl")
 
 end # module MotorTemperatureSciML

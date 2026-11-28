@@ -21,8 +21,7 @@ using DyadModelOptimizer: search_space_names, compute_residual, calibration_para
 using ModelingToolkit: ModelingToolkit, SymbolicT, System
 using OrdinaryDiffEqTsit5: Tsit5
 using OptimizationOptimisers: Adam, Optimisers
-using ADTypes: AutoForwardDiff
-using ForwardDiff: ForwardDiff
+using ADTypes: AutoEnzyme
 using DataFrames: DataFrame, nrow
 using CSV: CSV
 using DyadData: DyadData
@@ -89,7 +88,9 @@ end
 
 """
     build_experiment(sys; tspan = (0.0, <profile end>), name,
-                     overrides = (), abstol = 1e-6, reltol = 1e-6)
+                     overrides = (), abstol = 1e-6, reltol = 1e-6,
+                     prob_kwargs = (; fully_determined = true),
+                     kwargs...)
 
 DMO `Experiment` fitting the model's normalized temperature states to the
 measurements the harness carries in its `interp_meas` interpolator, over
@@ -100,10 +101,19 @@ disagree.
 The initial state is warm-started from the first measured sample, as the
 PyTorch reference does: the model default `T_init = 0.15` (30 C) is 5-12 C off
 the data, a bias the networks would otherwise have to absorb. `overrides`
-(pairs) are appended to those initial-state overrides.
+(pairs) are appended to those initial-state overrides. Other keywords (e.g.
+`sensealg`) are passed on to `Experiment`.
 """
 function build_experiment(sys; tspan = nothing, name,
-        overrides = (), abstol = 1e-6, reltol = 1e-6)
+        overrides = (), abstol = 1e-6, reltol = 1e-6,
+        # No `optimize` level. `:aggressive` turns small array literals such as the
+        # NN inputs into static arrays; LuxLib runs the first Dense layer on those
+        # as a generic matmul, and Enzyme's reverse pass through it is slower,
+        # especially with more than one Julia thread, when Enzyme compiles its
+        # shadow updates as atomic operations. The `:basic` rewrites find nothing
+        # to rewrite in this model.
+        prob_kwargs = (; fully_determined = true),
+        kwargs...)
     (; t, meas) = profile_data(sys)
     span = something(tspan, (0.0, t[end]))
     keep = t .<= span[2]
@@ -118,10 +128,8 @@ function build_experiment(sys; tspan = nothing, name,
         # and doesn't scramble AugLag's penalty schedule.
         loss = meansquaredl2loss,
         overrides = all_overrides,
-        # `optimize = :aggressive` enables the DyadCompilerPasses codegen
-        # rewrites (static arrays for the small NN input literals, fused
-        # matmuls) -- roughly 2x faster gradients on this model.
-        prob_kwargs = (; fully_determined = true, optimize = :aggressive))
+        prob_kwargs,
+        kwargs...)
 end
 
 """The `build_experiment` keywords an analysis spec carries."""
@@ -565,7 +573,7 @@ function DyadInterface.run_analysis(spec::TNNTrainingAnalysisSpec)
 
     steps_per_epoch = n_seg ÷ spec.batch_size
     @info "TNNTrainingAnalysis: calibrating" n_params = length(search_space_names(invprob)) n_segments = n_seg window_s = spec.window batch_size = spec.batch_size total_adam_steps = spec.outer_maxiters * spec.inner_epochs * steps_per_epoch threads = Threads.nthreads()
-    calres = calibrate(invprob, alg; adtype = AutoForwardDiff())
+    calres = calibrate(invprob, alg; adtype = AutoEnzyme())
     @info "TNNTrainingAnalysis: finished" retcode = calres.retcode elapsed_s = round(calres.elapsed; digits = 1)
 
     # Junction gaps g_k = T_end[k] − T_0[k+1] of the shooting fit, in °C.
