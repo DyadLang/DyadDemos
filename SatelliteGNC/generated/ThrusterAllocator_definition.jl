@@ -181,8 +181,8 @@ with 2 degrees of redundancy.
   ### Equations
   push!(__eqs, t1 ~ 0.083333 * Fx_cmd + 0.125 * Fy_cmd + 0.25 * Fz_cmd + 2.5 * tau_x_cmd - 1.666667 * tau_y_cmd)
   push!(__eqs, t2 ~ 0.083333 * Fx_cmd - 0.125 * Fy_cmd + 0.25 * Fz_cmd - 2.5 * tau_x_cmd - 1.666667 * tau_y_cmd)
-  push!(__eqs, t3 ~ -0.083333 * Fx_cmd + 0.125 * Fy_cmd + 0.25 * Fz_cmd + 2.5 * tau_x_cmd + 1.666667 * tau_y_cmd)
-  push!(__eqs, t4 ~ -0.083333 * Fx_cmd - 0.125 * Fy_cmd + 0.25 * Fz_cmd - 2.5 * tau_x_cmd + 1.666667 * tau_y_cmd)
+  push!(__eqs, t3 ~ -(0.083333 * Fx_cmd) + 0.125 * Fy_cmd + 0.25 * Fz_cmd + 2.5 * tau_x_cmd + 1.666667 * tau_y_cmd)
+  push!(__eqs, t4 ~ -(0.083333 * Fx_cmd) - 0.125 * Fy_cmd + 0.25 * Fz_cmd - 2.5 * tau_x_cmd + 1.666667 * tau_y_cmd)
   push!(__eqs, t5 ~ 0.5 * Fy_cmd + 2.307692 * tau_z_cmd)
   push!(__eqs, t6 ~ 0.5 * Fy_cmd - 2.307692 * tau_z_cmd)
   push!(__eqs, t7 ~ 0.5 * Fx_cmd - 1.538462 * tau_z_cmd)

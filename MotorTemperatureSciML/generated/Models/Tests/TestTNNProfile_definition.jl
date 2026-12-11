@@ -105,20 +105,20 @@ the parameter slot.
 
   ### Components
   # Subcomponent model of type MotorTemperatureSciML.Models.TNNModel
-  model_overrides = __pop_subcomponent_overrides!(__overrides, "model")
-  push!(__systems, @named model = MotorTemperatureSciML.Models.TNNModel(; __overrides = model_overrides))
+  __sub_model_overrides = __pop_subcomponent_overrides!(__overrides, "model")
+  push!(__systems, @named model = MotorTemperatureSciML.Models.TNNModel(; __overrides = __sub_model_overrides))
   # Subcomponent interp_inputs of type MotorTemperatureSciML.FastVectorInterpolation
-  interp_inputs_overrides = __pop_subcomponent_overrides!(__overrides, "interp_inputs")
-  push!(__systems, @named interp_inputs = MotorTemperatureSciML.FastVectorInterpolation(; interpolation_type=BlockComponents.Tables.InterpolationType.LinearInterpolation(), dataset=ds_inputs, extrapolation_type=BlockComponents.Tables.ExtrapolationType.Constant(), n_outputs=10, __symbol_overrides(interp_inputs_overrides)...))
+  __sub_interp_inputs_overrides = __pop_subcomponent_overrides!(__overrides, "interp_inputs")
+  push!(__systems, @named interp_inputs = MotorTemperatureSciML.FastVectorInterpolation(; interpolation_type=BlockComponents.Tables.InterpolationType.LinearInterpolation(), dataset=ds_inputs, extrapolation_type=BlockComponents.Tables.ExtrapolationType.Constant(), n_outputs=10, __symbol_overrides(__sub_interp_inputs_overrides)...))
   # Subcomponent interp_meas of type MotorTemperatureSciML.FastVectorInterpolation
-  interp_meas_overrides = __pop_subcomponent_overrides!(__overrides, "interp_meas")
-  push!(__systems, @named interp_meas = MotorTemperatureSciML.FastVectorInterpolation(; interpolation_type=BlockComponents.Tables.InterpolationType.LinearInterpolation(), dataset=ds_meas, extrapolation_type=BlockComponents.Tables.ExtrapolationType.Constant(), n_outputs=4, __symbol_overrides(interp_meas_overrides)...))
+  __sub_interp_meas_overrides = __pop_subcomponent_overrides!(__overrides, "interp_meas")
+  push!(__systems, @named interp_meas = MotorTemperatureSciML.FastVectorInterpolation(; interpolation_type=BlockComponents.Tables.InterpolationType.LinearInterpolation(), dataset=ds_meas, extrapolation_type=BlockComponents.Tables.ExtrapolationType.Constant(), n_outputs=4, __symbol_overrides(__sub_interp_meas_overrides)...))
   # Subcomponent inputs of type MotorTemperatureSciML.SignalRouting.OperatingConditionsDemux
-  inputs_overrides = __pop_subcomponent_overrides!(__overrides, "inputs")
-  push!(__systems, @named inputs = MotorTemperatureSciML.SignalRouting.OperatingConditionsDemux(; __overrides = inputs_overrides))
+  __sub_inputs_overrides = __pop_subcomponent_overrides!(__overrides, "inputs")
+  push!(__systems, @named inputs = MotorTemperatureSciML.SignalRouting.OperatingConditionsDemux(; __overrides = __sub_inputs_overrides))
   # Subcomponent measurements of type MotorTemperatureSciML.SignalRouting.TemperatureDemux
-  measurements_overrides = __pop_subcomponent_overrides!(__overrides, "measurements")
-  push!(__systems, @named measurements = MotorTemperatureSciML.SignalRouting.TemperatureDemux(; __overrides = measurements_overrides))
+  __sub_measurements_overrides = __pop_subcomponent_overrides!(__overrides, "measurements")
+  push!(__systems, @named measurements = MotorTemperatureSciML.SignalRouting.TemperatureDemux(; __overrides = __sub_measurements_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

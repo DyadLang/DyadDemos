@@ -55,13 +55,13 @@ analysis solves.
 
   ### Components
   # Subcomponent net of type MotorTemperatureSciML.Networks.ConductanceNet
-  net_overrides = __pop_subcomponent_overrides!(__overrides, "net")
-  push!(__systems, @named net = MotorTemperatureSciML.Networks.ConductanceNet(; __overrides = net_overrides))
+  __sub_net_overrides = __pop_subcomponent_overrides!(__overrides, "net")
+  push!(__systems, @named net = MotorTemperatureSciML.Networks.ConductanceNet(; __overrides = __sub_net_overrides))
   # Subcomponent sources of type BlockComponents.Sources.Constant
-  sources_overrides = __pop_subcomponent_overrides!(__overrides, "sources")
+  __sub_sources_overrides = __pop_subcomponent_overrides!(__overrides, "sources")
   sources = System[]
   for i in 1:14
-    push!(sources, BlockComponents.Sources.Constant(; k=ModelingToolkit.default_to_parentscope(0.5), name=Symbol("sources", "⸺", i), __overrides = sources_overrides))
+    push!(sources, BlockComponents.Sources.Constant(; k=ModelingToolkit.default_to_parentscope(0.5), name=Symbol("sources", "⸺", i), __overrides = __sub_sources_overrides))
   end
   append!(__systems, sources)
 

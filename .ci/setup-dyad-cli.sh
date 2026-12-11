@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-expected_version=3.5.1
+expected_version=3.6.0
 install_dir=$(mktemp -d "${RUNNER_TEMP:?}/dyad-cli.XXXXXX")
 
 # The self-hosted runner needs gh credentials with access to dyad-lang,

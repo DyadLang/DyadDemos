@@ -77,8 +77,8 @@ using MotorTemperatureSciML: AbstractTNNFreeRunAnalysisSpec, TNNFreeRunAnalysisS
 
   ### Components
   # Subcomponent model of type MotorTemperatureSciML.Story.TestTNNProfile74
-  model_overrides = __pop_subcomponent_overrides!(__overrides, "model")
-  push!(__systems, @named model = MotorTemperatureSciML.Story.TestTNNProfile74(; __overrides = model_overrides))
+  __sub_model_overrides = __pop_subcomponent_overrides!(__overrides, "model")
+  push!(__systems, @named model = MotorTemperatureSciML.Story.TestTNNProfile74(; __overrides = __sub_model_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

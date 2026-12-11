@@ -1,6 +1,6 @@
 # Dyad 3.5 upgrade validation — FrictionBrakeDemo
 
-Current Julia distribution: **dyad-3.5.0**; Dyad CLI target: **3.5.1**. Commands below use the 3.5.0 Julia channel; recorded results and compiler hashes describe the original RC2 validation and have not been rerun on 3.5.1.
+Historical 3.5 validation record. Recorded versions, commands and results below are preserved; see [the repository README](../../README.md) for the current toolchain. These results do not validate Dyad 3.6.0.
 
 Validated on 2026-10-26 with Dyad **3.5.0-rc2 / Julia 1.13.2**, against the original project on **Dyad 3.4.0 / Julia 1.12.7**. Both use two Julia threads and one precompile task. The original project and generated sources were preserved before editing. Each environment was instantiated in an isolated project copy to avoid concurrent top-level workspace edits; ignored manifests were regenerated and copied back.
 

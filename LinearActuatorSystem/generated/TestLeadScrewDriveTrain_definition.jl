@@ -55,20 +55,20 @@ opposing 15.71 N load force from t = 1 s.
 
   ### Components
   # Subcomponent torque_cmd of type BlockComponents.Sources.Constant
-  torque_cmd_overrides = __pop_subcomponent_overrides!(__overrides, "torque_cmd")
-  push!(__systems, @named torque_cmd = BlockComponents.Sources.Constant(; k=0.005, __overrides = torque_cmd_overrides))
+  __sub_torque_cmd_overrides = __pop_subcomponent_overrides!(__overrides, "torque_cmd")
+  push!(__systems, @named torque_cmd = BlockComponents.Sources.Constant(; k=0.005, __overrides = __sub_torque_cmd_overrides))
   # Subcomponent drive of type RotationalComponents.Sources.TorqueSource
-  drive_overrides = __pop_subcomponent_overrides!(__overrides, "drive")
-  push!(__systems, @named drive = RotationalComponents.Sources.TorqueSource(; __overrides = drive_overrides))
+  __sub_drive_overrides = __pop_subcomponent_overrides!(__overrides, "drive")
+  push!(__systems, @named drive = RotationalComponents.Sources.TorqueSource(; __overrides = __sub_drive_overrides))
   # Subcomponent fixed of type RotationalComponents.Components.Fixed
-  fixed_overrides = __pop_subcomponent_overrides!(__overrides, "fixed")
-  push!(__systems, @named fixed = RotationalComponents.Components.Fixed(; __overrides = fixed_overrides))
+  __sub_fixed_overrides = __pop_subcomponent_overrides!(__overrides, "fixed")
+  push!(__systems, @named fixed = RotationalComponents.Components.Fixed(; __overrides = __sub_fixed_overrides))
   # Subcomponent load_cmd of type BlockComponents.Sources.Step
-  load_cmd_overrides = __pop_subcomponent_overrides!(__overrides, "load_cmd")
-  push!(__systems, @named load_cmd = BlockComponents.Sources.Step(; height=15.70796, start_time=Float64(1.0), __overrides = load_cmd_overrides))
+  __sub_load_cmd_overrides = __pop_subcomponent_overrides!(__overrides, "load_cmd")
+  push!(__systems, @named load_cmd = BlockComponents.Sources.Step(; height=15.70796, start_time=Float64(1.0), __overrides = __sub_load_cmd_overrides))
   # Subcomponent drivetrain of type LinearActuatorSystem.LeadScrewDriveTrain
-  drivetrain_overrides = __pop_subcomponent_overrides!(__overrides, "drivetrain")
-  push!(__systems, @named drivetrain = LinearActuatorSystem.LeadScrewDriveTrain(; gear_ratio=Float64(5.0), lead=0.005, J_screw=0.000001, m_carriage=Float64(10.0), d_guide=Float64(100.0), __overrides = drivetrain_overrides))
+  __sub_drivetrain_overrides = __pop_subcomponent_overrides!(__overrides, "drivetrain")
+  push!(__systems, @named drivetrain = LinearActuatorSystem.LeadScrewDriveTrain(; gear_ratio=Float64(5.0), lead=0.005, J_screw=0.000001, m_carriage=Float64(10.0), d_guide=Float64(100.0), __overrides = __sub_drivetrain_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

@@ -110,47 +110,47 @@ closes the inner (current) loop.
 
   ### Components
   # Subcomponent profile of type LinearActuatorSystem.SpeedProfile
-  profile_overrides = __pop_subcomponent_overrides!(__overrides, "profile")
-  push!(__systems, @named profile = LinearActuatorSystem.SpeedProfile(; n_max=Float64(3000.0), __overrides = profile_overrides))
+  __sub_profile_overrides = __pop_subcomponent_overrides!(__overrides, "profile")
+  push!(__systems, @named profile = LinearActuatorSystem.SpeedProfile(; n_max=Float64(3000.0), __overrides = __sub_profile_overrides))
   # Subcomponent controller of type LinearActuatorSystem.CascadeController
-  controller_overrides = __pop_subcomponent_overrides!(__overrides, "controller")
-  push!(__systems, @named controller = LinearActuatorSystem.CascadeController(; Kp_n=0.0079, Ti_n=0.00625, I_max=Float64(8.0), Kp_i=9.738, Ti_i=0.0002426, V_max=m_max * V_dc, __overrides = controller_overrides))
+  __sub_controller_overrides = __pop_subcomponent_overrides!(__overrides, "controller")
+  push!(__systems, @named controller = LinearActuatorSystem.CascadeController(; Kp_n=0.0079, Ti_n=0.00625, I_max=Float64(8.0), Kp_i=9.738, Ti_i=0.0002426, V_max=m_max * V_dc, __overrides = __sub_controller_overrides))
   # Subcomponent pwm of type LinearActuatorSystem.AveragedPWM
-  pwm_overrides = __pop_subcomponent_overrides!(__overrides, "pwm")
-  push!(__systems, @named pwm = LinearActuatorSystem.AveragedPWM(; V_dc=V_dc, m_max=m_max, f_pwm=Float64(20000.0), __overrides = pwm_overrides))
+  __sub_pwm_overrides = __pop_subcomponent_overrides!(__overrides, "pwm")
+  push!(__systems, @named pwm = LinearActuatorSystem.AveragedPWM(; V_dc=V_dc, m_max=m_max, f_pwm=Float64(20000.0), __overrides = __sub_pwm_overrides))
   # Subcomponent vdc_set of type BlockComponents.Sources.Constant
-  vdc_set_overrides = __pop_subcomponent_overrides!(__overrides, "vdc_set")
-  push!(__systems, @named vdc_set = BlockComponents.Sources.Constant(; k=V_dc, __overrides = vdc_set_overrides))
+  __sub_vdc_set_overrides = __pop_subcomponent_overrides!(__overrides, "vdc_set")
+  push!(__systems, @named vdc_set = BlockComponents.Sources.Constant(; k=V_dc, __overrides = __sub_vdc_set_overrides))
   # Subcomponent supply of type ElectricalComponents.Analog.Sources.VoltageSource
-  supply_overrides = __pop_subcomponent_overrides!(__overrides, "supply")
-  push!(__systems, @named supply = ElectricalComponents.Analog.Sources.VoltageSource(; __overrides = supply_overrides))
+  __sub_supply_overrides = __pop_subcomponent_overrides!(__overrides, "supply")
+  push!(__systems, @named supply = ElectricalComponents.Analog.Sources.VoltageSource(; __overrides = __sub_supply_overrides))
   # Subcomponent gnd_supply of type ElectricalComponents.Analog.Basic.Ground
-  gnd_supply_overrides = __pop_subcomponent_overrides!(__overrides, "gnd_supply")
-  push!(__systems, @named gnd_supply = ElectricalComponents.Analog.Basic.Ground(; __overrides = gnd_supply_overrides))
+  __sub_gnd_supply_overrides = __pop_subcomponent_overrides!(__overrides, "gnd_supply")
+  push!(__systems, @named gnd_supply = ElectricalComponents.Analog.Basic.Ground(; __overrides = __sub_gnd_supply_overrides))
   # Subcomponent gnd_bridge of type ElectricalComponents.Analog.Basic.Ground
-  gnd_bridge_overrides = __pop_subcomponent_overrides!(__overrides, "gnd_bridge")
-  push!(__systems, @named gnd_bridge = ElectricalComponents.Analog.Basic.Ground(; __overrides = gnd_bridge_overrides))
+  __sub_gnd_bridge_overrides = __pop_subcomponent_overrides!(__overrides, "gnd_bridge")
+  push!(__systems, @named gnd_bridge = ElectricalComponents.Analog.Basic.Ground(; __overrides = __sub_gnd_bridge_overrides))
   # Subcomponent bridge of type LinearActuatorSystem.AveragedHBridge
-  bridge_overrides = __pop_subcomponent_overrides!(__overrides, "bridge")
-  push!(__systems, @named bridge = LinearActuatorSystem.AveragedHBridge(; __overrides = bridge_overrides))
+  __sub_bridge_overrides = __pop_subcomponent_overrides!(__overrides, "bridge")
+  push!(__systems, @named bridge = LinearActuatorSystem.AveragedHBridge(; __overrides = __sub_bridge_overrides))
   # Subcomponent current_sensor of type ElectricalComponents.Analog.Sensors.CurrentSensor
-  current_sensor_overrides = __pop_subcomponent_overrides!(__overrides, "current_sensor")
-  push!(__systems, @named current_sensor = ElectricalComponents.Analog.Sensors.CurrentSensor(; __overrides = current_sensor_overrides))
+  __sub_current_sensor_overrides = __pop_subcomponent_overrides!(__overrides, "current_sensor")
+  push!(__systems, @named current_sensor = ElectricalComponents.Analog.Sensors.CurrentSensor(; __overrides = __sub_current_sensor_overrides))
   # Subcomponent motor of type DyadExampleComponents.DCMotor
-  motor_overrides = __pop_subcomponent_overrides!(__overrides, "motor")
-  push!(__systems, @named motor = DyadExampleComponents.DCMotor(; R=R_a, L=L_a, k=k_m, J=J_m, f=f_m, __overrides = motor_overrides))
+  __sub_motor_overrides = __pop_subcomponent_overrides!(__overrides, "motor")
+  push!(__systems, @named motor = DyadExampleComponents.DCMotor(; R=R_a, L=L_a, k=k_m, J=J_m, f=f_m, __overrides = __sub_motor_overrides))
   # Subcomponent fixed_motor of type RotationalComponents.Components.Fixed
-  fixed_motor_overrides = __pop_subcomponent_overrides!(__overrides, "fixed_motor")
-  push!(__systems, @named fixed_motor = RotationalComponents.Components.Fixed(; __overrides = fixed_motor_overrides))
+  __sub_fixed_motor_overrides = __pop_subcomponent_overrides!(__overrides, "fixed_motor")
+  push!(__systems, @named fixed_motor = RotationalComponents.Components.Fixed(; __overrides = __sub_fixed_motor_overrides))
   # Subcomponent hall of type LinearActuatorSystem.HallSpeedSensor
-  hall_overrides = __pop_subcomponent_overrides!(__overrides, "hall")
-  push!(__systems, @named hall = LinearActuatorSystem.HallSpeedSensor(; __overrides = hall_overrides))
+  __sub_hall_overrides = __pop_subcomponent_overrides!(__overrides, "hall")
+  push!(__systems, @named hall = LinearActuatorSystem.HallSpeedSensor(; __overrides = __sub_hall_overrides))
   # Subcomponent drivetrain of type LinearActuatorSystem.LeadScrewDriveTrain
-  drivetrain_overrides = __pop_subcomponent_overrides!(__overrides, "drivetrain")
-  push!(__systems, @named drivetrain = LinearActuatorSystem.LeadScrewDriveTrain(; __overrides = drivetrain_overrides))
+  __sub_drivetrain_overrides = __pop_subcomponent_overrides!(__overrides, "drivetrain")
+  push!(__systems, @named drivetrain = LinearActuatorSystem.LeadScrewDriveTrain(; __overrides = __sub_drivetrain_overrides))
   # Subcomponent load_step of type BlockComponents.Sources.Step
-  load_step_overrides = __pop_subcomponent_overrides!(__overrides, "load_step")
-  push!(__systems, @named load_step = BlockComponents.Sources.Step(; height=F_load, start_time=t_load, __overrides = load_step_overrides))
+  __sub_load_step_overrides = __pop_subcomponent_overrides!(__overrides, "load_step")
+  push!(__systems, @named load_step = BlockComponents.Sources.Step(; height=F_load, start_time=t_load, __overrides = __sub_load_step_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

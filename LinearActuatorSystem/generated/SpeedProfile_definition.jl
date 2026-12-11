@@ -95,26 +95,26 @@ Built as the sum of four ramps.
 
   ### Components
   # Subcomponent ramp_acc_fwd of type BlockComponents.Sources.Ramp
-  ramp_acc_fwd_overrides = __pop_subcomponent_overrides!(__overrides, "ramp_acc_fwd")
-  push!(__systems, @named ramp_acc_fwd = BlockComponents.Sources.Ramp(; start_time=t_start, duration=t_ramp, height=n_max, __overrides = ramp_acc_fwd_overrides))
+  __sub_ramp_acc_fwd_overrides = __pop_subcomponent_overrides!(__overrides, "ramp_acc_fwd")
+  push!(__systems, @named ramp_acc_fwd = BlockComponents.Sources.Ramp(; start_time=t_start, duration=t_ramp, height=n_max, __overrides = __sub_ramp_acc_fwd_overrides))
   # Subcomponent ramp_dec_fwd of type BlockComponents.Sources.Ramp
-  ramp_dec_fwd_overrides = __pop_subcomponent_overrides!(__overrides, "ramp_dec_fwd")
-  push!(__systems, @named ramp_dec_fwd = BlockComponents.Sources.Ramp(; start_time=t_start + t_ramp + t_cruise, duration=t_ramp, height=-n_max, __overrides = ramp_dec_fwd_overrides))
+  __sub_ramp_dec_fwd_overrides = __pop_subcomponent_overrides!(__overrides, "ramp_dec_fwd")
+  push!(__systems, @named ramp_dec_fwd = BlockComponents.Sources.Ramp(; start_time=t_start + t_ramp + t_cruise, duration=t_ramp, height=-n_max, __overrides = __sub_ramp_dec_fwd_overrides))
   # Subcomponent ramp_acc_rev of type BlockComponents.Sources.Ramp
-  ramp_acc_rev_overrides = __pop_subcomponent_overrides!(__overrides, "ramp_acc_rev")
-  push!(__systems, @named ramp_acc_rev = BlockComponents.Sources.Ramp(; start_time=t_start + 2 * t_ramp + t_cruise + t_dwell, duration=t_ramp, height=-n_max, __overrides = ramp_acc_rev_overrides))
+  __sub_ramp_acc_rev_overrides = __pop_subcomponent_overrides!(__overrides, "ramp_acc_rev")
+  push!(__systems, @named ramp_acc_rev = BlockComponents.Sources.Ramp(; start_time=t_start + 2 * t_ramp + t_cruise + t_dwell, duration=t_ramp, height=-n_max, __overrides = __sub_ramp_acc_rev_overrides))
   # Subcomponent ramp_dec_rev of type BlockComponents.Sources.Ramp
-  ramp_dec_rev_overrides = __pop_subcomponent_overrides!(__overrides, "ramp_dec_rev")
-  push!(__systems, @named ramp_dec_rev = BlockComponents.Sources.Ramp(; start_time=t_start + 3 * t_ramp + 2 * t_cruise + t_dwell, duration=t_ramp, height=n_max, __overrides = ramp_dec_rev_overrides))
+  __sub_ramp_dec_rev_overrides = __pop_subcomponent_overrides!(__overrides, "ramp_dec_rev")
+  push!(__systems, @named ramp_dec_rev = BlockComponents.Sources.Ramp(; start_time=t_start + 3 * t_ramp + 2 * t_cruise + t_dwell, duration=t_ramp, height=n_max, __overrides = __sub_ramp_dec_rev_overrides))
   # Subcomponent sum_fwd of type BlockComponents.Math.Add
-  sum_fwd_overrides = __pop_subcomponent_overrides!(__overrides, "sum_fwd")
-  push!(__systems, @named sum_fwd = BlockComponents.Math.Add(; __overrides = sum_fwd_overrides))
+  __sub_sum_fwd_overrides = __pop_subcomponent_overrides!(__overrides, "sum_fwd")
+  push!(__systems, @named sum_fwd = BlockComponents.Math.Add(; __overrides = __sub_sum_fwd_overrides))
   # Subcomponent sum_rev of type BlockComponents.Math.Add
-  sum_rev_overrides = __pop_subcomponent_overrides!(__overrides, "sum_rev")
-  push!(__systems, @named sum_rev = BlockComponents.Math.Add(; __overrides = sum_rev_overrides))
+  __sub_sum_rev_overrides = __pop_subcomponent_overrides!(__overrides, "sum_rev")
+  push!(__systems, @named sum_rev = BlockComponents.Math.Add(; __overrides = __sub_sum_rev_overrides))
   # Subcomponent sum_total of type BlockComponents.Math.Add
-  sum_total_overrides = __pop_subcomponent_overrides!(__overrides, "sum_total")
-  push!(__systems, @named sum_total = BlockComponents.Math.Add(; __overrides = sum_total_overrides))
+  __sub_sum_total_overrides = __pop_subcomponent_overrides!(__overrides, "sum_total")
+  push!(__systems, @named sum_total = BlockComponents.Math.Add(; __overrides = __sub_sum_total_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

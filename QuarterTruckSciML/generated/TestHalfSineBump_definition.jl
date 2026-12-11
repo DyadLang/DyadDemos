@@ -54,8 +54,8 @@ Test harness for HalfSineBump signal in isolation.
 
   ### Components
   # Subcomponent bump of type QuarterTruckSciML.HalfSineBump
-  bump_overrides = __pop_subcomponent_overrides!(__overrides, "bump")
-  push!(__systems, @named bump = QuarterTruckSciML.HalfSineBump(; amplitude=0.05, bump_duration=0.1, start_time=0.1, __overrides = bump_overrides))
+  __sub_bump_overrides = __pop_subcomponent_overrides!(__overrides, "bump")
+  push!(__systems, @named bump = QuarterTruckSciML.HalfSineBump(; amplitude=0.05, bump_duration=0.1, start_time=0.1, __overrides = __sub_bump_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

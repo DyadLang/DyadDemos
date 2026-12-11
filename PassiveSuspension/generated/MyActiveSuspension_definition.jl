@@ -134,32 +134,32 @@
 
   ### Components
   # Subcomponent wheel of type DyadExampleComponents.MassSpringDamper
-  wheel_overrides = __pop_subcomponent_overrides!(__overrides, "wheel")
-  push!(__systems, @named wheel = DyadExampleComponents.MassSpringDamper(; m=wheel_mass, d=wheel_damping, c=wheel_stiffness, g=Float64(-10), theta=pi / 2, __overrides = wheel_overrides))
+  __sub_wheel_overrides = __pop_subcomponent_overrides!(__overrides, "wheel")
+  push!(__systems, @named wheel = DyadExampleComponents.MassSpringDamper(; m=wheel_mass, d=wheel_damping, c=wheel_stiffness, g=Float64(-10), theta=pi / 2, __overrides = __sub_wheel_overrides))
   # Subcomponent car_and_suspension of type DyadExampleComponents.MassSpringDamper
-  car_and_suspension_overrides = __pop_subcomponent_overrides!(__overrides, "car_and_suspension")
-  push!(__systems, @named car_and_suspension = DyadExampleComponents.MassSpringDamper(; m=car_mass, d=suspension_damping, c=suspension_stiffness, g=Float64(-10), theta=pi / 2, __overrides = car_and_suspension_overrides))
+  __sub_car_and_suspension_overrides = __pop_subcomponent_overrides!(__overrides, "car_and_suspension")
+  push!(__systems, @named car_and_suspension = DyadExampleComponents.MassSpringDamper(; m=car_mass, d=suspension_damping, c=suspension_stiffness, g=Float64(-10), theta=pi / 2, __overrides = __sub_car_and_suspension_overrides))
   # Subcomponent seat of type DyadExampleComponents.MassSpringDamper
-  seat_overrides = __pop_subcomponent_overrides!(__overrides, "seat")
-  push!(__systems, @named seat = DyadExampleComponents.MassSpringDamper(; m=human_and_seat_mass, d=seat_damping, c=seat_stiffness, g=Float64(-10), theta=pi / 2, __overrides = seat_overrides))
+  __sub_seat_overrides = __pop_subcomponent_overrides!(__overrides, "seat")
+  push!(__systems, @named seat = DyadExampleComponents.MassSpringDamper(; m=human_and_seat_mass, d=seat_damping, c=seat_stiffness, g=Float64(-10), theta=pi / 2, __overrides = __sub_seat_overrides))
   # Subcomponent road_data of type DyadExampleComponents.RoadData
-  road_data_overrides = __pop_subcomponent_overrides!(__overrides, "road_data")
-  push!(__systems, @named road_data = DyadExampleComponents.RoadData(; __overrides = road_data_overrides))
+  __sub_road_data_overrides = __pop_subcomponent_overrides!(__overrides, "road_data")
+  push!(__systems, @named road_data = DyadExampleComponents.RoadData(; __overrides = __sub_road_data_overrides))
   # Subcomponent road of type DyadExampleComponents.SimplePosition
-  road_overrides = __pop_subcomponent_overrides!(__overrides, "road")
-  push!(__systems, @named road = DyadExampleComponents.SimplePosition(; __overrides = road_overrides))
+  __sub_road_overrides = __pop_subcomponent_overrides!(__overrides, "road")
+  push!(__systems, @named road = DyadExampleComponents.SimplePosition(; __overrides = __sub_road_overrides))
   # Subcomponent force of type TranslationalComponents.Sources.Force
-  force_overrides = __pop_subcomponent_overrides!(__overrides, "force")
-  push!(__systems, @named force = TranslationalComponents.Sources.Force(; __overrides = force_overrides))
+  __sub_force_overrides = __pop_subcomponent_overrides!(__overrides, "force")
+  push!(__systems, @named force = TranslationalComponents.Sources.Force(; __overrides = __sub_force_overrides))
   # Subcomponent pid of type BlockComponents.Continuous.LimPID
-  pid_overrides = __pop_subcomponent_overrides!(__overrides, "pid")
-  push!(__systems, @named pid = BlockComponents.Continuous.LimPID(; k=Kp, Ti=Ti, Td=Td, __overrides = pid_overrides))
+  __sub_pid_overrides = __pop_subcomponent_overrides!(__overrides, "pid")
+  push!(__systems, @named pid = BlockComponents.Continuous.LimPID(; k=Kp, Ti=Ti, Td=Td, __overrides = __sub_pid_overrides))
   # Subcomponent set_point of type BlockComponents.Sources.Constant
-  set_point_overrides = __pop_subcomponent_overrides!(__overrides, "set_point")
-  push!(__systems, @named set_point = BlockComponents.Sources.Constant(; k=1.5, __overrides = set_point_overrides))
+  __sub_set_point_overrides = __pop_subcomponent_overrides!(__overrides, "set_point")
+  push!(__systems, @named set_point = BlockComponents.Sources.Constant(; k=1.5, __overrides = __sub_set_point_overrides))
   # Subcomponent seat_pos of type TranslationalComponents.Sensors.PositionSensor
-  seat_pos_overrides = __pop_subcomponent_overrides!(__overrides, "seat_pos")
-  push!(__systems, @named seat_pos = TranslationalComponents.Sensors.PositionSensor(; __overrides = seat_pos_overrides))
+  __sub_seat_pos_overrides = __pop_subcomponent_overrides!(__overrides, "seat_pos")
+  push!(__systems, @named seat_pos = TranslationalComponents.Sensors.PositionSensor(; __overrides = __sub_seat_pos_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

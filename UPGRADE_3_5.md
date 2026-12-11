@@ -1,5 +1,7 @@
 # Dyad 3.5 upgrade
 
+Historical 3.5 toolchain and validation record. The status statements below describe that upgrade; see [README.md](README.md) for current installation instructions.
+
 The demos use the `dyad-3.5.0` JuliaHub distribution and target the Dyad **3.5.1** CLI.
 There is no newer Julia distribution channel; kernel and editor pins remain at 3.5.0.
 This is a text-only update from the RC2 stack: generated code and manifests

@@ -102,32 +102,32 @@ ground inside the component.
   push!(__systems, @named shaft = __Dyad__Spline())
   push!(__systems, @named carriage = __Dyad__Flange())
   # Subcomponent gearbox of type RotationalComponents.Components.IdealGear
-  gearbox_overrides = __pop_subcomponent_overrides!(__overrides, "gearbox")
-  push!(__systems, @named gearbox = RotationalComponents.Components.IdealGear(; ratio=gear_ratio, __overrides = gearbox_overrides))
+  __sub_gearbox_overrides = __pop_subcomponent_overrides!(__overrides, "gearbox")
+  push!(__systems, @named gearbox = RotationalComponents.Components.IdealGear(; ratio=gear_ratio, __overrides = __sub_gearbox_overrides))
   # Subcomponent screw_inertia of type RotationalComponents.Components.Inertia
-  screw_inertia_overrides = __pop_subcomponent_overrides!(__overrides, "screw_inertia")
-  push!(__systems, @named screw_inertia = RotationalComponents.Components.Inertia(; J=J_screw, __overrides = screw_inertia_overrides))
+  __sub_screw_inertia_overrides = __pop_subcomponent_overrides!(__overrides, "screw_inertia")
+  push!(__systems, @named screw_inertia = RotationalComponents.Components.Inertia(; J=J_screw, __overrides = __sub_screw_inertia_overrides))
   # Subcomponent lead_screw of type TranslationalComponents.Components.IdealGearR2T
-  lead_screw_overrides = __pop_subcomponent_overrides!(__overrides, "lead_screw")
-  push!(__systems, @named lead_screw = TranslationalComponents.Components.IdealGearR2T(; ratio=2 * pi / lead, __overrides = lead_screw_overrides))
+  __sub_lead_screw_overrides = __pop_subcomponent_overrides!(__overrides, "lead_screw")
+  push!(__systems, @named lead_screw = TranslationalComponents.Components.IdealGearR2T(; ratio=2 * pi / lead, __overrides = __sub_lead_screw_overrides))
   # Subcomponent carriage_mass of type TranslationalComponents.Components.Mass
-  carriage_mass_overrides = __pop_subcomponent_overrides!(__overrides, "carriage_mass")
-  push!(__systems, @named carriage_mass = TranslationalComponents.Components.Mass(; m=m_carriage, __overrides = carriage_mass_overrides))
+  __sub_carriage_mass_overrides = __pop_subcomponent_overrides!(__overrides, "carriage_mass")
+  push!(__systems, @named carriage_mass = TranslationalComponents.Components.Mass(; m=m_carriage, __overrides = __sub_carriage_mass_overrides))
   # Subcomponent guide_friction of type TranslationalComponents.Components.Damper
-  guide_friction_overrides = __pop_subcomponent_overrides!(__overrides, "guide_friction")
-  push!(__systems, @named guide_friction = TranslationalComponents.Components.Damper(; d=d_guide, __overrides = guide_friction_overrides))
+  __sub_guide_friction_overrides = __pop_subcomponent_overrides!(__overrides, "guide_friction")
+  push!(__systems, @named guide_friction = TranslationalComponents.Components.Damper(; d=d_guide, __overrides = __sub_guide_friction_overrides))
   # Subcomponent load_force of type TranslationalComponents.Sources.Force
-  load_force_overrides = __pop_subcomponent_overrides!(__overrides, "load_force")
-  push!(__systems, @named load_force = TranslationalComponents.Sources.Force(; __overrides = load_force_overrides))
+  __sub_load_force_overrides = __pop_subcomponent_overrides!(__overrides, "load_force")
+  push!(__systems, @named load_force = TranslationalComponents.Sources.Force(; __overrides = __sub_load_force_overrides))
   # Subcomponent fixed_r of type RotationalComponents.Components.Fixed
-  fixed_r_overrides = __pop_subcomponent_overrides!(__overrides, "fixed_r")
-  push!(__systems, @named fixed_r = RotationalComponents.Components.Fixed(; __overrides = fixed_r_overrides))
+  __sub_fixed_r_overrides = __pop_subcomponent_overrides!(__overrides, "fixed_r")
+  push!(__systems, @named fixed_r = RotationalComponents.Components.Fixed(; __overrides = __sub_fixed_r_overrides))
   # Subcomponent fixed_t of type TranslationalComponents.Components.Fixed
-  fixed_t_overrides = __pop_subcomponent_overrides!(__overrides, "fixed_t")
-  push!(__systems, @named fixed_t = TranslationalComponents.Components.Fixed(; __overrides = fixed_t_overrides))
+  __sub_fixed_t_overrides = __pop_subcomponent_overrides!(__overrides, "fixed_t")
+  push!(__systems, @named fixed_t = TranslationalComponents.Components.Fixed(; __overrides = __sub_fixed_t_overrides))
   # Subcomponent fixed_load of type TranslationalComponents.Components.Fixed
-  fixed_load_overrides = __pop_subcomponent_overrides!(__overrides, "fixed_load")
-  push!(__systems, @named fixed_load = TranslationalComponents.Components.Fixed(; __overrides = fixed_load_overrides))
+  __sub_fixed_load_overrides = __pop_subcomponent_overrides!(__overrides, "fixed_load")
+  push!(__systems, @named fixed_load = TranslationalComponents.Components.Fixed(; __overrides = __sub_fixed_load_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

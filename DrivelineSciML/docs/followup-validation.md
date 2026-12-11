@@ -1,6 +1,6 @@
 # Calibration follow-up validation (2026-10-26)
 
-Current Julia distribution: **dyad-3.5.0**; Dyad CLI target: **3.5.1**. Commands below use the 3.5.0 Julia channel; recorded results and compiler hashes describe the original RC2 validation and have not been rerun on 3.5.1.
+Historical 3.5 validation record. Recorded versions, commands and results below are preserved; see [the repository README](../../README.md) for the current toolchain. These results do not validate Dyad 3.6.0.
 
 Evidence paths and helper commands under `.task/` refer to the retained
 validation workspace; those logs and investigation helpers are not shipped

@@ -6,3 +6,5 @@
 
 **/Manifest*.toml
 **/.dyadcache
+
+.cache/

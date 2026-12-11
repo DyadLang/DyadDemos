@@ -21,17 +21,17 @@ TireModel_jll = "05ed9bfa-a1af-4766-ad26-33c8c1e93ffc"
 TireModel_jll = {path = "TireModel_jll"}
 
 [compat]
-DiscreteComponents = "0.6.0"
-DyadEcosystemDependencies = "0.11.20"
+DiscreteComponents = "0.6.2"
+DyadEcosystemDependencies = "1.1.0"
 DyadData = "2.3.0"
-DyadInterface = "7.5.1"
+DyadInterface = "7.6.0"
 ForwardDiff = "1"
 Libdl = "1"
 Markdown = "1"
 Symbolics = "7.45.0"
 SynchToolkit = "0.5.1"
 TireModel_jll = "1.0.0"
-julia = "1.13.2"
+julia = "1.13.4"
 
 [extras]
 CSV = "336ed68f-0bac-5ca0-87d4-7b16caf5d00b"
@@ -47,4 +47,4 @@ Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
 test = ["CSV", "DataFrames", "DyadEcosystemDependencies", "Libdl", "OrdinaryDiffEqRosenbrock", "OrdinaryDiffEqTsit5", "Plots", "Test"]
 
 [dyad]
-kernel = "3.5.0"
+kernel = "3.6.0"

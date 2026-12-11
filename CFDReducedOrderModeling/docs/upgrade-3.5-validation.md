@@ -1,6 +1,8 @@
 # Dyad 3.5 migration and validation
 
-This demo now uses the `dyad-3.5.0` distribution (Julia 1.13.2), kernel 3.5.0,
+Historical validation record; see [the repository README](../../README.md) for the current toolchain.
+
+This migration used the `dyad-3.5.0` distribution (Julia 1.13.2), kernel 3.5.0,
 BlockComponents 5, DyadData 2.3, and DyadInterface 7.5.1, matching the repository's
 3.5 stack. The distribution also provides CSV 1.1, HTTP 2.9, JSON 1.10, and
 Optim 2.3; compatibility bounds now permit those versions. Unused dependencies
@@ -13,7 +15,7 @@ also explicit in the test environment: without that declaration, Julia cannot
 resolve the MLDataDevices weak dependency when precompiling its bundled
 OptimizationMLDataDevicesExt as Lux is loaded.
 
-The repository targets CLI 3.5.1, but that release was unavailable on 2026-10-29.
+At validation time, the repository targeted CLI 3.5.1, but that release was unavailable on 2026-10-29.
 Validation uses the published **3.5.0 (483d92b)** Linux CLI. Its release asset was
 checked against `SHA256SUMS.txt`. This is not a 3.5.1 compiler validation.
 

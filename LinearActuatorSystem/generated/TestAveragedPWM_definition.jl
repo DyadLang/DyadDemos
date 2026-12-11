@@ -55,17 +55,17 @@ DC link), then a 2 V step at 15 ms to observe the modulator dead time.
 
   ### Components
   # Subcomponent ramp of type BlockComponents.Sources.Ramp
-  ramp_overrides = __pop_subcomponent_overrides!(__overrides, "ramp")
-  push!(__systems, @named ramp = BlockComponents.Sources.Ramp(; offset=-30.0, height=Float64(60.0), duration=0.01, start_time=0.001, __overrides = ramp_overrides))
+  __sub_ramp_overrides = __pop_subcomponent_overrides!(__overrides, "ramp")
+  push!(__systems, @named ramp = BlockComponents.Sources.Ramp(; offset=-30.0, height=Float64(60.0), duration=0.01, start_time=0.001, __overrides = __sub_ramp_overrides))
   # Subcomponent step of type BlockComponents.Sources.Step
-  step_overrides = __pop_subcomponent_overrides!(__overrides, "step")
-  push!(__systems, @named step = BlockComponents.Sources.Step(; height=-32.0, start_time=0.015, __overrides = step_overrides))
+  __sub_step_overrides = __pop_subcomponent_overrides!(__overrides, "step")
+  push!(__systems, @named step = BlockComponents.Sources.Step(; height=-32.0, start_time=0.015, __overrides = __sub_step_overrides))
   # Subcomponent v_cmd of type BlockComponents.Math.Add
-  v_cmd_overrides = __pop_subcomponent_overrides!(__overrides, "v_cmd")
-  push!(__systems, @named v_cmd = BlockComponents.Math.Add(; __overrides = v_cmd_overrides))
+  __sub_v_cmd_overrides = __pop_subcomponent_overrides!(__overrides, "v_cmd")
+  push!(__systems, @named v_cmd = BlockComponents.Math.Add(; __overrides = __sub_v_cmd_overrides))
   # Subcomponent pwm of type LinearActuatorSystem.AveragedPWM
-  pwm_overrides = __pop_subcomponent_overrides!(__overrides, "pwm")
-  push!(__systems, @named pwm = LinearActuatorSystem.AveragedPWM(; V_dc=Float64(24.0), f_pwm=Float64(20000.0), m_max=0.98, __overrides = pwm_overrides))
+  __sub_pwm_overrides = __pop_subcomponent_overrides!(__overrides, "pwm")
+  push!(__systems, @named pwm = LinearActuatorSystem.AveragedPWM(; V_dc=Float64(24.0), f_pwm=Float64(20000.0), m_max=0.98, __overrides = __sub_pwm_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

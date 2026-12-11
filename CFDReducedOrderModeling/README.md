@@ -8,7 +8,7 @@ See [`application_background.md`](application_background.md) for the full engine
 
 ## Quick Start
 
-Use the `dyad-3.5.0` Julia distribution (Julia 1.13.2) and the Dyad 3.5.0 CLI;
+Use the `dyad-3.6.0` Julia distribution (Julia 1.13.4) and the Dyad 3.6.0 CLI;
 see [validation notes](docs/upgrade-3.5-validation.md).
 
 1. Open in VS Code with the Dyad Studio extension.
@@ -67,7 +67,7 @@ An interactive dashboard compares all three ROMs against CFD validation data:
 
 ```
 cd app
-julia +dyad-3.5.0 --project=.. app.jl
+julia +dyad-3.6.0 --project=.. app.jl
 ```
 
 Open `http://localhost:9000`.
@@ -102,7 +102,7 @@ From this folder, run:
 
 ```sh
 dyad compile .
-julia +dyad-3.5.0 --project=. -e 'using Pkg; Pkg.test()'
+julia +dyad-3.6.0 --project=. -e 'using Pkg; Pkg.test()'
 ```
 
 Tests exercise all five transient analyses, compare the high-fidelity outputs

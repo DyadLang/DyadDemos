@@ -108,26 +108,26 @@ which is one wire in the schematic and the same set of equations as an element-w
 
   ### Components
   # Subcomponent normalizer of type MotorTemperatureSciML.Thermal.Normalizer
-  normalizer_overrides = __pop_subcomponent_overrides!(__overrides, "normalizer")
-  push!(__systems, @named normalizer = MotorTemperatureSciML.Thermal.Normalizer(; MAX_TEMP=MAX_TEMP, __overrides = normalizer_overrides))
+  __sub_normalizer_overrides = __pop_subcomponent_overrides!(__overrides, "normalizer")
+  push!(__systems, @named normalizer = MotorTemperatureSciML.Thermal.Normalizer(; MAX_TEMP=MAX_TEMP, __overrides = __sub_normalizer_overrides))
   # Subcomponent cond_net of type MotorTemperatureSciML.Networks.ConductanceNet
-  cond_net_overrides = __pop_subcomponent_overrides!(__overrides, "cond_net")
-  push!(__systems, @named cond_net = MotorTemperatureSciML.Networks.ConductanceNet(; __overrides = cond_net_overrides))
+  __sub_cond_net_overrides = __pop_subcomponent_overrides!(__overrides, "cond_net")
+  push!(__systems, @named cond_net = MotorTemperatureSciML.Networks.ConductanceNet(; __overrides = __sub_cond_net_overrides))
   # Subcomponent ploss_net of type MotorTemperatureSciML.Networks.PowerLossNet
-  ploss_net_overrides = __pop_subcomponent_overrides!(__overrides, "ploss_net")
-  push!(__systems, @named ploss_net = MotorTemperatureSciML.Networks.PowerLossNet(; __overrides = ploss_net_overrides))
+  __sub_ploss_net_overrides = __pop_subcomponent_overrides!(__overrides, "ploss_net")
+  push!(__systems, @named ploss_net = MotorTemperatureSciML.Networks.PowerLossNet(; __overrides = __sub_ploss_net_overrides))
   # Subcomponent cap_block of type MotorTemperatureSciML.Thermal.CapacitanceBlock
-  cap_block_overrides = __pop_subcomponent_overrides!(__overrides, "cap_block")
-  push!(__systems, @named cap_block = MotorTemperatureSciML.Thermal.CapacitanceBlock(; __overrides = cap_block_overrides))
+  __sub_cap_block_overrides = __pop_subcomponent_overrides!(__overrides, "cap_block")
+  push!(__systems, @named cap_block = MotorTemperatureSciML.Thermal.CapacitanceBlock(; __overrides = __sub_cap_block_overrides))
   # Subcomponent thermal of type MotorTemperatureSciML.Thermal.ThermalDynamics
-  thermal_overrides = __pop_subcomponent_overrides!(__overrides, "thermal")
-  push!(__systems, @named thermal = MotorTemperatureSciML.Thermal.ThermalDynamics(; __overrides = thermal_overrides))
+  __sub_thermal_overrides = __pop_subcomponent_overrides!(__overrides, "thermal")
+  push!(__systems, @named thermal = MotorTemperatureSciML.Thermal.ThermalDynamics(; __overrides = __sub_thermal_overrides))
   # Subcomponent boundaries of type MotorTemperatureSciML.SignalRouting.BoundaryTemperatures
-  boundaries_overrides = __pop_subcomponent_overrides!(__overrides, "boundaries")
-  push!(__systems, @named boundaries = MotorTemperatureSciML.SignalRouting.BoundaryTemperatures(; __overrides = boundaries_overrides))
+  __sub_boundaries_overrides = __pop_subcomponent_overrides!(__overrides, "boundaries")
+  push!(__systems, @named boundaries = MotorTemperatureSciML.SignalRouting.BoundaryTemperatures(; __overrides = __sub_boundaries_overrides))
   # Subcomponent outputs of type MotorTemperatureSciML.Thermal.TemperatureOutputs
-  outputs_overrides = __pop_subcomponent_overrides!(__overrides, "outputs")
-  push!(__systems, @named outputs = MotorTemperatureSciML.Thermal.TemperatureOutputs(; MAX_TEMP=MAX_TEMP, __overrides = outputs_overrides))
+  __sub_outputs_overrides = __pop_subcomponent_overrides!(__overrides, "outputs")
+  push!(__systems, @named outputs = MotorTemperatureSciML.Thermal.TemperatureOutputs(; MAX_TEMP=MAX_TEMP, __overrides = __sub_outputs_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

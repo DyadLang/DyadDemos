@@ -54,17 +54,17 @@ Stage 1 calibration harness: same chirp excitation as TestDrivelineChirp but wit
 
   ### Components
   # Subcomponent model of type DrivelineSciML.DrivelineSystem
-  model_overrides = __pop_subcomponent_overrides!(__overrides, "model")
-  push!(__systems, @named model = DrivelineSciML.DrivelineSystem(; alpha=Float64(0.0), A_bw=Float64(0.0), __overrides = model_overrides))
+  __sub_model_overrides = __pop_subcomponent_overrides!(__overrides, "model")
+  push!(__systems, @named model = DrivelineSciML.DrivelineSystem(; alpha=Float64(0.0), A_bw=Float64(0.0), __overrides = __sub_model_overrides))
   # Subcomponent chirp of type BlockComponents.Sources.Chirp
-  chirp_overrides = __pop_subcomponent_overrides!(__overrides, "chirp")
-  push!(__systems, @named chirp = BlockComponents.Sources.Chirp(; fmin=Float64(1.0), fmax=Float64(500.0), T=Float64(5.0), amplitude=Float64(2.0), law=BlockComponents.Sources.ChirpLaw.Linear(), __overrides = chirp_overrides))
+  __sub_chirp_overrides = __pop_subcomponent_overrides!(__overrides, "chirp")
+  push!(__systems, @named chirp = BlockComponents.Sources.Chirp(; fmin=Float64(1.0), fmax=Float64(500.0), T=Float64(5.0), amplitude=Float64(2.0), law=BlockComponents.Sources.ChirpLaw.Linear(), __overrides = __sub_chirp_overrides))
   # Subcomponent mean_torque of type BlockComponents.Sources.Constant
-  mean_torque_overrides = __pop_subcomponent_overrides!(__overrides, "mean_torque")
-  push!(__systems, @named mean_torque = BlockComponents.Sources.Constant(; k=Float64(30.0), __overrides = mean_torque_overrides))
+  __sub_mean_torque_overrides = __pop_subcomponent_overrides!(__overrides, "mean_torque")
+  push!(__systems, @named mean_torque = BlockComponents.Sources.Constant(; k=Float64(30.0), __overrides = __sub_mean_torque_overrides))
   # Subcomponent torque_sum of type BlockComponents.Math.Add
-  torque_sum_overrides = __pop_subcomponent_overrides!(__overrides, "torque_sum")
-  push!(__systems, @named torque_sum = BlockComponents.Math.Add(; __overrides = torque_sum_overrides))
+  __sub_torque_sum_overrides = __pop_subcomponent_overrides!(__overrides, "torque_sum")
+  push!(__systems, @named torque_sum = BlockComponents.Math.Add(; __overrides = __sub_torque_sum_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

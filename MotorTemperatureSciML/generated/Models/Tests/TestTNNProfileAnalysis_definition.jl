@@ -6,7 +6,7 @@
 
 using DyadInterface
 using DyadInterface: AbstractTransientAnalysisSpec, TransientAnalysisSpec
-@component function TestTNNProfileAnalysis__System(; name = nothing, var"alg"=ODEAlg.Auto(), var"start"=0, var"stop"=2201.0, var"abstol"=0.000001, var"reltol"=0.000001, var"saveat"=0, var"dtmax"=0, var"tstops"=[], var"automatic_discontinuity_detection"=false, var"optimize"=OptimizationLevel.Aggressive(), var"progress"=true, var"respecialize"=false, var"specialization"=SpecializationLevel.Despecialize(), var"verbose"=DEVerbosity.Standard(), var"log_file"="", __overrides = Dict{String, Any}())
+@component function TestTNNProfileAnalysis__System(; name = nothing, var"alg"=ODEAlg.AutoImplicit(), var"start"=0, var"stop"=2201.0, var"abstol"=0.000001, var"reltol"=0.000001, var"saveat"=0, var"dtmax"=0, var"dt"=0, var"tstops"=[], var"automatic_discontinuity_detection"=false, var"optimize"=OptimizationLevel.Aggressive(), var"progress"=true, var"respecialize"=false, var"specialization"=SpecializationLevel.Despecialize(), var"verbose"=DEVerbosity.Standard(), var"log_file"="", var"maxiters"=0, var"inline_linear_sccs"=true, __overrides = Dict{String, Any}())
   isnothing(name) && throw(ArgumentError("""
     The `name` keyword must be provided. Please consider using the `@named` macro,
     like so:
@@ -32,6 +32,7 @@ using DyadInterface: AbstractTransientAnalysisSpec, TransientAnalysisSpec
   haskey(__overrides, "reltol") && (reltol = pop!(__overrides, "reltol"))
   haskey(__overrides, "saveat") && (saveat = pop!(__overrides, "saveat"))
   haskey(__overrides, "dtmax") && (dtmax = pop!(__overrides, "dtmax"))
+  haskey(__overrides, "dt") && (dt = pop!(__overrides, "dt"))
   haskey(__overrides, "tstops") && (tstops = pop!(__overrides, "tstops"))
   haskey(__overrides, "automatic_discontinuity_detection") && (automatic_discontinuity_detection = pop!(__overrides, "automatic_discontinuity_detection"))
   haskey(__overrides, "optimize") && (optimize = pop!(__overrides, "optimize"))
@@ -40,6 +41,8 @@ using DyadInterface: AbstractTransientAnalysisSpec, TransientAnalysisSpec
   haskey(__overrides, "specialization") && (specialization = pop!(__overrides, "specialization"))
   haskey(__overrides, "verbose") && (verbose = pop!(__overrides, "verbose"))
   haskey(__overrides, "log_file") && (log_file = pop!(__overrides, "log_file"))
+  haskey(__overrides, "maxiters") && (maxiters = pop!(__overrides, "maxiters"))
+  haskey(__overrides, "inline_linear_sccs") && (inline_linear_sccs = pop!(__overrides, "inline_linear_sccs"))
 
   ### Structural Parameters (functions)
 
@@ -55,50 +58,59 @@ using DyadInterface: AbstractTransientAnalysisSpec, TransientAnalysisSpec
 
   ### Symbolic Parameters
   __local__alg = alg
-  append!(__params, @parameters (alg::ODEAlg.Type))
+  append!(__params, @parameters (alg::ODEAlg.Type), [description = "ODE solver. `Euler`, `BS3` and `RK4` take fixed steps of size `dt`; the others adapt the step size to meet `abstol` and `reltol`."])
   __dyad_seed_parameter!(__initial_conditions, __bindings, alg, __local__alg)
   __local__start = start
-  append!(__params, @parameters (start::Float64))
+  append!(__params, @parameters (start::Float64), [description = "Start time of the simulation."])
   __dyad_seed_parameter!(__initial_conditions, __bindings, start, __local__start)
   __local__stop = stop
-  append!(__params, @parameters (stop::Float64))
+  append!(__params, @parameters (stop::Float64), [description = "End time of the simulation."])
   __dyad_seed_parameter!(__initial_conditions, __bindings, stop, __local__stop)
   __local__abstol = abstol
-  append!(__params, @parameters (abstol::Float64))
+  append!(__params, @parameters (abstol::Float64), [description = "Absolute error tolerance of the adaptive step size control. Unused by the fixed time step solvers (`Euler`, `BS3`, `RK4`)."])
   __dyad_seed_parameter!(__initial_conditions, __bindings, abstol, __local__abstol)
   __local__reltol = reltol
-  append!(__params, @parameters (reltol::Float64))
+  append!(__params, @parameters (reltol::Float64), [description = "Relative error tolerance of the adaptive step size control. Unused by the fixed time step solvers (`Euler`, `BS3`, `RK4`)."])
   __dyad_seed_parameter!(__initial_conditions, __bindings, reltol, __local__reltol)
   __local__saveat = saveat
-  append!(__params, @parameters (saveat::Float64))
+  append!(__params, @parameters (saveat::Float64), [description = "Interval at which the solution is saved, from `start` up to `stop` (always included). `0` saves every step the solver takes."])
   __dyad_seed_parameter!(__initial_conditions, __bindings, saveat, __local__saveat)
   __local__dtmax = dtmax
-  append!(__params, @parameters (dtmax::Float64))
+  append!(__params, @parameters (dtmax::Float64), [description = "Largest step an adaptive solver may take. `0` allows steps up to the whole simulation length. Unused by the fixed time step solvers, which step at `dt`."])
   __dyad_seed_parameter!(__initial_conditions, __bindings, dtmax, __local__dtmax)
+  __local__dt = dt
+  append!(__params, @parameters (dt::Float64), [description = "Step size. It sets a fixed time step only with the fixed time step solvers (`Euler`, `BS3`, `RK4`), which require it to be positive. With the adaptive solvers it is just the initial step size, and `0` lets the solver choose it."])
+  __dyad_seed_parameter!(__initial_conditions, __bindings, dt, __local__dt)
   __local__tstops = tstops
-  append!(__params, @parameters (tstops::Array{Float64, 1}))
+  append!(__params, @parameters (tstops::Array{Float64, 1}), [description = "Times the solver must step to exactly, such as the times of known discontinuities or events."])
   __dyad_seed_parameter!(__initial_conditions, __bindings, tstops, __local__tstops)
   __local__automatic_discontinuity_detection = automatic_discontinuity_detection
-  append!(__params, @parameters (automatic_discontinuity_detection::Bool))
+  append!(__params, @parameters (automatic_discontinuity_detection::Bool), [description = "Turn the conditions in `if` expressions into discrete variables updated at their zero crossings, so the solver steps exactly to each switch instead of across it."])
   __dyad_seed_parameter!(__initial_conditions, __bindings, automatic_discontinuity_detection, __local__automatic_discontinuity_detection)
   __local__optimize = optimize
-  append!(__params, @parameters (optimize::OptimizationLevel.Type))
+  append!(__params, @parameters (optimize::OptimizationLevel.Type), [description = "How much the generated model code is optimized."])
   __dyad_seed_parameter!(__initial_conditions, __bindings, optimize, __local__optimize)
   __local__progress = progress
-  append!(__params, @parameters (progress::Bool))
+  append!(__params, @parameters (progress::Bool), [description = "Report the solver's progress while the simulation runs."])
   __dyad_seed_parameter!(__initial_conditions, __bindings, progress, __local__progress)
   __local__respecialize = respecialize
-  append!(__params, @parameters (respecialize::Bool))
+  append!(__params, @parameters (respecialize::Bool), [description = "Give the model's non-numeric parameters, such as functions or lookup tables, the concrete type of their default values, so the generated code specializes on them. Their values can then only be changed to values of the same type."])
   __dyad_seed_parameter!(__initial_conditions, __bindings, respecialize, __local__respecialize)
   __local__specialization = specialization
-  append!(__params, @parameters (specialization::SpecializationLevel.Type))
+  append!(__params, @parameters (specialization::SpecializationLevel.Type), [description = "How much the generated problem specializes on the model, trading compilation time against run time."])
   __dyad_seed_parameter!(__initial_conditions, __bindings, specialization, __local__specialization)
   __local__verbose = verbose
-  append!(__params, @parameters (verbose::DEVerbosity.Type))
+  append!(__params, @parameters (verbose::DEVerbosity.Type), [description = "How much solver output, such as warnings, is printed."])
   __dyad_seed_parameter!(__initial_conditions, __bindings, verbose, __local__verbose)
   __local__log_file = log_file
-  append!(__params, @parameters (log_file::String))
+  append!(__params, @parameters (log_file::String), [description = "Path of a file the solver output is also written to. Empty means no log file."])
   __dyad_seed_parameter!(__initial_conditions, __bindings, log_file, __local__log_file)
+  __local__maxiters = maxiters
+  append!(__params, @parameters (maxiters::Int), [description = "Maximum number of solver steps, accepted and rejected, before the integration is aborted. The default, `0`, keeps the solver's own limit (1000000 for the adaptive algorithms, no limit for the fixed time step ones) and is the right choice for most models."])
+  __dyad_seed_parameter!(__initial_conditions, __bindings, maxiters, __local__maxiters)
+  __local__inline_linear_sccs = inline_linear_sccs
+  append!(__params, @parameters (inline_linear_sccs::Bool), [description = "Solve the model's linear algebraic loops inline during compilation. Turn this off if compilation fails because the equations have a cycle."])
+  __dyad_seed_parameter!(__initial_conditions, __bindings, inline_linear_sccs, __local__inline_linear_sccs)
 
   ### Final Parameters (assignments)
 
@@ -113,8 +125,8 @@ using DyadInterface: AbstractTransientAnalysisSpec, TransientAnalysisSpec
 
   ### Components
   # Subcomponent model of type MotorTemperatureSciML.Models.Tests.TestTNNProfile
-  model_overrides = __pop_subcomponent_overrides!(__overrides, "model")
-  push!(__systems, @named model = MotorTemperatureSciML.Models.Tests.TestTNNProfile(; __overrides = model_overrides))
+  __sub_model_overrides = __pop_subcomponent_overrides!(__overrides, "model")
+  push!(__systems, @named model = MotorTemperatureSciML.Models.Tests.TestTNNProfile(; __overrides = __sub_model_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))
@@ -136,21 +148,42 @@ export TestTNNProfileAnalysis__System
 @kwdef struct TestTNNProfileAnalysis__Spec <: AbstractTransientAnalysisSpec
   name::Symbol = :TestTNNProfileAnalysis
   __overrides::Dict{SymbolicT, SymbolicT} = Dict{SymbolicT, SymbolicT}()
-  var"alg"::ODEAlg.Type = ODEAlg.Auto()
+  # ODE solver. `Euler`, `BS3` and `RK4` take fixed steps of size `dt`; the others adapt the step size to meet `abstol` and `reltol`.
+  var"alg"::ODEAlg.Type = ODEAlg.AutoImplicit()
+  # Start time of the simulation.
   var"start"::Float64 = 0
+  # End time of the simulation.
   var"stop"::Float64 = 2201.0
+  # Absolute error tolerance of the adaptive step size control. Unused by the fixed time step solvers (`Euler`, `BS3`, `RK4`).
   var"abstol"::Float64 = 0.000001
+  # Relative error tolerance of the adaptive step size control. Unused by the fixed time step solvers (`Euler`, `BS3`, `RK4`).
   var"reltol"::Float64 = 0.000001
+  # Interval at which the solution is saved, from `start` up to `stop` (always included). `0` saves every step the solver takes.
   var"saveat"::Float64 = 0
+  # Largest step an adaptive solver may take. `0` allows steps up to the whole simulation length. Unused by the fixed time step solvers, which step at `dt`.
   var"dtmax"::Float64 = 0
+  # Step size. It sets a fixed time step only with the fixed time step solvers (`Euler`, `BS3`, `RK4`), which require it to be positive. With the adaptive solvers it is just the initial step size, and `0` lets the solver choose it.
+  var"dt"::Float64 = 0
+  # Times the solver must step to exactly, such as the times of known discontinuities or events.
   var"tstops"::Array{Float64, 1} = []
+  # Turn the conditions in `if` expressions into discrete variables updated at their zero crossings, so the solver steps exactly to each switch instead of across it.
   var"automatic_discontinuity_detection"::Bool = false
+  # How much the generated model code is optimized.
   var"optimize"::OptimizationLevel.Type = OptimizationLevel.Aggressive()
+  # Report the solver's progress while the simulation runs.
   var"progress"::Bool = true
+  # Give the model's non-numeric parameters, such as functions or lookup tables, the concrete type of their default values, so the generated code specializes on them. Their values can then only be changed to values of the same type.
   var"respecialize"::Bool = false
+  # How much the generated problem specializes on the model, trading compilation time against run time.
   var"specialization"::SpecializationLevel.Type = SpecializationLevel.Despecialize()
+  # How much solver output, such as warnings, is printed.
   var"verbose"::DEVerbosity.Type = DEVerbosity.Standard()
+  # Path of a file the solver output is also written to. Empty means no log file.
   var"log_file"::String = ""
+  # Maximum number of solver steps, accepted and rejected, before the integration is aborted. The default, `0`, keeps the solver's own limit (1000000 for the adaptive algorithms, no limit for the fixed time step ones) and is the right choice for most models.
+  var"maxiters"::Int = 0
+  # Solve the model's linear algebraic loops inline during compilation. Turn this off if compilation fails because the equations have a cycle.
+  var"inline_linear_sccs"::Bool = true
   # Data-driven harness for `TNNModel`: one drive profile of the Paderborn PMSM
   # temperature dataset ("Electric Motor Temperature" on Kaggle) feeds the model.
   # The default `data_file` is `profile_id = 17`, the training profile; the
@@ -162,7 +195,7 @@ export TestTNNProfileAnalysis__System
   # the model — one shared time search per RHS call, no FunctionWrapper boxing on
   # the parameter slot.
   var"model"::Union{Nothing, System} = MotorTemperatureSciML.Models.Tests.TestTNNProfile(; name=:TestTNNProfile)
-  __system::System = TestTNNProfileAnalysis__System(; name, var"alg"=var"alg", var"start"=var"start", var"stop"=var"stop", var"abstol"=var"abstol", var"reltol"=var"reltol", var"saveat"=var"saveat", var"dtmax"=var"dtmax", var"tstops"=var"tstops", var"automatic_discontinuity_detection"=var"automatic_discontinuity_detection", var"optimize"=var"optimize", var"progress"=var"progress", var"respecialize"=var"respecialize", var"specialization"=var"specialization", var"verbose"=var"verbose", var"log_file"=var"log_file")
+  __system::System = TestTNNProfileAnalysis__System(; name, var"alg"=var"alg", var"start"=var"start", var"stop"=var"stop", var"abstol"=var"abstol", var"reltol"=var"reltol", var"saveat"=var"saveat", var"dtmax"=var"dtmax", var"dt"=var"dt", var"tstops"=var"tstops", var"automatic_discontinuity_detection"=var"automatic_discontinuity_detection", var"optimize"=var"optimize", var"progress"=var"progress", var"respecialize"=var"respecialize", var"specialization"=var"specialization", var"verbose"=var"verbose", var"log_file"=var"log_file", var"maxiters"=var"maxiters", var"inline_linear_sccs"=var"inline_linear_sccs")
 end
 
 function __dyad_base_analysis_spec(spec::TestTNNProfileAnalysis__Spec)
@@ -171,7 +204,7 @@ function __dyad_base_analysis_spec(spec::TestTNNProfileAnalysis__Spec)
   
   merge!(overrides, spec.__overrides)
   TransientAnalysisSpec(;
-    name=spec.name, overrides, __system=spec.__system, var"alg"=spec.var"alg", var"start"=spec.var"start", var"stop"=spec.var"stop", var"abstol"=spec.var"abstol", var"reltol"=spec.var"reltol", var"saveat"=spec.var"saveat", var"dtmax"=spec.var"dtmax", var"tstops"=spec.var"tstops", var"automatic_discontinuity_detection"=spec.var"automatic_discontinuity_detection", var"optimize"=spec.var"optimize", var"progress"=spec.var"progress", var"respecialize"=spec.var"respecialize", var"specialization"=spec.var"specialization", var"verbose"=spec.var"verbose", var"log_file"=spec.var"log_file", var"model"=spec.var"model"
+    name=spec.name, overrides, __system=spec.__system, var"alg"=spec.var"alg", var"start"=spec.var"start", var"stop"=spec.var"stop", var"abstol"=spec.var"abstol", var"reltol"=spec.var"reltol", var"saveat"=spec.var"saveat", var"dtmax"=spec.var"dtmax", var"dt"=spec.var"dt", var"tstops"=spec.var"tstops", var"automatic_discontinuity_detection"=spec.var"automatic_discontinuity_detection", var"optimize"=spec.var"optimize", var"progress"=spec.var"progress", var"respecialize"=spec.var"respecialize", var"specialization"=spec.var"specialization", var"verbose"=spec.var"verbose", var"log_file"=spec.var"log_file", var"maxiters"=spec.var"maxiters", var"inline_linear_sccs"=spec.var"inline_linear_sccs", var"model"=spec.var"model"
   )
 end
 

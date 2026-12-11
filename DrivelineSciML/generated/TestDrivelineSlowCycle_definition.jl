@@ -71,13 +71,13 @@ Event 2 harness: slow cycling (1 Hz sine, +/-100 Nm) exercising the Bouc-Wen hys
 
   ### Components
   # Subcomponent model of type DrivelineSciML.DrivelineSystem
-  model_overrides = __pop_subcomponent_overrides!(__overrides, "model")
-  push!(__systems, @named model = DrivelineSciML.DrivelineSystem(; k1=k1, c1=c1, __overrides = model_overrides))
+  __sub_model_overrides = __pop_subcomponent_overrides!(__overrides, "model")
+  push!(__systems, @named model = DrivelineSciML.DrivelineSystem(; k1=k1, c1=c1, __overrides = __sub_model_overrides))
   __dyad_bind_final!(__bindings, model, Symbol[], :k1, k1)
   __dyad_bind_final!(__bindings, model, Symbol[], :c1, c1)
   # Subcomponent sine of type BlockComponents.Sources.Sine
-  sine_overrides = __pop_subcomponent_overrides!(__overrides, "sine")
-  push!(__systems, @named sine = BlockComponents.Sources.Sine(; amplitude=Float64(100.0), frequency=Float64(1.0), __overrides = sine_overrides))
+  __sub_sine_overrides = __pop_subcomponent_overrides!(__overrides, "sine")
+  push!(__systems, @named sine = BlockComponents.Sources.Sine(; amplitude=Float64(100.0), frequency=Float64(1.0), __overrides = __sub_sine_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

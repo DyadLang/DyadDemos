@@ -54,8 +54,8 @@ Test harness for TipInTorque in isolation.
 
   ### Components
   # Subcomponent source of type DrivelineSciML.TipInTorque
-  source_overrides = __pop_subcomponent_overrides!(__overrides, "source")
-  push!(__systems, @named source = DrivelineSciML.TipInTorque(; __overrides = source_overrides))
+  __sub_source_overrides = __pop_subcomponent_overrides!(__overrides, "source")
+  push!(__systems, @named source = DrivelineSciML.TipInTorque(; __overrides = __sub_source_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

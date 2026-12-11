@@ -55,26 +55,26 @@ stepping from +0.5 to -0.5 at t = 50 ms (forward then reverse drive).
 
   ### Components
   # Subcomponent vdc_set of type BlockComponents.Sources.Constant
-  vdc_set_overrides = __pop_subcomponent_overrides!(__overrides, "vdc_set")
-  push!(__systems, @named vdc_set = BlockComponents.Sources.Constant(; k=Float64(24.0), __overrides = vdc_set_overrides))
+  __sub_vdc_set_overrides = __pop_subcomponent_overrides!(__overrides, "vdc_set")
+  push!(__systems, @named vdc_set = BlockComponents.Sources.Constant(; k=Float64(24.0), __overrides = __sub_vdc_set_overrides))
   # Subcomponent supply of type ElectricalComponents.Analog.Sources.VoltageSource
-  supply_overrides = __pop_subcomponent_overrides!(__overrides, "supply")
-  push!(__systems, @named supply = ElectricalComponents.Analog.Sources.VoltageSource(; __overrides = supply_overrides))
+  __sub_supply_overrides = __pop_subcomponent_overrides!(__overrides, "supply")
+  push!(__systems, @named supply = ElectricalComponents.Analog.Sources.VoltageSource(; __overrides = __sub_supply_overrides))
   # Subcomponent gnd of type ElectricalComponents.Analog.Basic.Ground
-  gnd_overrides = __pop_subcomponent_overrides!(__overrides, "gnd")
-  push!(__systems, @named gnd = ElectricalComponents.Analog.Basic.Ground(; __overrides = gnd_overrides))
+  __sub_gnd_overrides = __pop_subcomponent_overrides!(__overrides, "gnd")
+  push!(__systems, @named gnd = ElectricalComponents.Analog.Basic.Ground(; __overrides = __sub_gnd_overrides))
   # Subcomponent m_cmd of type BlockComponents.Sources.Step
-  m_cmd_overrides = __pop_subcomponent_overrides!(__overrides, "m_cmd")
-  push!(__systems, @named m_cmd = BlockComponents.Sources.Step(; offset=0.5, height=-1.0, start_time=0.05, __overrides = m_cmd_overrides))
+  __sub_m_cmd_overrides = __pop_subcomponent_overrides!(__overrides, "m_cmd")
+  push!(__systems, @named m_cmd = BlockComponents.Sources.Step(; offset=0.5, height=-1.0, start_time=0.05, __overrides = __sub_m_cmd_overrides))
   # Subcomponent bridge of type LinearActuatorSystem.AveragedHBridge
-  bridge_overrides = __pop_subcomponent_overrides!(__overrides, "bridge")
-  push!(__systems, @named bridge = LinearActuatorSystem.AveragedHBridge(; R_on=0.01, __overrides = bridge_overrides))
+  __sub_bridge_overrides = __pop_subcomponent_overrides!(__overrides, "bridge")
+  push!(__systems, @named bridge = LinearActuatorSystem.AveragedHBridge(; R_on=0.01, __overrides = __sub_bridge_overrides))
   # Subcomponent r_load of type ElectricalComponents.Analog.Basic.Resistor
-  r_load_overrides = __pop_subcomponent_overrides!(__overrides, "r_load")
-  push!(__systems, @named r_load = ElectricalComponents.Analog.Basic.Resistor(; R=Float64(1.0), __overrides = r_load_overrides))
+  __sub_r_load_overrides = __pop_subcomponent_overrides!(__overrides, "r_load")
+  push!(__systems, @named r_load = ElectricalComponents.Analog.Basic.Resistor(; R=Float64(1.0), __overrides = __sub_r_load_overrides))
   # Subcomponent l_load of type ElectricalComponents.Analog.Basic.Inductor
-  l_load_overrides = __pop_subcomponent_overrides!(__overrides, "l_load")
-  push!(__systems, @named l_load = ElectricalComponents.Analog.Basic.Inductor(; L=0.001, __overrides = l_load_overrides))
+  __sub_l_load_overrides = __pop_subcomponent_overrides!(__overrides, "l_load")
+  push!(__systems, @named l_load = ElectricalComponents.Analog.Basic.Inductor(; L=0.001, __overrides = __sub_l_load_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

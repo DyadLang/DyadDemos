@@ -59,38 +59,38 @@ inputs.
 
   ### Components
   # Subcomponent model of type MotorTemperatureSciML.Models.TNNModel
-  model_overrides = __pop_subcomponent_overrides!(__overrides, "model")
-  push!(__systems, @named model = MotorTemperatureSciML.Models.TNNModel(; __overrides = model_overrides))
+  __sub_model_overrides = __pop_subcomponent_overrides!(__overrides, "model")
+  push!(__systems, @named model = MotorTemperatureSciML.Models.TNNModel(; __overrides = __sub_model_overrides))
   # Subcomponent src_u_q of type BlockComponents.Sources.Constant
-  src_u_q_overrides = __pop_subcomponent_overrides!(__overrides, "src_u_q")
-  push!(__systems, @named src_u_q = BlockComponents.Sources.Constant(; k=Float64(50.0), __overrides = src_u_q_overrides))
+  __sub_src_u_q_overrides = __pop_subcomponent_overrides!(__overrides, "src_u_q")
+  push!(__systems, @named src_u_q = BlockComponents.Sources.Constant(; k=Float64(50.0), __overrides = __sub_src_u_q_overrides))
   # Subcomponent src_coolant of type BlockComponents.Sources.Constant
-  src_coolant_overrides = __pop_subcomponent_overrides!(__overrides, "src_coolant")
-  push!(__systems, @named src_coolant = BlockComponents.Sources.Constant(; k=Float64(60.0), __overrides = src_coolant_overrides))
+  __sub_src_coolant_overrides = __pop_subcomponent_overrides!(__overrides, "src_coolant")
+  push!(__systems, @named src_coolant = BlockComponents.Sources.Constant(; k=Float64(60.0), __overrides = __sub_src_coolant_overrides))
   # Subcomponent src_u_d of type BlockComponents.Sources.Constant
-  src_u_d_overrides = __pop_subcomponent_overrides!(__overrides, "src_u_d")
-  push!(__systems, @named src_u_d = BlockComponents.Sources.Constant(; k=-30.0, __overrides = src_u_d_overrides))
+  __sub_src_u_d_overrides = __pop_subcomponent_overrides!(__overrides, "src_u_d")
+  push!(__systems, @named src_u_d = BlockComponents.Sources.Constant(; k=-30.0, __overrides = __sub_src_u_d_overrides))
   # Subcomponent src_motor_speed of type BlockComponents.Sources.Constant
-  src_motor_speed_overrides = __pop_subcomponent_overrides!(__overrides, "src_motor_speed")
-  push!(__systems, @named src_motor_speed = BlockComponents.Sources.Constant(; k=Float64(500.0), __overrides = src_motor_speed_overrides))
+  __sub_src_motor_speed_overrides = __pop_subcomponent_overrides!(__overrides, "src_motor_speed")
+  push!(__systems, @named src_motor_speed = BlockComponents.Sources.Constant(; k=Float64(500.0), __overrides = __sub_src_motor_speed_overrides))
   # Subcomponent src_i_d of type BlockComponents.Sources.Constant
-  src_i_d_overrides = __pop_subcomponent_overrides!(__overrides, "src_i_d")
-  push!(__systems, @named src_i_d = BlockComponents.Sources.Constant(; k=-100.0, __overrides = src_i_d_overrides))
+  __sub_src_i_d_overrides = __pop_subcomponent_overrides!(__overrides, "src_i_d")
+  push!(__systems, @named src_i_d = BlockComponents.Sources.Constant(; k=-100.0, __overrides = __sub_src_i_d_overrides))
   # Subcomponent src_i_q of type BlockComponents.Sources.Constant
-  src_i_q_overrides = __pop_subcomponent_overrides!(__overrides, "src_i_q")
-  push!(__systems, @named src_i_q = BlockComponents.Sources.Constant(; k=Float64(150.0), __overrides = src_i_q_overrides))
+  __sub_src_i_q_overrides = __pop_subcomponent_overrides!(__overrides, "src_i_q")
+  push!(__systems, @named src_i_q = BlockComponents.Sources.Constant(; k=Float64(150.0), __overrides = __sub_src_i_q_overrides))
   # Subcomponent src_ambient of type BlockComponents.Sources.Constant
-  src_ambient_overrides = __pop_subcomponent_overrides!(__overrides, "src_ambient")
-  push!(__systems, @named src_ambient = BlockComponents.Sources.Constant(; k=Float64(25.0), __overrides = src_ambient_overrides))
+  __sub_src_ambient_overrides = __pop_subcomponent_overrides!(__overrides, "src_ambient")
+  push!(__systems, @named src_ambient = BlockComponents.Sources.Constant(; k=Float64(25.0), __overrides = __sub_src_ambient_overrides))
   # Subcomponent src_torque of type BlockComponents.Sources.Constant
-  src_torque_overrides = __pop_subcomponent_overrides!(__overrides, "src_torque")
-  push!(__systems, @named src_torque = BlockComponents.Sources.Constant(; k=Float64(100.0), __overrides = src_torque_overrides))
+  __sub_src_torque_overrides = __pop_subcomponent_overrides!(__overrides, "src_torque")
+  push!(__systems, @named src_torque = BlockComponents.Sources.Constant(; k=Float64(100.0), __overrides = __sub_src_torque_overrides))
   # Subcomponent src_i_s of type BlockComponents.Sources.Constant
-  src_i_s_overrides = __pop_subcomponent_overrides!(__overrides, "src_i_s")
-  push!(__systems, @named src_i_s = BlockComponents.Sources.Constant(; k=0.4764, __overrides = src_i_s_overrides))
+  __sub_src_i_s_overrides = __pop_subcomponent_overrides!(__overrides, "src_i_s")
+  push!(__systems, @named src_i_s = BlockComponents.Sources.Constant(; k=0.4764, __overrides = __sub_src_i_s_overrides))
   # Subcomponent src_u_s of type BlockComponents.Sources.Constant
-  src_u_s_overrides = __pop_subcomponent_overrides!(__overrides, "src_u_s")
-  push!(__systems, @named src_u_s = BlockComponents.Sources.Constant(; k=0.358, __overrides = src_u_s_overrides))
+  __sub_src_u_s_overrides = __pop_subcomponent_overrides!(__overrides, "src_u_s")
+  push!(__systems, @named src_u_s = BlockComponents.Sources.Constant(; k=0.358, __overrides = __sub_src_u_s_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

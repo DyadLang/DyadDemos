@@ -55,20 +55,20 @@ then coasting at 10 rad/s (95.49 rpm) after the torque is removed at 0.1 s.
 
   ### Components
   # Subcomponent torque_cmd of type BlockComponents.Sources.Step
-  torque_cmd_overrides = __pop_subcomponent_overrides!(__overrides, "torque_cmd")
-  push!(__systems, @named torque_cmd = BlockComponents.Sources.Step(; offset=0.1, height=-0.1, start_time=0.1, __overrides = torque_cmd_overrides))
+  __sub_torque_cmd_overrides = __pop_subcomponent_overrides!(__overrides, "torque_cmd")
+  push!(__systems, @named torque_cmd = BlockComponents.Sources.Step(; offset=0.1, height=-0.1, start_time=0.1, __overrides = __sub_torque_cmd_overrides))
   # Subcomponent drive of type RotationalComponents.Sources.TorqueSource
-  drive_overrides = __pop_subcomponent_overrides!(__overrides, "drive")
-  push!(__systems, @named drive = RotationalComponents.Sources.TorqueSource(; __overrides = drive_overrides))
+  __sub_drive_overrides = __pop_subcomponent_overrides!(__overrides, "drive")
+  push!(__systems, @named drive = RotationalComponents.Sources.TorqueSource(; __overrides = __sub_drive_overrides))
   # Subcomponent rotor of type RotationalComponents.Components.Inertia
-  rotor_overrides = __pop_subcomponent_overrides!(__overrides, "rotor")
-  push!(__systems, @named rotor = RotationalComponents.Components.Inertia(; J=0.001, __overrides = rotor_overrides))
+  __sub_rotor_overrides = __pop_subcomponent_overrides!(__overrides, "rotor")
+  push!(__systems, @named rotor = RotationalComponents.Components.Inertia(; J=0.001, __overrides = __sub_rotor_overrides))
   # Subcomponent fixed of type RotationalComponents.Components.Fixed
-  fixed_overrides = __pop_subcomponent_overrides!(__overrides, "fixed")
-  push!(__systems, @named fixed = RotationalComponents.Components.Fixed(; __overrides = fixed_overrides))
+  __sub_fixed_overrides = __pop_subcomponent_overrides!(__overrides, "fixed")
+  push!(__systems, @named fixed = RotationalComponents.Components.Fixed(; __overrides = __sub_fixed_overrides))
   # Subcomponent hall of type LinearActuatorSystem.HallSpeedSensor
-  hall_overrides = __pop_subcomponent_overrides!(__overrides, "hall")
-  push!(__systems, @named hall = LinearActuatorSystem.HallSpeedSensor(; T_w=0.002, __overrides = hall_overrides))
+  __sub_hall_overrides = __pop_subcomponent_overrides!(__overrides, "hall")
+  push!(__systems, @named hall = LinearActuatorSystem.HallSpeedSensor(; T_w=0.002, __overrides = __sub_hall_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

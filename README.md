@@ -8,8 +8,26 @@ measurements.
 This repository holds full-sized demos of that workflow. Each one is a
 standalone project: open the folder, run it, and read its own README.
 
-These demos use the **dyad-3.5.0** Julia distribution (Julia 1.13.2) and target the **3.5.1** Dyad CLI.
-See [the toolchain and validation notes](./UPGRADE_3_5.md) for setup and results.
+These demos use the **dyad-3.6.0** Julia distribution (Julia 1.13.4) and target the **3.6.0** Dyad CLI and **Dyad Studio 3.6.0**.
+
+Install Dyad Studio 3.6.0 using the [Dyad installation instructions](https://help.juliahub.com/dyad/dev/installation.html).
+Select the JuliaHub distribution with:
+
+```sh
+export JULIAUP_SERVER=https://juliahub.com/juliabin
+juliaup add dyad-3.6.0
+export JULIA_EXECUTABLE="julia +dyad-3.6.0"
+```
+
+Install the Dyad 3.6.0 CLI for your platform from the `v3.6.0` release of
+`JuliaComputing/dyad-lang`, verify its release checksum and `dyad --version`,
+and put `dyad` on PATH (or set `DYAD_CLI_PATH` for DyadHarness).
+Private packages require JuliaHub credentials. In each demo directory, run
+`julia +dyad-3.6.0 --project -e 'using Pkg; Pkg.instantiate()'` before compiling
+with `dyad compile .`.
+
+[The 3.5 validation notes](./UPGRADE_3_5.md) and per-demo reports preserve historical
+toolchains and results; they are not validation of the 3.6.0 stack.
 
 | | Demo | Description |
 |---|---|---|

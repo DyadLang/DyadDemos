@@ -96,50 +96,50 @@ This example models a wheeled balancing robot with a cascade control system stab
 
   ### Components
   # Subcomponent world of type MultibodyComponents.PlanarMechanics.World
-  world_overrides = __pop_subcomponent_overrides!(__overrides, "world")
-  push!(__systems, @named world = MultibodyComponents.PlanarMechanics.World(; g=9.82, __symbol_overrides(world_overrides)...))
+  __sub_world_overrides = __pop_subcomponent_overrides!(__overrides, "world")
+  push!(__systems, @named world = MultibodyComponents.PlanarMechanics.World(; g=9.82, __symbol_overrides(__sub_world_overrides)...))
   # Subcomponent firstorder of type BlockComponents.Continuous.FirstOrder
-  firstorder_overrides = __pop_subcomponent_overrides!(__overrides, "firstorder")
-  push!(__systems, @named firstorder = BlockComponents.Continuous.FirstOrder(; T=0.1, __overrides = firstorder_overrides))
+  __sub_firstorder_overrides = __pop_subcomponent_overrides!(__overrides, "firstorder")
+  push!(__systems, @named firstorder = BlockComponents.Continuous.FirstOrder(; T=0.1, __overrides = __sub_firstorder_overrides))
   # Subcomponent firstorder1 of type BlockComponents.Continuous.FirstOrder
-  firstorder1_overrides = __pop_subcomponent_overrides!(__overrides, "firstorder1")
-  push!(__systems, @named firstorder1 = BlockComponents.Continuous.FirstOrder(; T=0.1, __overrides = firstorder1_overrides))
+  __sub_firstorder1_overrides = __pop_subcomponent_overrides!(__overrides, "firstorder1")
+  push!(__systems, @named firstorder1 = BlockComponents.Continuous.FirstOrder(; T=0.1, __overrides = __sub_firstorder1_overrides))
   # Subcomponent wheelJoint of type MultibodyComponents.PlanarMechanics.OneDOFRollingWheelJoint
-  wheelJoint_overrides = __pop_subcomponent_overrides!(__overrides, "wheelJoint")
-  push!(__systems, @named wheelJoint = MultibodyComponents.PlanarMechanics.OneDOFRollingWheelJoint(; radius=R, __overrides = wheelJoint_overrides))
+  __sub_wheelJoint_overrides = __pop_subcomponent_overrides!(__overrides, "wheelJoint")
+  push!(__systems, @named wheelJoint = MultibodyComponents.PlanarMechanics.OneDOFRollingWheelJoint(; radius=R, __overrides = __sub_wheelJoint_overrides))
   # Subcomponent constant2 of type BlockComponents.Sources.Constant
-  constant2_overrides = __pop_subcomponent_overrides!(__overrides, "constant2")
-  push!(__systems, @named constant2 = BlockComponents.Sources.Constant(; k=Float64(0), __overrides = constant2_overrides))
+  __sub_constant2_overrides = __pop_subcomponent_overrides!(__overrides, "constant2")
+  push!(__systems, @named constant2 = BlockComponents.Sources.Constant(; k=Float64(0), __overrides = __sub_constant2_overrides))
   # Subcomponent IMU of type MultibodyComponents.PlanarMechanics.AbsolutePosition
-  IMU_overrides = __pop_subcomponent_overrides!(__overrides, "IMU")
-  push!(__systems, @named IMU = MultibodyComponents.PlanarMechanics.AbsolutePosition(; resolve_in_frame=MultibodyComponents.ResolveInFrame.World(), __overrides = IMU_overrides))
+  __sub_IMU_overrides = __pop_subcomponent_overrides!(__overrides, "IMU")
+  push!(__systems, @named IMU = MultibodyComponents.PlanarMechanics.AbsolutePosition(; resolve_in_frame=MultibodyComponents.ResolveInFrame.World(), __overrides = __sub_IMU_overrides))
   # Subcomponent square of type BlockComponents.Sources.Square
-  square_overrides = __pop_subcomponent_overrides!(__overrides, "square")
-  push!(__systems, @named square = BlockComponents.Sources.Square(; amplitude=0.05, frequency=Float64(1 / 10), __overrides = square_overrides))
+  __sub_square_overrides = __pop_subcomponent_overrides!(__overrides, "square")
+  push!(__systems, @named square = BlockComponents.Sources.Square(; amplitude=0.05, frequency=Float64(1 / 10), __overrides = __sub_square_overrides))
   # Subcomponent wheelinertia of type MultibodyComponents.PlanarMechanics.Body
-  wheelinertia_overrides = __pop_subcomponent_overrides!(__overrides, "wheelinertia")
-  push!(__systems, @named wheelinertia = MultibodyComponents.PlanarMechanics.Body(; I=Iw, radius=0.01, m=m, __overrides = wheelinertia_overrides))
+  __sub_wheelinertia_overrides = __pop_subcomponent_overrides!(__overrides, "wheelinertia")
+  push!(__systems, @named wheelinertia = MultibodyComponents.PlanarMechanics.Body(; I=Iw, radius=0.01, m=m, __overrides = __sub_wheelinertia_overrides))
   # Subcomponent simplemotor of type MultibodyComponents.PlanarMechanics.examples.dyad_balans.SimpleMotor
-  simplemotor_overrides = __pop_subcomponent_overrides!(__overrides, "simplemotor")
-  push!(__systems, @named simplemotor = MultibodyComponents.PlanarMechanics.examples.dyad_balans.SimpleMotor(; d=d, __overrides = simplemotor_overrides))
+  __sub_simplemotor_overrides = __pop_subcomponent_overrides!(__overrides, "simplemotor")
+  push!(__systems, @named simplemotor = MultibodyComponents.PlanarMechanics.examples.dyad_balans.SimpleMotor(; d=d, __overrides = __sub_simplemotor_overrides))
   # Subcomponent constant1 of type BlockComponents.Sources.Constant
-  constant1_overrides = __pop_subcomponent_overrides!(__overrides, "constant1")
-  push!(__systems, @named constant1 = BlockComponents.Sources.Constant(; k=Float64(0), __overrides = constant1_overrides))
+  __sub_constant1_overrides = __pop_subcomponent_overrides!(__overrides, "constant1")
+  push!(__systems, @named constant1 = BlockComponents.Sources.Constant(; k=Float64(0), __overrides = __sub_constant1_overrides))
   # Subcomponent angle_controller of type BlockComponents.Continuous.LimPID
-  angle_controller_overrides = __pop_subcomponent_overrides!(__overrides, "angle_controller")
-  push!(__systems, @named angle_controller = BlockComponents.Continuous.LimPID(; k=0.487401, Ti=0.0587352, Td=0.0420526, Nd=119.368, y_max=0.1, __overrides = angle_controller_overrides))
+  __sub_angle_controller_overrides = __pop_subcomponent_overrides!(__overrides, "angle_controller")
+  push!(__systems, @named angle_controller = BlockComponents.Continuous.LimPID(; k=0.487401, Ti=0.0587352, Td=0.0420526, Nd=119.368, y_max=0.1, __overrides = __sub_angle_controller_overrides))
   # Subcomponent pos_controller of type BlockComponents.Continuous.LimPID
-  pos_controller_overrides = __pop_subcomponent_overrides!(__overrides, "pos_controller")
-  push!(__systems, @named pos_controller = BlockComponents.Continuous.LimPID(; k=0.0666576, Ti=5.25024, Td=4.81393, Nd=4.76616, wd=Float64(1), wp=Float64(1), y_max=deg2rad(25.0), __overrides = pos_controller_overrides))
+  __sub_pos_controller_overrides = __pop_subcomponent_overrides!(__overrides, "pos_controller")
+  push!(__systems, @named pos_controller = BlockComponents.Continuous.LimPID(; k=0.0666576, Ti=5.25024, Td=4.81393, Nd=4.76616, wd=Float64(1), wp=Float64(1), y_max=deg2rad(25.0), __overrides = __sub_pos_controller_overrides))
   # Subcomponent gain of type BlockComponents.Math.Gain
-  gain_overrides = __pop_subcomponent_overrides!(__overrides, "gain")
-  push!(__systems, @named gain = BlockComponents.Math.Gain(; k=Float64(-1), __overrides = gain_overrides))
+  __sub_gain_overrides = __pop_subcomponent_overrides!(__overrides, "gain")
+  push!(__systems, @named gain = BlockComponents.Math.Gain(; k=Float64(-1), __overrides = __sub_gain_overrides))
   # Subcomponent gain1 of type BlockComponents.Math.Gain
-  gain1_overrides = __pop_subcomponent_overrides!(__overrides, "gain1")
-  push!(__systems, @named gain1 = BlockComponents.Math.Gain(; k=Float64(-1), __overrides = gain1_overrides))
+  __sub_gain1_overrides = __pop_subcomponent_overrides!(__overrides, "gain1")
+  push!(__systems, @named gain1 = BlockComponents.Math.Gain(; k=Float64(-1), __overrides = __sub_gain1_overrides))
   # Subcomponent body_mass of type MultibodyComponents.PlanarMechanics.BodyShape
-  body_mass_overrides = __pop_subcomponent_overrides!(__overrides, "body_mass")
-  push!(__systems, @named body_mass = MultibodyComponents.PlanarMechanics.BodyShape(; color=[0.2, 0.2, 0.2, 0.9], r=[Float64(0), 2 * L], r_cm=[Float64(0), L], m=M, I=Ib, radius=0.03, __overrides = body_mass_overrides))
+  __sub_body_mass_overrides = __pop_subcomponent_overrides!(__overrides, "body_mass")
+  push!(__systems, @named body_mass = MultibodyComponents.PlanarMechanics.BodyShape(; color=[0.2, 0.2, 0.2, 0.9], r=[Float64(0), 2 * L], r_cm=[Float64(0), L], m=M, I=Ib, radius=0.03, __overrides = __sub_body_mass_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

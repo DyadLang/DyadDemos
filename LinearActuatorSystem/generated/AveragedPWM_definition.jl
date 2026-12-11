@@ -94,14 +94,14 @@ Switching ripple is not represented.
 
   ### Components
   # Subcomponent normalize of type BlockComponents.Math.Gain
-  normalize_overrides = __pop_subcomponent_overrides!(__overrides, "normalize")
-  push!(__systems, @named normalize = BlockComponents.Math.Gain(; k=1 / V_dc, __overrides = normalize_overrides))
+  __sub_normalize_overrides = __pop_subcomponent_overrides!(__overrides, "normalize")
+  push!(__systems, @named normalize = BlockComponents.Math.Gain(; k=1 / V_dc, __overrides = __sub_normalize_overrides))
   # Subcomponent dead_time of type BlockComponents.Nonlinear.PadeDelay
-  dead_time_overrides = __pop_subcomponent_overrides!(__overrides, "dead_time")
-  push!(__systems, @named dead_time = BlockComponents.Nonlinear.PadeDelay(; n=3, m=2, delayTime=n_delay / f_pwm, __overrides = dead_time_overrides))
+  __sub_dead_time_overrides = __pop_subcomponent_overrides!(__overrides, "dead_time")
+  push!(__systems, @named dead_time = BlockComponents.Nonlinear.PadeDelay(; n=3, m=2, delayTime=n_delay / f_pwm, __overrides = __sub_dead_time_overrides))
   # Subcomponent saturation of type BlockComponents.Nonlinear.Limiter
-  saturation_overrides = __pop_subcomponent_overrides!(__overrides, "saturation")
-  push!(__systems, @named saturation = BlockComponents.Nonlinear.Limiter(; y_max=m_max, y_min=-m_max, __overrides = saturation_overrides))
+  __sub_saturation_overrides = __pop_subcomponent_overrides!(__overrides, "saturation")
+  push!(__systems, @named saturation = BlockComponents.Nonlinear.Limiter(; y_max=m_max, y_min=-m_max, __overrides = __sub_saturation_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

@@ -24,8 +24,8 @@ analysis DrivelineStage1CalibrationAnalysis
     search_space_names = ["model.k1", "model.c1", "model.alpha"],
     search_space_lb    = [50.0, 0.1, 10.0],
     search_space_ub    = [500.0, 10.0, 120.0],
-    calibration_alg = "SingleShooting",
-    optimizer = "auto",
+    calibration_alg = DyadModelOptimizer.CalibrationAlg.SingleShooting(),
+    optimizer = DyadModelOptimizer.OptimizerAlg.Auto(),
     optimizer_maxiters = 400)
   model = TestDrivelineChirp()
 end
@@ -44,8 +44,8 @@ analysis DrivelineStage2CalibrationAnalysis
     search_space_names = ["model.alpha", "model.beta_bw", "model.gamma_bw"],
     search_space_lb    = [10.0, 1.0, 0.05],
     search_space_ub    = [120.0, 15.0, 1.0],
-    calibration_alg = "SingleShooting",
-    optimizer = "auto",
+    calibration_alg = DyadModelOptimizer.CalibrationAlg.SingleShooting(),
+    optimizer = DyadModelOptimizer.OptimizerAlg.Auto(),
     optimizer_maxiters = 300)
   model = TestDrivelineSlowCycle()
 end

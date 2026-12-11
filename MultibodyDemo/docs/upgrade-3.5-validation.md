@@ -1,9 +1,11 @@
 # Dyad 3.5 migration validation
 
-The demo targets the repository's Dyad 3.5 stack: JuliaHub distribution
+Historical validation record; see [the repository README](../../README.md) for the current toolchain.
+
+At validation time, the demo targeted the repository's Dyad 3.5 stack: JuliaHub distribution
 `dyad-3.5.0` (Julia 1.13.2), DyadInterface 7.5.1,
 MultibodyComponents 0.3.0, and the version 5/3 component libraries.
-The repository targets CLI 3.5.1, but that release was unavailable at
+The repository then targeted CLI 3.5.1, but that release was unavailable at
 validation time. The stable CLI used here is **3.5.0 (483d92b)**, downloaded
 from the `v3.5.0` release and verified against its `SHA256SUMS.txt`.
 

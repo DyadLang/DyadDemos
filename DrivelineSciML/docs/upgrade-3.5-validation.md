@@ -1,6 +1,6 @@
 # DrivelineSciML: Dyad 3.5 upgrade validation
 
-Current Julia distribution: **dyad-3.5.0**; Dyad CLI target: **3.5.1**. Forward-looking reproduction commands use the 3.5.0 Julia channel; recorded results and compiler hashes describe the original RC2 validation and have not been rerun on 3.5.1.
+Historical 3.5 validation record. Recorded versions, commands and results below are preserved; see [the repository README](../../README.md) for the current toolchain. These results do not validate Dyad 3.6.0.
 
 Target: Dyad `3.5.0` language with runtime `dyad-3.5.0-rc2` (Julia 1.13.2).
 Baseline: the original project on `dyad-3.4.0` (Julia 1.12.7).

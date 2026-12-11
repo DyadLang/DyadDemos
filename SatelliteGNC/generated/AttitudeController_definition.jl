@@ -166,9 +166,9 @@ Outputs: commanded torques in the body frame.
   __assertions = []
 
   ### Equations
-  push!(__eqs, tau_x ~ -Kp_x * (phi_meas - phi_ref) - Kd_x * (wx_meas - wx_ref) + Ixx_ff * ax_ff)
-  push!(__eqs, tau_y ~ -Kp_y * (theta_meas - theta_ref) - Kd_y * (wy_meas - wy_ref) + Iyy_ff * ay_ff)
-  push!(__eqs, tau_z ~ -Kp_z * (psi_meas - psi_ref) - Kd_z * (wz_meas - wz_ref) + Izz_ff * az_ff)
+  push!(__eqs, tau_x ~ -(Kp_x * (phi_meas - phi_ref)) - Kd_x * (wx_meas - wx_ref) + Ixx_ff * ax_ff)
+  push!(__eqs, tau_y ~ -(Kp_y * (theta_meas - theta_ref)) - Kd_y * (wy_meas - wy_ref) + Iyy_ff * ay_ff)
+  push!(__eqs, tau_z ~ -(Kp_z * (psi_meas - psi_ref)) - Kd_z * (wz_meas - wz_ref) + Izz_ff * az_ff)
 
   # Return completely constructed System
   return System(__eqs, ModelingToolkit.t_nounits, __vars, __params; systems=__systems, initial_conditions=__initial_conditions, guesses=__guesses, name, initialization_eqs=__initialization_eqs, bindings=__bindings, assertions=__assertions)

@@ -72,6 +72,8 @@ Dense ISO 8608 road profile with N harmonics for broadband spectral excitation.
   ### Structural Parameters (functions)
 
   ### Structural Parameters (Final)
+  lambda_min < 0 && throw(ArgumentError(string("structural parameter lambda_min = ", lambda_min, " is below its minimum ", 0)))
+  lambda_max < 0 && throw(ArgumentError(string("structural parameter lambda_max = ", lambda_max, " is below its minimum ", 0)))
 
   ### Path Parameters (functions)
 

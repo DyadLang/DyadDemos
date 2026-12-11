@@ -107,17 +107,17 @@ derivative action.
 
   ### Components
   # Subcomponent speed_pi of type BlockComponents.Continuous.LimPID
-  speed_pi_overrides = __pop_subcomponent_overrides!(__overrides, "speed_pi")
-  push!(__systems, @named speed_pi = BlockComponents.Continuous.LimPID(; with_D=false, k=Kp_n, Ti=Ti_n, y_max=I_max, y_min=-I_max, __overrides = speed_pi_overrides))
+  __sub_speed_pi_overrides = __pop_subcomponent_overrides!(__overrides, "speed_pi")
+  push!(__systems, @named speed_pi = BlockComponents.Continuous.LimPID(; with_D=false, k=Kp_n, Ti=Ti_n, y_max=I_max, y_min=-I_max, __overrides = __sub_speed_pi_overrides))
   # Subcomponent current_pi of type BlockComponents.Continuous.LimPID
-  current_pi_overrides = __pop_subcomponent_overrides!(__overrides, "current_pi")
-  push!(__systems, @named current_pi = BlockComponents.Continuous.LimPID(; with_D=false, k=Kp_i, Ti=Ti_i, y_max=V_max, y_min=-V_max, __overrides = current_pi_overrides))
+  __sub_current_pi_overrides = __pop_subcomponent_overrides!(__overrides, "current_pi")
+  push!(__systems, @named current_pi = BlockComponents.Continuous.LimPID(; with_D=false, k=Kp_i, Ti=Ti_i, y_max=V_max, y_min=-V_max, __overrides = __sub_current_pi_overrides))
   # Subcomponent speed_ff of type BlockComponents.Sources.Constant
-  speed_ff_overrides = __pop_subcomponent_overrides!(__overrides, "speed_ff")
-  push!(__systems, @named speed_ff = BlockComponents.Sources.Constant(; k=Float64(0), __overrides = speed_ff_overrides))
+  __sub_speed_ff_overrides = __pop_subcomponent_overrides!(__overrides, "speed_ff")
+  push!(__systems, @named speed_ff = BlockComponents.Sources.Constant(; k=Float64(0), __overrides = __sub_speed_ff_overrides))
   # Subcomponent current_ff of type BlockComponents.Sources.Constant
-  current_ff_overrides = __pop_subcomponent_overrides!(__overrides, "current_ff")
-  push!(__systems, @named current_ff = BlockComponents.Sources.Constant(; k=Float64(0), __overrides = current_ff_overrides))
+  __sub_current_ff_overrides = __pop_subcomponent_overrides!(__overrides, "current_ff")
+  push!(__systems, @named current_ff = BlockComponents.Sources.Constant(; k=Float64(0), __overrides = __sub_current_ff_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

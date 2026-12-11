@@ -12,3 +12,8 @@ CLibraryIntegration = "13572abe-bbb6-4c85-a5e1-6a5d00f3c957"
 
 [sources]
 CLibraryIntegration = { path = ".." }
+
+[compat]
+DyadInterface = "7.6.0"
+DyadEcosystemDependencies = "1.1.0"
+julia = "1.13.4"

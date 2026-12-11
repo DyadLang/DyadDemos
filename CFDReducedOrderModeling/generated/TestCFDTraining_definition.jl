@@ -61,11 +61,11 @@ producing snapshots suitable for POD basis extraction and system ID.
 
   ### Components
   # Subcomponent model of type CFDReducedOrderModeling.HighFidelityOilPassage
-  model_overrides = __pop_subcomponent_overrides!(__overrides, "model")
-  push!(__systems, @named model = CFDReducedOrderModeling.HighFidelityOilPassage(; __overrides = model_overrides))
+  __sub_model_overrides = __pop_subcomponent_overrides!(__overrides, "model")
+  push!(__systems, @named model = CFDReducedOrderModeling.HighFidelityOilPassage(; __overrides = __sub_model_overrides))
   # Subcomponent source of type CFDReducedOrderModeling.StepSineSource
-  source_overrides = __pop_subcomponent_overrides!(__overrides, "source")
-  push!(__systems, @named source = CFDReducedOrderModeling.StepSineSource(; height=Float64(300.0), amplitude=Float64(200.0), frequency=0.02, start_time=Float64(5.0), __overrides = source_overrides))
+  __sub_source_overrides = __pop_subcomponent_overrides!(__overrides, "source")
+  push!(__systems, @named source = CFDReducedOrderModeling.StepSineSource(; height=Float64(300.0), amplitude=Float64(200.0), frequency=0.02, start_time=Float64(5.0), __overrides = __sub_source_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))
