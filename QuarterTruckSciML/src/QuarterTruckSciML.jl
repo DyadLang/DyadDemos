@@ -13,7 +13,24 @@ keep the Lux initialization and flattened layout, so Lux-trained weights load un
 """
 function simple_chains_feed_forward(n_input, n_output; kwargs...)
     chain = DyadModelDiscovery.multi_layer_feed_forward(n_input, n_output; kwargs...)
-    return ToSimpleChainsAdaptor(n_input, true)(chain)
+    return SimpleChainsWithOutputSize(ToSimpleChainsAdaptor(n_input, true)(chain))
+end
+
+"""
+    SimpleChainsWithOutputSize(layer)
+
+Wrap a SimpleChains-backed Lux layer so that `Lux.LuxCore.outputsize` works on it.
+
+Works around LuxDL/Lux.jl#1798: the `outputsize` fallback uses nil arrays that SimpleChains
+can't run, and `NeuralNetworkBlock` checks `n_output` with it. Drop once #1798 is released.
+"""
+struct SimpleChainsWithOutputSize{L} <: Lux.AbstractLuxWrapperLayer{:layer}
+    layer::L
+end
+function Lux.LuxCore.outputsize(m::SimpleChainsWithOutputSize, x, rng::AbstractRNG)
+    ps, st = Lux.setup(rng, m)
+    y = first(m(zeros(eltype(ps.params), size(x)), ps, st))
+    return ndims(y) > 1 ? size(y)[1:(end - 1)] : size(y)
 end
 
 """
