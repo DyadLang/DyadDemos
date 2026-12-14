@@ -6,7 +6,7 @@
 
 using DyadInterface
 using DyadModelDiscovery: AbstractNNTrainingAnalysisSpec, NNTrainingAnalysisSpec
-@component function TruckFullNNTrainingAnalysis__System(; name = nothing, var"alg"=ODEAlg.Tsit5(), var"start"=0, var"stop"=5.0, var"abstol"=1e-8, var"reltol"=1e-8, var"saveat"=0, var"dtmax"=0, var"data"=DyadData.DyadTimeseries("dyad://QuarterTruckSciML/data/truck_sin_full_train.csv"; independent_var="timestamp", dependent_vars=["model.tire.s(t)", "model.driver.s(t)", "model.driver.a(t)"]), var"depvars_names"=["model.tire.s", "model.driver.s", "model.driver.a"], var"loss_func"=DyadModelOptimizer.LossFunc.L2Loss(), var"calibration_alg"="SingleShooting", var"multiple_shooting_trajectories"=0, var"pem_gain"=0, var"optimizer"="Adam", var"adtype"=DyadModelOptimizer.ADChoice.ForwardDiff(), var"optimizer_maxiters"=5000, var"optimizer_maxtime"=0, var"optimizer_abstol"=0.0001, var"optimizer_verbose"=false, var"diagnostics"=DyadModelOptimizer.DiagnosticsLevel.CalibrationTracking(), var"learning_rate"=0.001, var"network_component"="model.scaled_nn.nn", var"min_weight"=-Inf, var"max_weight"=Inf, var"initial_values_path"="", var"results_path"="training-results/adam_weights.csv", __overrides = Dict{String, Any}())
+@component function TruckFullNNTrainingAnalysis__System(; name = nothing, var"alg"=ODEAlg.Tsit5(), var"start"=0, var"stop"=5.0, var"abstol"=0.0001, var"reltol"=0.0001, var"saveat"=0, var"dtmax"=0, var"data"=DyadData.DyadTimeseries("dyad://QuarterTruckSciML/data/truck_sin_full_train.csv"; independent_var="timestamp", dependent_vars=["model.tire.s(t)", "model.driver.s(t)", "model.driver.a(t)"]), var"depvars_names"=["model.tire.s", "model.driver.s", "model.driver.a"], var"loss_func"=DyadModelOptimizer.LossFunc.L2Loss(), var"calibration_alg"="SingleShooting", var"multiple_shooting_trajectories"=0, var"pem_gain"=0, var"optimizer"="Adam", var"adtype"=DyadModelOptimizer.ADChoice.ForwardDiff(), var"optimizer_maxiters"=5000, var"optimizer_maxtime"=0, var"optimizer_abstol"=0.0001, var"optimizer_verbose"=false, var"diagnostics"=DyadModelOptimizer.DiagnosticsLevel.CalibrationTracking(), var"learning_rate"=0.001, var"network_component"="model.scaled_nn.nn", var"min_weight"=-Inf, var"max_weight"=Inf, var"initial_values_path"="", var"results_path"="training-results/adam_weights.csv", __overrides = Dict{String, Any}())
   isnothing(name) && throw(ArgumentError("""
     The `name` keyword must be provided. Please consider using the `@named` macro,
     like so:
@@ -183,8 +183,8 @@ export TruckFullNNTrainingAnalysis__System
   var"alg"::ODEAlg.Type = ODEAlg.Tsit5()
   var"start"::Float64 = 0
   var"stop"::Float64 = 5.0
-  var"abstol"::Float64 = 1e-8
-  var"reltol"::Float64 = 1e-8
+  var"abstol"::Float64 = 0.0001
+  var"reltol"::Float64 = 0.0001
   var"saveat"::Float64 = 0
   var"dtmax"::Float64 = 0
   var"data"::DyadData.DyadTimeseries = DyadData.DyadTimeseries("dyad://QuarterTruckSciML/data/truck_sin_full_train.csv"; independent_var="timestamp", dependent_vars=["model.tire.s(t)", "model.driver.s(t)", "model.driver.a(t)"])

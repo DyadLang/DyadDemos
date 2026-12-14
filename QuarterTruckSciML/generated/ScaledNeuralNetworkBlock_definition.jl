@@ -17,7 +17,7 @@ Neural network that supplies the truck's missing forces: three raw physics signa
 | `n_output`         |                          | --  |   3 |
 | `nn_depth`         |                          | --  |   1 |
 | `nn_width`         |                          | --  |   5 |
-| `chain`         |                          | --  |   DyadModelDi...n=Lux.tanh) |
+| `chain`         |                          | --  |   QuarterTruc...n=Lux.tanh) |
 | `s_rel0_tire`         | Tire unstretched length [m]                         | --  |   0.2 |
 | `s_scale_tire`         | Tire deflection normalization [m]                         | --  |   0.05 |
 | `v_friction_scale`         | Friction velocity normalization [m/s]                         | --  |   0.1 |
@@ -68,7 +68,7 @@ Neural network that supplies the truck's missing forces: three raw physics signa
   haskey(__overrides, "chain") && (chain = pop!(__overrides, "chain"))
 
   ### Deferred keyword defaults (defaults referencing other keyword arguments)
-  isnothing(chain) && (chain = DyadModelDiscovery.multi_layer_feed_forward(n_input, n_output; depth=nn_depth, width=nn_width, activation=Lux.tanh))
+  isnothing(chain) && (chain = QuarterTruckSciML.simple_chains_feed_forward(n_input, n_output; depth=nn_depth, width=nn_width, activation=Lux.tanh))
 
   ### Structural Parameters (functions)
 
