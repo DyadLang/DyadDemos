@@ -26,7 +26,7 @@ Each input is normalized and each output scaled by its own `f_scale`.
 | `n_output`         |                          | --  |   3 |
 | `nn_depth`         |                          | --  |   1 |
 | `nn_width`         |                          | --  |   5 |
-| `chain`         |                          | --  |   DyadModelDi...n=Lux.tanh) |
+| `chain`         |                          | --  |   QuarterTruc...n=Lux.tanh) |
 | `s_rel0_tire`         | Tire unstretched length [m]                         | m  |   0.2 |
 | `s_rel0_seat`         | Seat-driver unstretched length [m]                         | m  |   0.1 |
 | `s_scale_tire`         | Tire deflection normalization [m]                         | m  |   0.05 |
@@ -72,7 +72,7 @@ Each input is normalized and each output scaled by its own `f_scale`.
   haskey(__overrides, "chain") && (chain = pop!(__overrides, "chain"))
 
   ### Deferred keyword defaults (defaults referencing other keyword arguments)
-  isnothing(chain) && (chain = DyadModelDiscovery.multi_layer_feed_forward(n_input, n_output; depth=nn_depth, width=nn_width, activation=Lux.tanh))
+  isnothing(chain) && (chain = QuarterTruckSciML.simple_chains_feed_forward(n_input, n_output; depth=nn_depth, width=nn_width, activation=Lux.tanh))
 
   ### Structural Parameters (functions)
 

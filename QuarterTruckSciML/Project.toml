@@ -19,21 +19,22 @@ PrecompileTools = "aea7be01-6a6a-4083-8856-8a6e6704d82a"
 Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
 RotationalComponents = "824fa3ed-d7dc-4365-8bdf-ac77a1ac2011"
 RuntimeGeneratedFunctions = "7e49a35a-f44a-4d26-94aa-eba1b4ca6b47"
+SimpleChains = "de6bee2f-e2f4-4ec7-b6ed-219cc6f6e9e5"
 ThermalComponents = "084a29d9-4f48-4925-95b4-b7d4c79725f4"
 TranslationalComponents = "42acc370-819b-4877-bdd6-eb3294461f5d"
 
 [compat]
 BlockComponents = "5.0.0"
 DyadData = "2.3.0"
-DyadEcosystemDependencies = "0.11.20"
 DyadInterface = "7.5.1"
 DyadModelDiscovery = "0.6.0"
 DyadModelOptimizer = "15.5.1"
-Lux = "1"
+Lux = "1.33"
 Markdown = "1"
 ModelingToolkitNeuralNets = "2"
 Random = "1"
 RotationalComponents = "3.0.0"
+SimpleChains = "0.5"
 ThermalComponents = "3.0.0"
 TranslationalComponents = "3.0.0"
 julia = "1.13.2"
@@ -44,9 +45,8 @@ kernel = "3.5.0"
 [extras]
 CSV = "336ed68f-0bac-5ca0-87d4-7b16caf5d00b"
 DataFrames = "a93c6f00-e57d-5684-b7b6-d8193f3e46c0"
-DyadEcosystemDependencies = "7bc808db-8006-421e-b546-062440d520b7"
 Plots = "91a5bcdd-55d7-5caf-9e0b-520d859cae80"
 Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
 
 [targets]
-test = ["DyadEcosystemDependencies", "CSV", "DataFrames", "Plots", "Test"]
+test = ["CSV", "DataFrames", "Plots", "Test"]
