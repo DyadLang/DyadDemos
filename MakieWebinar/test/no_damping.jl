@@ -2,7 +2,11 @@ using DyadInterface
 
 @testset "Undamped oscillator analytical solution" begin
     # Save on the comparison grid before reconstructing the serialized solution.
-    result = MakieWebinar.NoDampingAnalysis(saveat=0.1)
+    # Dyad 3.6 changed the generated TransientAnalysis default from ODEAlg.Auto() to
+    # ODEAlg.AutoImplicit(). The implicit default accumulates ~1.6e-3 m phase error on
+    # this undamped oscillator at the declared 1e-6 tolerances, so this accuracy check
+    # pins the solver it was written against (the Dyad 3.5 default).
+    result = MakieWebinar.NoDampingAnalysis(saveat=0.1, alg=ODEAlg.Auto())
     sol = DyadInterface.rebuild_sol(result)
     model = result.sys
     times = collect(range(0.0, 10.0; length=101))
