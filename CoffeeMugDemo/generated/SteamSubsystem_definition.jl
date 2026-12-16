@@ -76,14 +76,14 @@
   push!(__systems, @named liquidInterface = __Dyad__HeatPort())
   push!(__systems, @named ambient = __Dyad__HeatPort())
   # Subcomponent convTop of type ThermalComponents.Components.Convection
-  convTop_overrides = __pop_subcomponent_overrides!(__overrides, "convTop")
-  push!(__systems, @named convTop = ThermalComponents.Components.Convection(; __overrides = convTop_overrides))
+  __sub_convTop_overrides = __pop_subcomponent_overrides!(__overrides, "convTop")
+  push!(__systems, @named convTop = ThermalComponents.Components.Convection(; __overrides = __sub_convTop_overrides))
   # Subcomponent gcTop of type BlockComponents.Sources.Constant
-  gcTop_overrides = __pop_subcomponent_overrides!(__overrides, "gcTop")
-  push!(__systems, @named gcTop = BlockComponents.Sources.Constant(; k=Gc_top, __overrides = gcTop_overrides))
+  __sub_gcTop_overrides = __pop_subcomponent_overrides!(__overrides, "gcTop")
+  push!(__systems, @named gcTop = BlockComponents.Sources.Constant(; k=Gc_top, __overrides = __sub_gcTop_overrides))
   # Subcomponent radTop of type ThermalComponents.Components.BodyRadiation
-  radTop_overrides = __pop_subcomponent_overrides!(__overrides, "radTop")
-  push!(__systems, @named radTop = ThermalComponents.Components.BodyRadiation(; Gr=Gr_top, __overrides = radTop_overrides))
+  __sub_radTop_overrides = __pop_subcomponent_overrides!(__overrides, "radTop")
+  push!(__systems, @named radTop = ThermalComponents.Components.BodyRadiation(; Gr=Gr_top, __overrides = __sub_radTop_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

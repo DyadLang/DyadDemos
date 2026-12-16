@@ -52,17 +52,17 @@
 
   ### Components
   # Subcomponent world of type MultibodyComponents.PlanarMechanics.World
-  world_overrides = __pop_subcomponent_overrides!(__overrides, "world")
-  push!(__systems, @named world = MultibodyComponents.PlanarMechanics.World(; __symbol_overrides(world_overrides)...))
+  __sub_world_overrides = __pop_subcomponent_overrides!(__overrides, "world")
+  push!(__systems, @named world = MultibodyComponents.PlanarMechanics.World(; __symbol_overrides(__sub_world_overrides)...))
   # Subcomponent revolute of type MultibodyComponents.PlanarMechanics.Revolute
-  revolute_overrides = __pop_subcomponent_overrides!(__overrides, "revolute")
-  push!(__systems, @named revolute = MultibodyComponents.PlanarMechanics.Revolute(; __overrides = revolute_overrides))
+  __sub_revolute_overrides = __pop_subcomponent_overrides!(__overrides, "revolute")
+  push!(__systems, @named revolute = MultibodyComponents.PlanarMechanics.Revolute(; __overrides = __sub_revolute_overrides))
   # Subcomponent rod of type MultibodyComponents.PlanarMechanics.FixedTranslation
-  rod_overrides = __pop_subcomponent_overrides!(__overrides, "rod")
-  push!(__systems, @named rod = MultibodyComponents.PlanarMechanics.FixedTranslation(; r=[Float64(1.0), Float64(0.0)], __overrides = rod_overrides))
+  __sub_rod_overrides = __pop_subcomponent_overrides!(__overrides, "rod")
+  push!(__systems, @named rod = MultibodyComponents.PlanarMechanics.FixedTranslation(; r=[Float64(1.0), Float64(0.0)], __overrides = __sub_rod_overrides))
   # Subcomponent body of type MultibodyComponents.PlanarMechanics.Body
-  body_overrides = __pop_subcomponent_overrides!(__overrides, "body")
-  push!(__systems, @named body = MultibodyComponents.PlanarMechanics.Body(; m=Float64(1.0), I=0.1, radius=0.15, __overrides = body_overrides))
+  __sub_body_overrides = __pop_subcomponent_overrides!(__overrides, "body")
+  push!(__systems, @named body = MultibodyComponents.PlanarMechanics.Body(; m=Float64(1.0), I=0.1, radius=0.15, __overrides = __sub_body_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

@@ -117,20 +117,20 @@
 
   ### Components
   # Subcomponent turkey of type TurkeyDemo.TurkeyDiscretizedSphere
-  turkey_overrides = __pop_subcomponent_overrides!(__overrides, "turkey")
-  push!(__systems, @named turkey = TurkeyDemo.TurkeyDiscretizedSphere(; N=10, M=M_turkey, T_init=Float64(277.0), __overrides = turkey_overrides))
+  __sub_turkey_overrides = __pop_subcomponent_overrides!(__overrides, "turkey")
+  push!(__systems, @named turkey = TurkeyDemo.TurkeyDiscretizedSphere(; N=10, M=M_turkey, T_init=Float64(277.0), __overrides = __sub_turkey_overrides))
   # Subcomponent oven of type ThermalComponents.Sources.FixedTemperature
-  oven_overrides = __pop_subcomponent_overrides!(__overrides, "oven")
-  push!(__systems, @named oven = ThermalComponents.Sources.FixedTemperature(; T=T_oven, __overrides = oven_overrides))
+  __sub_oven_overrides = __pop_subcomponent_overrides!(__overrides, "oven")
+  push!(__systems, @named oven = ThermalComponents.Sources.FixedTemperature(; T=T_oven, __overrides = __sub_oven_overrides))
   # Subcomponent convection of type ThermalComponents.Components.Convection
-  convection_overrides = __pop_subcomponent_overrides!(__overrides, "convection")
-  push!(__systems, @named convection = ThermalComponents.Components.Convection(; __overrides = convection_overrides))
+  __sub_convection_overrides = __pop_subcomponent_overrides!(__overrides, "convection")
+  push!(__systems, @named convection = ThermalComponents.Components.Convection(; __overrides = __sub_convection_overrides))
   # Subcomponent Gc_signal of type BlockComponents.Sources.Constant
-  Gc_signal_overrides = __pop_subcomponent_overrides!(__overrides, "Gc_signal")
-  push!(__systems, @named Gc_signal = BlockComponents.Sources.Constant(; k=Gc_conv, __overrides = Gc_signal_overrides))
+  __sub_Gc_signal_overrides = __pop_subcomponent_overrides!(__overrides, "Gc_signal")
+  push!(__systems, @named Gc_signal = BlockComponents.Sources.Constant(; k=Gc_conv, __overrides = __sub_Gc_signal_overrides))
   # Subcomponent radiation of type ThermalComponents.Components.BodyRadiation
-  radiation_overrides = __pop_subcomponent_overrides!(__overrides, "radiation")
-  push!(__systems, @named radiation = ThermalComponents.Components.BodyRadiation(; Gr=Gr_rad, __overrides = radiation_overrides))
+  __sub_radiation_overrides = __pop_subcomponent_overrides!(__overrides, "radiation")
+  push!(__systems, @named radiation = ThermalComponents.Components.BodyRadiation(; Gr=Gr_rad, __overrides = __sub_radiation_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

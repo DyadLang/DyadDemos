@@ -5,6 +5,7 @@
 
 
 @doc Markdown.doc"""
+
 2D Reaction-Diffusion Model on a Grid
 
 Each cell represents a spatial region with a concentration value.

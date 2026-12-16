@@ -69,31 +69,31 @@
 
   ### Components
   # Subcomponent caps of type MakieWebinar.FitzHughNagumoCapacitor
-  caps_overrides = __pop_subcomponent_overrides!(__overrides, "caps")
+  __sub_caps_overrides = __pop_subcomponent_overrides!(__overrides, "caps")
   caps = System[]
   for i in 1:N_caps
-    push!(caps, MakieWebinar.FitzHughNagumoCapacitor(; V=ModelingToolkit.default_to_parentscope(0.01), a=ModelingToolkit.default_to_parentscope(0.1), b=ModelingToolkit.default_to_parentscope(0.01), epsilon=ModelingToolkit.default_to_parentscope(0.01), name=Symbol("caps", "⸺", i), __overrides = caps_overrides))
+    push!(caps, MakieWebinar.FitzHughNagumoCapacitor(; V=ModelingToolkit.default_to_parentscope(0.01), a=ModelingToolkit.default_to_parentscope(0.1), b=ModelingToolkit.default_to_parentscope(0.01), epsilon=ModelingToolkit.default_to_parentscope(0.01), name=Symbol("caps", "⸺", i), __overrides = __sub_caps_overrides))
   end
   append!(__systems, caps)
   # Subcomponent r_horiz of type MakieWebinar.DiffusionResistor
-  r_horiz_overrides = __pop_subcomponent_overrides!(__overrides, "r_horiz")
+  __sub_r_horiz_overrides = __pop_subcomponent_overrides!(__overrides, "r_horiz")
   r_horiz = System[]
   for i in 1:N_h_res
-    push!(r_horiz, MakieWebinar.DiffusionResistor(; D=ModelingToolkit.default_to_parentscope(Float64(5.0)), dx=ModelingToolkit.default_to_parentscope(0.1), A=ModelingToolkit.default_to_parentscope(0.1), name=Symbol("r_horiz", "⸺", i), __overrides = r_horiz_overrides))
+    push!(r_horiz, MakieWebinar.DiffusionResistor(; D=ModelingToolkit.default_to_parentscope(Float64(5.0)), dx=ModelingToolkit.default_to_parentscope(0.1), A=ModelingToolkit.default_to_parentscope(0.1), name=Symbol("r_horiz", "⸺", i), __overrides = __sub_r_horiz_overrides))
   end
   append!(__systems, r_horiz)
   # Subcomponent r_vert of type MakieWebinar.DiffusionResistor
-  r_vert_overrides = __pop_subcomponent_overrides!(__overrides, "r_vert")
+  __sub_r_vert_overrides = __pop_subcomponent_overrides!(__overrides, "r_vert")
   r_vert = System[]
   for i in 1:N_v_res
-    push!(r_vert, MakieWebinar.DiffusionResistor(; D=ModelingToolkit.default_to_parentscope(Float64(5.0)), dx=ModelingToolkit.default_to_parentscope(0.1), A=ModelingToolkit.default_to_parentscope(0.1), name=Symbol("r_vert", "⸺", i), __overrides = r_vert_overrides))
+    push!(r_vert, MakieWebinar.DiffusionResistor(; D=ModelingToolkit.default_to_parentscope(Float64(5.0)), dx=ModelingToolkit.default_to_parentscope(0.1), A=ModelingToolkit.default_to_parentscope(0.1), name=Symbol("r_vert", "⸺", i), __overrides = __sub_r_vert_overrides))
   end
   append!(__systems, r_vert)
   # Subcomponent boundaries of type MakieWebinar.ZeroFluxBoundary
-  boundaries_overrides = __pop_subcomponent_overrides!(__overrides, "boundaries")
+  __sub_boundaries_overrides = __pop_subcomponent_overrides!(__overrides, "boundaries")
   boundaries = System[]
   for i in 1:N_boundary
-    push!(boundaries, MakieWebinar.ZeroFluxBoundary(; name=Symbol("boundaries", "⸺", i), __overrides = boundaries_overrides))
+    push!(boundaries, MakieWebinar.ZeroFluxBoundary(; name=Symbol("boundaries", "⸺", i), __overrides = __sub_boundaries_overrides))
   end
   append!(__systems, boundaries)
 

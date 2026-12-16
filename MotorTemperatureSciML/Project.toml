@@ -44,16 +44,16 @@ TOML = "fa267f1f-6049-4f14-aa54-33bafae1ed76"
 
 [compat]
 ADTypes = "1"
-BlockComponents = "5.0.0"
+BlockComponents = "5.1.0"
 CSV = "1.1"
 CairoMakie = "0.15"
 Colors = "0.13"
 DataFrames = "1"
 DataInterpolations = "8, 9, 10"
 DyadData = "2.3.0"
-DyadInterface = "7.5.1"
+DyadInterface = "7.6.0"
 DyadModelDiscovery = "0.6.0"
-DyadModelOptimizer = "15.5.1"
+DyadModelOptimizer = "15.5.2"
 ForwardDiff = "1"
 # Dyad 3.5 bundles ArrayLayouts 1.14; LazyArrays 2.14.5+ requires 1.15.
 LazyArrays = "2.13.1 - 2.14.4"
@@ -76,10 +76,10 @@ Setfield = "1"
 StaticArrays = "1.9.19"
 Statistics = "1"
 TOML = "1"
-julia = "1.13.2"
+julia = "1.13.4"
 
 [dyad]
-kernel = "3.5.0"
+kernel = "3.6.0"
 
 [extras]
 CSV = "336ed68f-0bac-5ca0-87d4-7b16caf5d00b"

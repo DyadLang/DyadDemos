@@ -98,29 +98,29 @@
   ### Components
   push!(__systems, @named zone_port = __Dyad__HeatPort())
   # Subcomponent outdoor_src of type ThermalComponents.Sources.PrescribedTemperature
-  outdoor_src_overrides = __pop_subcomponent_overrides!(__overrides, "outdoor_src")
-  push!(__systems, @named outdoor_src = ThermalComponents.Sources.PrescribedTemperature(; __overrides = outdoor_src_overrides))
+  __sub_outdoor_src_overrides = __pop_subcomponent_overrides!(__overrides, "outdoor_src")
+  push!(__systems, @named outdoor_src = ThermalComponents.Sources.PrescribedTemperature(; __overrides = __sub_outdoor_src_overrides))
   # Subcomponent ground_src of type ThermalComponents.Sources.PrescribedTemperature
-  ground_src_overrides = __pop_subcomponent_overrides!(__overrides, "ground_src")
-  push!(__systems, @named ground_src = ThermalComponents.Sources.PrescribedTemperature(; __overrides = ground_src_overrides))
+  __sub_ground_src_overrides = __pop_subcomponent_overrides!(__overrides, "ground_src")
+  push!(__systems, @named ground_src = ThermalComponents.Sources.PrescribedTemperature(; __overrides = __sub_ground_src_overrides))
   # Subcomponent wall of type ThermalComponents.Components.ThermalResistor
-  wall_overrides = __pop_subcomponent_overrides!(__overrides, "wall")
-  push!(__systems, @named wall = ThermalComponents.Components.ThermalResistor(; R=R_wall, __overrides = wall_overrides))
+  __sub_wall_overrides = __pop_subcomponent_overrides!(__overrides, "wall")
+  push!(__systems, @named wall = ThermalComponents.Components.ThermalResistor(; R=R_wall, __overrides = __sub_wall_overrides))
   # Subcomponent win of type ThermalComponents.Components.ThermalResistor
-  win_overrides = __pop_subcomponent_overrides!(__overrides, "win")
-  push!(__systems, @named win = ThermalComponents.Components.ThermalResistor(; R=R_win, __overrides = win_overrides))
+  __sub_win_overrides = __pop_subcomponent_overrides!(__overrides, "win")
+  push!(__systems, @named win = ThermalComponents.Components.ThermalResistor(; R=R_win, __overrides = __sub_win_overrides))
   # Subcomponent roof of type ThermalComponents.Components.ThermalResistor
-  roof_overrides = __pop_subcomponent_overrides!(__overrides, "roof")
-  push!(__systems, @named roof = ThermalComponents.Components.ThermalResistor(; R=R_roof, __overrides = roof_overrides))
+  __sub_roof_overrides = __pop_subcomponent_overrides!(__overrides, "roof")
+  push!(__systems, @named roof = ThermalComponents.Components.ThermalResistor(; R=R_roof, __overrides = __sub_roof_overrides))
   # Subcomponent slab of type ThermalComponents.Components.ThermalResistor
-  slab_overrides = __pop_subcomponent_overrides!(__overrides, "slab")
-  push!(__systems, @named slab = ThermalComponents.Components.ThermalResistor(; R=R_slab, __overrides = slab_overrides))
+  __sub_slab_overrides = __pop_subcomponent_overrides!(__overrides, "slab")
+  push!(__systems, @named slab = ThermalComponents.Components.ThermalResistor(; R=R_slab, __overrides = __sub_slab_overrides))
   # Subcomponent infil of type ThermalComponents.Components.ThermalResistor
-  infil_overrides = __pop_subcomponent_overrides!(__overrides, "infil")
-  push!(__systems, @named infil = ThermalComponents.Components.ThermalResistor(; R=R_infil, __overrides = infil_overrides))
+  __sub_infil_overrides = __pop_subcomponent_overrides!(__overrides, "infil")
+  push!(__systems, @named infil = ThermalComponents.Components.ThermalResistor(; R=R_infil, __overrides = __sub_infil_overrides))
   # Subcomponent cap of type DynamicSteadyState.HeatCapacitorNoInit
-  cap_overrides = __pop_subcomponent_overrides!(__overrides, "cap")
-  push!(__systems, @named cap = DynamicSteadyState.HeatCapacitorNoInit(; C=C, __overrides = cap_overrides))
+  __sub_cap_overrides = __pop_subcomponent_overrides!(__overrides, "cap")
+  push!(__systems, @named cap = DynamicSteadyState.HeatCapacitorNoInit(; C=C, __overrides = __sub_cap_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

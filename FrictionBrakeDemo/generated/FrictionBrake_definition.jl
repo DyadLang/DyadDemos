@@ -183,8 +183,8 @@
   push!(__eqs, T_brake_magnitude ~ T_brake_per_wheel * N_wheels)
   push!(__eqs, P_friction_total ~ T_brake_magnitude * abs(ω))
   push!(__eqs, shaft.tau ~ sign(ω) * T_brake_magnitude)
-  push!(__eqs, disk.Q_flow ~ -f_partition * P_friction_total / N_wheels)
-  push!(__eqs, pad.Q_flow ~ -(1 - f_partition) * P_friction_total / N_wheels)
+  push!(__eqs, disk.Q_flow ~ -(f_partition * P_friction_total / N_wheels))
+  push!(__eqs, pad.Q_flow ~ -((1 - f_partition) * P_friction_total / N_wheels))
 
   # Return completely constructed System
   return System(__eqs, ModelingToolkit.t_nounits, __vars, __params; systems=__systems, initial_conditions=__initial_conditions, guesses=__guesses, name, initialization_eqs=__initialization_eqs, bindings=__bindings, assertions=__assertions)

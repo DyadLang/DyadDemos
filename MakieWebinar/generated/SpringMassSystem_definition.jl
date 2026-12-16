@@ -7,6 +7,7 @@
 @doc Markdown.doc"""
    SpringMassSystem(; name, __overrides)
 
+
 Spring-mass system with external force input.
 
 ## Connectors
@@ -59,20 +60,20 @@ Spring-mass system with external force input.
 
   ### Components
   # Subcomponent mass of type TranslationalComponents.Components.Mass
-  mass_overrides = __pop_subcomponent_overrides!(__overrides, "mass")
-  push!(__systems, @named mass = TranslationalComponents.Components.Mass(; m=Float64(1.0), __overrides = mass_overrides))
+  __sub_mass_overrides = __pop_subcomponent_overrides!(__overrides, "mass")
+  push!(__systems, @named mass = TranslationalComponents.Components.Mass(; m=Float64(1.0), __overrides = __sub_mass_overrides))
   # Subcomponent spring of type TranslationalComponents.Components.Spring
-  spring_overrides = __pop_subcomponent_overrides!(__overrides, "spring")
-  push!(__systems, @named spring = TranslationalComponents.Components.Spring(; c=Float64(10.0), s_rel0=Float64(0.0), __overrides = spring_overrides))
+  __sub_spring_overrides = __pop_subcomponent_overrides!(__overrides, "spring")
+  push!(__systems, @named spring = TranslationalComponents.Components.Spring(; c=Float64(10.0), s_rel0=Float64(0.0), __overrides = __sub_spring_overrides))
   # Subcomponent fixed of type TranslationalComponents.Components.Fixed
-  fixed_overrides = __pop_subcomponent_overrides!(__overrides, "fixed")
-  push!(__systems, @named fixed = TranslationalComponents.Components.Fixed(; s0=Float64(0.0), __overrides = fixed_overrides))
+  __sub_fixed_overrides = __pop_subcomponent_overrides!(__overrides, "fixed")
+  push!(__systems, @named fixed = TranslationalComponents.Components.Fixed(; s0=Float64(0.0), __overrides = __sub_fixed_overrides))
   # Subcomponent force_source of type TranslationalComponents.Sources.Force
-  force_source_overrides = __pop_subcomponent_overrides!(__overrides, "force_source")
-  push!(__systems, @named force_source = TranslationalComponents.Sources.Force(; __overrides = force_source_overrides))
+  __sub_force_source_overrides = __pop_subcomponent_overrides!(__overrides, "force_source")
+  push!(__systems, @named force_source = TranslationalComponents.Sources.Force(; __overrides = __sub_force_source_overrides))
   # Subcomponent ground of type TranslationalComponents.Components.Fixed
-  ground_overrides = __pop_subcomponent_overrides!(__overrides, "ground")
-  push!(__systems, @named ground = TranslationalComponents.Components.Fixed(; s0=Float64(0.0), __overrides = ground_overrides))
+  __sub_ground_overrides = __pop_subcomponent_overrides!(__overrides, "ground")
+  push!(__systems, @named ground = TranslationalComponents.Components.Fixed(; s0=Float64(0.0), __overrides = __sub_ground_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

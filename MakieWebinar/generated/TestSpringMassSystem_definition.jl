@@ -52,11 +52,11 @@
 
   ### Components
   # Subcomponent step_force of type BlockComponents.Sources.Step
-  step_force_overrides = __pop_subcomponent_overrides!(__overrides, "step_force")
-  push!(__systems, @named step_force = BlockComponents.Sources.Step(; height=Float64(5.0), offset=Float64(0.0), start_time=0.1, __overrides = step_force_overrides))
+  __sub_step_force_overrides = __pop_subcomponent_overrides!(__overrides, "step_force")
+  push!(__systems, @named step_force = BlockComponents.Sources.Step(; height=Float64(5.0), offset=Float64(0.0), start_time=0.1, __overrides = __sub_step_force_overrides))
   # Subcomponent system of type MakieWebinar.SpringMassSystem
-  system_overrides = __pop_subcomponent_overrides!(__overrides, "system")
-  push!(__systems, @named system = MakieWebinar.SpringMassSystem(; __overrides = system_overrides))
+  __sub_system_overrides = __pop_subcomponent_overrides!(__overrides, "system")
+  push!(__systems, @named system = MakieWebinar.SpringMassSystem(; __overrides = __sub_system_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))
