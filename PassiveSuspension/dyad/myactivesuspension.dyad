@@ -157,7 +157,8 @@ metadata {
 end
 
 analysis ActiveSuspensionTransient
-  extends TransientAnalysis(stop = 10, dtmax = 0.01)
+  # Dyad 3.6 defaults to AutoImplicit(); Auto() is as accurate and 8x faster here.
+  extends TransientAnalysis(stop = 10, dtmax = 0.01, alg = ODEAlg.Auto())
   model = MyActiveSuspension()
 relations
 end

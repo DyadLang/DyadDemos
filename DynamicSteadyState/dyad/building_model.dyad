@@ -1064,7 +1064,8 @@ metadata {
 end
 
 analysis DiurnalOperation
-  extends TransientAnalysis(stop = 86400.0)
+  # Dyad 3.6 defaults to AutoImplicit(); Auto() is as accurate and 2x faster here.
+  extends TransientAnalysis(stop = 86400.0, alg = ODEAlg.Auto())
   model = TestDiurnalOperation()
 relations
 end

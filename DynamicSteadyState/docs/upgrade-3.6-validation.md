@@ -32,14 +32,19 @@ The earlier [3.5 validation](upgrade-3.5-validation.md) is kept as a record.
 Before this validation, the kernel was pinned to 3.6.0, compat was bumped, the editor
 channel was set to dyad-3.6.0, and `generated/` was regenerated with the 3.6.0 CLI. The
 project is a root workspace member. `Pkg.resolve`/`Pkg.update` were not run and no
-dependencies were changed. No model parameters, solver settings or initialisation
-were changed.
+dependencies were changed. No model parameters or initialisation were changed.
+
+After the first validation, `dyad/building_model.dyad` was changed so that
+`DiurnalOperation` declares `alg = ODEAlg.Auto()` (the Dyad 3.5 default) instead of
+relying on the 3.6 default `AutoImplicit()`. See [Solver choice](#solver-choice).
+`dyad compile .` was clean and rewrote only `generated/DiurnalOperation_definition.jl`,
+where only the `alg` default changed.
 
 ## Analysis inventory
 
 - `HVACSizing` (steady state)
 - `ColdNightSizing` (steady state)
-- `DiurnalOperation` (transient, 86400 s)
+- `DiurnalOperation` (transient, 86400 s; `alg = ODEAlg.Auto()` declared since the solver choice, previously the 3.6 default `AutoImplicit`)
 
 No training analyses are defined.
 
@@ -60,21 +65,53 @@ from 0 to 86400 s inclusive (289 samples).
 | `ColdNightSizing` / zone 1 (W) | 7557.5975976 | 7557.5975976 | +0 | 0 |
 | `ColdNightSizing` / zone 2 (W) | 1924.76767819 | 1924.76767819 | +2.27374e-13 | 2.27374e-13 |
 | `ColdNightSizing` / zone 3 (W) | 7040.93093093 | 7040.93093093 | +0 | 0 |
-| `DiurnalOperation` / zone 1 (K) | 292.731472903 | 292.731473677 | +7.73768e-07 | 0.000677969 |
-| `DiurnalOperation` / zone 2 (K) | 293.733159222 | 293.733159325 | +1.03041e-07 | 0.00127799 |
-| `DiurnalOperation` / zone 3 (K) | 292.823758039 | 292.823758467 | +4.27510e-07 | 0.00106000 |
+| `DiurnalOperation` / zone 1 (K) | 292.731472903 | 292.731476399 | +3.49548e-06 | 0.000338179 |
+| `DiurnalOperation` / zone 2 (K) | 293.733159222 | 293.733159684 | +4.62373e-07 | 0.00254045 |
+| `DiurnalOperation` / zone 3 (K) | 292.823758039 | 292.823759971 | +1.93248e-06 | 0.000215850 |
 
+The `DiurnalOperation` rows are for the declared `Auto()` (after the solver choice).
 The steady-state capacities agree to rounding. The diurnal temperatures differ by at
-most 1.3 mK during the day and by under 1 µK at the end. The 3.4 → 3.5 differences were of
-the same size (up to 3.6 mK). The 3.6 adaptive solve saved 896 points against 461 on
-3.5. The analysis settings are unchanged, so this reflects different step choices in the
-updated solver stack. The sampled comparison uses dense interpolation on the common
-300 s grid.
+most 2.5 mK during the day and by under 4 µK at the end. The 3.4 → 3.5 differences were of
+the same size (up to 3.6 mK). With `Auto()` the 3.6 solve saves 456 points, against 461 on
+3.5, but it is **not** bit-identical to 3.5: the step sequence differs. Against a tight
+reference (`Rodas5P`, abstol = reltol = 1e-10) the three solves have the same error size:
+3.5 `Auto()` 1.6 mK, 3.6 `Auto()` 1.9 mK, 3.6 `AutoImplicit()` 2.0 mK (maximum over the
+three zones on the 300 s grid). So these differences are solver error at the declared
+tolerances (1e-6), not a model change. The sampled comparison uses dense interpolation on
+the common 300 s grid.
+
+Before the solver choice (3.6 on its default `AutoImplicit()`), the 3.6 − 3.5 differences
+were: zone 1 final +7.73768e-07 K, max 0.000677969 K; zone 2 +1.03041e-07 K, max
+0.00127799 K; zone 3 +4.27510e-07 K, max 0.00106000 K. That solve saved 896 points.
+
+## Solver choice
+
+Dyad 3.6 changed the default `alg` of every `TransientAnalysis` from `Auto()` to
+`AutoImplicit()`. `DiurnalOperation` did not set `alg`, so both were measured (the two
+steady-state analyses do not use a transient solver):
+
+- **Reference:** `Rodas5P` at abstol = reltol = 1e-10, checked against `Vern9` at 1e-12
+  (3 states, identity mass matrix). The two references agree to 2.6e-7 K.
+- **Runs:** `Auto()` and `AutoImplicit()` at the declared settings (only `alg` changed).
+  Error = maximum absolute error against the reference over the three zone temperatures
+  on the 300 s grid. Time = best of 20 `run_analysis(setup)` calls after one warm-up
+  (problem construction excluded). Both returned `Success`.
+
+| Analysis | Auto err (K) | AutoImplicit err (K) | Auto time (ms) | AutoImplicit time (ms) | Accepted steps Auto / AutoImplicit | Chosen |
+|---|---:|---:|---:|---:|---:|---|
+| `DiurnalOperation` | 1.85e-3 | 1.96e-3 | 0.81 | 1.74 | 455 / 895 | `Auto()` |
+
+Both solvers are equally accurate (final error 5.8e-6 K vs 8.5e-6 K), and `Auto()` is 2.1×
+faster with half the saved points, so the analysis now declares `alg = ODEAlg.Auto()`. The
+measurement used a temporary script (not committed) that builds
+`setup_analysis(DiurnalOperation__Spec())` once and changes `alg`/tolerances with
+`update_parameters`.
 
 ## Tests
 
 `Pkg.instantiate()` then `Pkg.test(; allow_reresolve=false)` on `dyad-3.6.0`:
-**passed, 15/15 assertions** in "Building sizing and operation analyses" (111 s). The
+**passed, 15/15 assertions** in "Building sizing and operation analyses" (111 s). After the
+solver choice: **passed, 15/15** again (114 s). The
 generated component testset loads and has zero assertions.
 
 ## Docs environment

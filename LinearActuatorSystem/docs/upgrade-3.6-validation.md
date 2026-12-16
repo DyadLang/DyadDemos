@@ -15,7 +15,9 @@ same layout as the other projects' 3.5 reports.
 
 ## Source changes
 
-- No `.dyad`, `src/` or `test/` changes were needed. Before this validation,
+- `dyad/hello.dyad`: the template `World` analysis now declares `alg = ODEAlg.Auto()`, the
+  3.5 default solver, after the measurement in "Solver choice" below. Nothing else in
+  `.dyad`, `src/` or `test/` changed. No change was needed for the upgrade itself. Before this validation,
   `[dyad] kernel` was set to 3.6.0, compat was bumped to the dyad-3.6.0 distribution
   (BlockComponents 5.1.0, Electrical/Translational 3.0.1), the editor channel in
   `.vscode/settings.json` was set to dyad-3.6.0, and `generated/` was regenerated with the
@@ -63,7 +65,7 @@ compared. Differences are absolute, in each signal's units.
 | `LinearActuatorTransient` / `carriage_mass.s` (m) | -3.35769923e-5 | -3.35769922e-5 | +1.0e-13 | 2.79e-10 |
 | `LinearActuatorTransient` / `hall.n` (rpm) | 2.0e-13 | -1.1e-12 | -1.3e-12 | 9.84e-4 |
 | `LinearActuatorTransient` / `current_sensor.i` (A) | 2.54647908947 | 2.54647908947 | +8.4e-15 | 1.47e-5 |
-| `World` / `T` (K) | 299.999990711 | 299.999999991 | +9.28e-6 | 1.26e-3 |
+| `World` / `T` (K), now `Auto()` | 299.999990711 | 299.999990711 | 0 | 0 |
 
 Largest state differences per analysis:
 
@@ -74,11 +76,14 @@ Largest state differences per analysis:
 - `TestLeadScrewDriveTrainTransient`: `screw_inertia.w` 6.25e-6 rad/s.
 - The other analyses are at or below 2.3e-6.
 
-The template `World` analysis has default (loose) tolerances. Its 1.26 mK peak
-difference comes from different adaptive steps (67 saved points on 3.6 against 36 on 3.5).
+The template `World` analysis has default (loose) tolerances. On the 3.6 default solver
+(`AutoImplicit()`) its peak difference was 1.26 mK (final +9.28e-6 K; 67 saved points on
+3.6 against 36 on 3.5). After it was switched to `alg = ODEAlg.Auto()`, the 3.6 rerun is
+identical to the saved 3.5 output (36 points, difference 0). The other six rows were
+measured with the 3.6 default and were bit-identical when rerun after the change.
 Every final value agrees with the analytic targets in `dyad/ComponentTests.dyad`
-(−11.7647 A, 5.8824 A, −2/24, 95.4930 rpm, 0.157080 m/s, 0 rpm) on both versions. No
-solver settings were changed.
+(−11.7647 A, 5.8824 A, −2/24, 95.4930 rpm, 0.157080 m/s, 0 rpm) on both versions. The
+component-test analyses keep their solver settings.
 
 ## Tests
 
@@ -86,6 +91,38 @@ solver settings were changed.
 These are the generated snapshot/expectation tests: five component tests against
 `test/snapshots/*.ref`, plus the `Hello` initial-value test. No snapshots were refreshed.
 On the 3.5 baseline with `julia +dyad-3.5.0`, the same `Pkg.test()` also passes 514/514.
+After the `World` switch to `Auto()`, `dyad compile .` is clean and `Pkg.test()` passes
+514/514 (114 s). The `Hello` test checks only the initial value.
+
+## Solver choice
+
+Each analysis was measured on 3.6 with `ODEAlg.Auto()` and with the 3.6 default
+`ODEAlg.AutoImplicit()` at its declared tolerances. The error is the largest absolute
+difference from a tight reference over the 201-point grid and the signal set used above
+(all unknowns plus the listed observables). The reference is `Vern9` at abstol = reltol = 1e-12. It
+agrees with `Rodas5P` at 1e-10 to ≤ 6e-10 except where the 1e-10 run is itself
+limited: `hall.n` 1.6e-7 rpm (1.7e-9 relative), `screw_inertia.w` 4.7e-8 rad/s and the
+speed-loop integrator 6.5e-7 (both ~1e-10 relative). Times are the best of 3 solves after a warm-up,
+without problem construction. A switch to `Auto()` needed a clearly smaller error (≥ ~3×)
+at no more than ~1.5× the time, or similar error at ≥ ~1.5× less time.
+
+| Analysis | Auto err | AutoImplicit err | Auto time | AutoImplicit time | Chosen |
+|---|---:|---:|---:|---:|---|
+| `World` | 2.0e-04 K | 1.27e-03 K | 0.4 ms (36 saves) | 0.5 ms (67) | **`Auto()`**: 6.3× more accurate, 1.2× faster (see note) |
+| `TestAveragedHBridgeTransient` | 3.3e-06 A (`bridge.b.i`) | 8.6e-08 A | 0.4 ms (114) | 0.8 ms (163) | default: Auto 1.7× faster but 39× less accurate |
+| `TestAveragedPWMTransient` | 6.9e-09 | 5.5e-10 | 2.6 ms (2103) | 5.9 ms (2208) | default: Auto 2.3× faster but 12× less accurate |
+| `TestHallSpeedSensorTransient` | 2.2e-06 rpm (`hall.n`) | 9.7e-09 rpm | 0.5 ms (95) | 0.7 ms (117) | default: Auto 220× less accurate |
+| `TestLeadScrewDriveTrainTransient` | 6.2e-06 rad/s (`screw_inertia.w`) | 4.7e-07 rad/s | 0.5 ms (89) | 1.0 ms (165) | default: Auto 2.1× faster but 13× less accurate |
+| `TestSpeedProfileTransient` | 0 | 0 | 0.2 ms | 0.2 ms | default: no states |
+| `LinearActuatorTransient` | 4.2e-03 (`speed_pi.integrator.x`) | 3.3e-04 | 3.7 ms (931) | 5.1 ms (951) | default: Auto 1.35× faster but 13× less accurate |
+
+Note on `World`: the largest error over the run is 6.3× smaller with `Auto()`. Its final
+value is less accurate, 9.3e-6 K against 8.8e-9 K, but that is still 3e-8 relative
+and 100× below the peak error. On the analyses with tight tolerances, `Auto()` picks `Vern7`
+(switching to `Rodas5P` on PWM, Hall and LinearActuator), and `AutoImplicit()`
+picks `Rodas5P`. Rodas5P is the more accurate of the two at the same tolerance. The
+measurement script is `scratchpad/sc_sat_mb_la_cl/solver_choice.jl` with config `la.jl`
+(not committed).
 
 ## Docs and scripts environments
 

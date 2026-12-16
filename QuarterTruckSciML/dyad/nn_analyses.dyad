@@ -13,7 +13,8 @@
 
 "Sanity: sin-driven gray-box truck with random NN init (should integrate cleanly but NOT match the GT)."
 analysis AnalysisFullNNSin
-  extends TransientAnalysis(stop=5.0, saveat=0.01)
+  # Dyad 3.6 defaults to AutoImplicit(); Auto() is 8.7x more accurate here at similar cost.
+  extends TransientAnalysis(stop=5.0, saveat=0.01, alg=ODEAlg.Auto())
   model = TestQuarterTruckFullNNSin()
 end
 

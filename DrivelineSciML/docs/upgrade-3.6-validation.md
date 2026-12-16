@@ -34,13 +34,19 @@ The earlier [3.5 validation](upgrade-3.5-validation.md) and its
 - `README.md`: commands now use `julia +dyad-3.6.0`, and the validation section links to
   this report.
 
+- `dyad/harnesses.dyad`: `TestDrivelineChirpMaxwellOnlyTransient` and
+  `TestDrivelineSlowCycleTransient` now set `alg = ODEAlg.Auto()`, the 3.5
+  default, because it is more accurate or faster there (see
+  [Solver choice](#solver-choice)). The other transients keep the 3.6 default.
+
 No model equations, parameters, data, bounds, tolerances, step limits, horizons or
 optimizer budgets were changed.
 
 ## Tests
 
 `Pkg.instantiate()` followed by `Pkg.test()` on `dyad-3.6.0` **passed 27/27 assertions**
-(215 s including precompilation):
+(215 s including precompilation). The suite was rerun after the
+[solver choice](#solver-choice) change and passed 27/27 again:
 
 | Testset | Pass |
 |---|---:|
@@ -84,7 +90,49 @@ Over **all** states, `J_eng.w` has the largest difference in every dynamic harne
 except slow cycle, where the accumulated angles `J_load.phi`/`J_eng.phi` differ by
 9.13e-5 rad. The largest change, 0.0111 rad/s on the high-frequency Maxwell-only
 chirp, is about 0.008% of the 147 rad/s speed scale. The 3.4 → 3.5 change on that
-analysis was 0.0142 rad/s. Default solver selection and tolerances were kept.
+analysis was 0.0142 rad/s.
+
+The table above was measured with the Dyad 3.6 default solver
+(`ODEAlg.AutoImplicit()`) on every harness. Two harnesses now declare
+`alg = ODEAlg.Auto()` (see [Solver choice](#solver-choice)). Rerun with that setting
+against the same saved 3.5 outputs, their `J_eng.w` changes shrink:
+
+| Analysis (now `Auto()`) | 3.6 final | Final change | Max sampled abs. difference | RMS difference |
+|---|---:|---:|---:|---:|
+| TestDrivelineChirpMaxwellOnlyTransient | 147.271079831 | +5.38e-6 | 3.48e-4 | 9.44e-5 |
+| TestDrivelineSlowCycleTransient | -60.7338254737 | +8.39e-8 | 2.24e-6 | 2.68e-7 |
+
+`J_eng.w` is still the largest change over all states for both. The other three
+harnesses keep the 3.6 default, so their rows above still apply.
+
+## Solver choice
+
+The 3.6 compiler changed the default `TransientAnalysis` solver from `ODEAlg.Auto()`
+to `ODEAlg.AutoImplicit()`. Each plain transient was solved at its declared
+tolerances (abstol = reltol = 1e-6, declared `saveat`) with both settings and
+compared with a reference: Rodas5P at abstol = reltol = 1e-10, cross-checked against
+Vern9 at 1e-12 (`J_eng.w` agreement ≤ 1.5e-7 rad/s in every harness). Errors are
+the maximum `J_eng.w` error (rad/s) over the saved grid. Times are the best of 10
+`run_analysis` calls on a prebuilt setup after a warm-up, on a shared machine,
+so treat ratios as ±10%. Every run returned `Success`. On these models `Auto()`
+detects stiffness and runs mostly on its Rosenbrock branch, but with fewer steps.
+
+| Analysis | Auto err | AutoImplicit err | Auto time | AutoImplicit time | Chosen |
+|---|---:|---:|---:|---:|---|
+| TestDrivelineChirpTransient | 4.38e-4 | 1.04e-3 | 0.039 s | 0.052 s | AutoImplicit (default): 2.4× more accurate on `J_eng.w`, but 1.3× faster only, and 2.2× less accurate over all states scaled |
+| TestDrivelineChirpMaxwellOnlyTransient | 3.87e-4 | 1.14e-2 | 0.044 s | 0.050 s | **Auto()**: 29× more accurate, same cost |
+| TestDrivelineSlowCycleTransient | 7.39e-5 | 1.07e-4 | 0.031 s | 0.050 s | **Auto()**: as accurate (1.45× smaller error), 1.55× faster |
+| TestDrivelineTipInTransient | 2.11e-3 | 1.56e-3 | 0.031 s | 0.083 s | AutoImplicit (default): `Auto()` is 2.7× faster but its final error is 6.6× larger (1.7e-3 vs 2.6e-4) and its scaled all-state error 10× larger |
+| TestTipInTorqueTransient | — | — | — | — | AutoImplicit (default): signal-only, no states, so no solver runs |
+
+Accepted steps (Auto / AutoImplicit): chirp 20892 / 24047, Maxwell-only 21662 /
+24134, slow cycle 15457 / 19448, tip-in 8915 / 21422. The comparison driver is
+not part of the repository.
+
+These transients don't produce the committed measurement CSVs.
+`scripts/generate_calibration_data.jl` compiles the harness components itself and
+solves them at 1e-9 with its own solver call, so this change does not affect
+`assets/data/`. The calibration analyses set `alg = ODEAlg.Tsit5()` and are unchanged.
 
 ## Calibration results
 

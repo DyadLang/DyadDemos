@@ -192,16 +192,19 @@ relations
 end
 
 analysis StrongDampingAnalysis
-  extends TransientAnalysis(stop = 10.0)
+  # Dyad 3.6 defaults to AutoImplicit(); Auto() is ~5x more accurate and 1.4x faster here.
+  extends TransientAnalysis(stop = 10.0, alg = ODEAlg.Auto())
   model = TestStrongDamping()
 end
 
 analysis WeakDampingAnalysis
-  extends TransientAnalysis(stop = 10.0)
+  # Dyad 3.6 defaults to AutoImplicit(); Auto() is ~650x more accurate and 4x faster here.
+  extends TransientAnalysis(stop = 10.0, alg = ODEAlg.Auto())
   model = TestWeakDamping()
 end
 
 analysis NoDampingAnalysis
-  extends TransientAnalysis(stop = 10.0)
+  # Dyad 3.6 defaults to AutoImplicit(); Auto() is ~770x more accurate and 11x faster here.
+  extends TransientAnalysis(stop = 10.0, alg = ODEAlg.Auto())
   model = TestNoDamping()
 end

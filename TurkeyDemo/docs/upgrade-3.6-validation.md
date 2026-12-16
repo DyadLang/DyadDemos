@@ -14,15 +14,21 @@ OrdinaryDiffEqBDF 2.4.12 → 2.4.14, OrdinaryDiffEqCore 4.18.1 → 4.19.1.
 
 ## Source changes
 
-No `.dyad`, `src/` or `test/` changes were needed. The coordinator's kernel
-bump, compat bump and regeneration with the 3.6.0 CLI compile and run unchanged.
-The regenerated model code differs from 3.5 only in the names of local
-override variables. `README.md` now names Dyad 3.6 / `dyad-3.6.0` and links
-this report. Model physics, parameters and solver settings are unchanged.
+No `.dyad`, `src/` or `test/` changes were needed to compile and run. The
+coordinator's kernel bump, compat bump and regeneration with the 3.6.0 CLI
+compile and run unchanged. The regenerated model code differs from 3.5 only in
+the names of local override variables. `README.md` now names Dyad 3.6 /
+`dyad-3.6.0` and links this report. Model physics and parameters are unchanged.
+
+After the first validation, `dyad/TurkeyDiscretizedSphere.dyad` was changed so
+that `TurkeySphereCooking` declares `alg = ODEAlg.Auto()` (the Dyad 3.5 default)
+instead of relying on the 3.6 default `AutoImplicit()`. See
+[Solver choice](#solver-choice). `generated/TurkeySphereCooking_definition.jl` was
+regenerated with `dyad compile .`; only its `alg` default changed.
 
 ## Analysis inventory
 
-- TurkeySphereCooking (14400 s, saveat = 60 s, default `AutoImplicit`, abstol = reltol = 1e-6)
+- TurkeySphereCooking (14400 s, saveat = 60 s, abstol = reltol = 1e-6; `alg = ODEAlg.Auto()` declared since the solver choice, previously the 3.6 default `AutoImplicit`)
 
 No training or calibration analyses are defined.
 
@@ -30,6 +36,17 @@ No training or calibration analyses are defined.
 
 The analysis returns `Success` on both versions and reaches 14400 s. Center and
 surface temperatures were compared every 60 s, with both endpoints included.
+
+**After the solver choice** (3.6 declares `Auto()`, the solver 3.5 used by default):
+
+| Analysis / observable | 3.5 final | 3.6 final | Final change (3.6 − 3.5) | Maximum sampled absolute difference |
+|---|---:|---:|---:|---:|
+| `TurkeySphereCooking` / center (K) | 369.707430455 | 369.707430456 | +1.26829e-09 | 2.72962e-09 |
+| `TurkeySphereCooking` / surface (K) | 436.700025752 | 436.700025752 | -4.46221e-11 | 5.52234e-10 |
+
+3.6 now reproduces 3.5 to about 3e-9 K, about the same as the 3.4 → 3.5 change (≤ 1.3e-6 K).
+
+**Before the solver choice** (3.6 on its default `AutoImplicit()`):
 
 | Analysis / observable | 3.5 final | 3.6 final | Final change (3.6 − 3.5) | Maximum sampled absolute difference |
 |---|---:|---:|---:|---:|
@@ -48,17 +65,39 @@ both versions with `abstol = reltol = 1e-10`:
 
 The converged solutions agree to about 1e-9 K, so the model is unchanged. The
 difference comes from the adaptive implicit solver's path at the declared 1e-6
-tolerances. On 3.6 the error at the declared tolerances is about 10× larger
-than on 3.5: up to 3.6e-3 K, about 1e-5 relative, which is still well within
-what reltol = 1e-6 allows over a 4-hour integration. The cause (a likely candidate
-is the OrdinaryDiffEqBDF / OrdinaryDiffEqCore patch updates behind `AutoImplicit`)
-was not investigated further. The declared tolerances were not changed.
+tolerances. With the `AutoImplicit()` default, the 3.6 error at the declared tolerances was about
+10× larger than on 3.5: up to 3.6e-3 K, about 1e-5 relative, which is still within
+what reltol = 1e-6 allows over a 4-hour integration. The cause is the solver
+default (`Auto()` → `AutoImplicit()`, dyad-lang#2409), not a library change: with
+`Auto()` the 3.6 result matches 3.5 to 3e-9 K (table above). The declared
+tolerances were not changed.
+
+## Solver choice
+
+Dyad 3.6 changed the default `alg` of every `TransientAnalysis` from `Auto()` to
+`AutoImplicit()`. `TurkeySphereCooking` did not set `alg`, so both were measured:
+
+- **Reference:** `Rodas5P` at abstol = reltol = 1e-10, checked against `Vern9` at
+  1e-12 (10 states, identity mass matrix). The two references agree to 3.9e-9 K.
+- **Runs:** `Auto()` and `AutoImplicit()` at the declared settings (only `alg`
+  changed). Error = maximum absolute error against the reference over center and
+  surface temperature on the 60 s grid. Time = best of 3 `run_analysis(setup)`
+  calls after one warm-up (problem construction excluded). Both returned `Success`.
+
+| Analysis | Auto err (K) | AutoImplicit err (K) | Auto time (ms) | AutoImplicit time (ms) | Accepted steps Auto / AutoImplicit | Chosen |
+|---|---:|---:|---:|---:|---:|---|
+| `TurkeySphereCooking` | 3.69e-4 (center; surface 6.2e-5) | 3.58e-3 (center; surface 3.0e-3) | 0.39 | 0.66 | 40 / 104 | `Auto()` |
+
+`Auto()` is about 10× more accurate (final error 1.4e-4 K vs 1.1e-3 K) and 1.7×
+faster, so the analysis now declares `alg = ODEAlg.Auto()`. The measurement used a
+temporary script (not committed) that builds `setup_analysis(TurkeySphereCooking__Spec())`
+once and changes `alg`/tolerances with `update_parameters`.
 
 ## Tests
 
 `Pkg.instantiate()` on dyad-3.6.0 succeeded, using the root workspace
 manifest without re-resolving it. `test/runtests.jl` passed **6/6** analysis
-assertions. The generated component testset loads and has zero assertions.
+assertions, both before and after the solver choice. The generated component testset loads and has zero assertions.
 
 `scripts/Project.toml` (a member of this project's workspace) and the separate
 `docs/Project.toml` environment both instantiate on dyad-3.6.0. The docs

@@ -18,7 +18,10 @@ Parquet2 0.2.37.
 ## Source changes
 
 - `generated/` was regenerated with the Dyad 3.6.0 CLI. No `.dyad` source
-  changes were needed.
+  changes were needed for the upgrade itself.
+- `dyad/Models/Tests/TestTNNModel.dyad`: `TestTNNModelAnalysis` now sets
+  `alg = ODEAlg.Auto()`, the 3.5 default, because it is more accurate and faster
+  there (see [Solver choice](#solver-choice)).
 - `Project.toml`: the LazyArrays bound was lifted from `2.13.1 - 2.14.4` to
   `2.13.1 - 2`. The cap existed because LazyArrays 2.14.5+ needs ArrayLayouts 1.15
   and Dyad 3.5 bundled 1.14. Dyad 3.6 bundles ArrayLayouts 1.16.1, so LazyArrays
@@ -93,7 +96,35 @@ stiff branch. On 3.5 the solve runs `Tsit5` throughout (choice 1). On 3.6 it run
 `Rosenbrock23` (choice 3) from the first step, with the same `abstol`/`reltol`.
 This explains the larger number of saved points (41 vs 15 and 1282 vs 318). The
 final-state changes stay below 0.001 °C. The story analyses set their own solver
-and are not affected.
+and are not affected. The numbers in the table above were measured with the 3.6
+default. `TestTNNModelAnalysis` now declares `alg = ODEAlg.Auto()` (see
+[Solver choice](#solver-choice)). Rerun with that setting, it saves 15 points like
+3.5, and its final state differs from 3.5 by 3.2e-11 (6e-9 °C). The time grids differ
+by up to 0.28 s. Linear interpolation onto the 3.5 times therefore gives a sampled
+difference of up to 3.1e-6 (0.0006 °C), which mostly comes from interpolating
+between the 15 coarse points rather than from the solution.
+`TestTNNProfileAnalysis` keeps the 3.6 default.
+
+### Solver choice
+
+Each transient was solved at its declared tolerances (abstol = reltol = 1e-6,
+saving every step) with `ODEAlg.Auto()` and with the 3.6 default
+`ODEAlg.AutoImplicit()`. Each was compared with a Rodas5P reference at abstol =
+reltol = 1e-10, interpolated to the solver's saved times. Vern9 at 1e-12 agrees
+with the reference to 1.0e-13 (model) and 1.3e-7 (profile). Errors are the maximum
+over the four normalized temperature states `cond_net.T` (×200 for °C). Times are
+the best of 5 `run_analysis` calls on a prebuilt setup after a warm-up. All runs
+returned `Success`.
+
+| Analysis | Auto err | AutoImplicit err | Auto time | AutoImplicit time | Chosen |
+|---|---:|---:|---:|---:|---|
+| Models.Tests.TestTNNModelAnalysis | 9.5e-9 (2e-6 °C) | 4.7e-6 (0.0009 °C) | 0.2 ms | 0.6 ms | **Auto()**: about 490× more accurate and 3× faster (Tsit5 throughout, 14 steps vs 40 Rosenbrock23 steps) |
+| Models.Tests.TestTNNProfileAnalysis | 4.2e-5 (0.008 °C) | 1.8e-5 (0.004 °C) | 1.6 ms | 11.2 ms | AutoImplicit (default): `Auto()` is 7× faster but 2.3× less accurate (final error 1.0e-5 vs 3.9e-7) |
+| Networks.Tests.TestConductanceNetAnalysis | — | — | — | — | AutoImplicit (default): signal-only, no states |
+| Networks.Tests.TestPowerLossNetAnalysis | — | — | — | — | AutoImplicit (default): signal-only, no states |
+
+None of these transients writes committed data. The story analyses (A1–A7) use
+their own solver settings and are unchanged.
 
 ### Training (A2) and reload (A3)
 
@@ -120,7 +151,8 @@ On 3.6, A3 reproduces A2's prediction exactly: the RMS vectors are identical.
 
 ## Tests
 
-`Pkg.test()` on 3.6 passed **103/103** assertions:
+`Pkg.test()` on 3.6 passed **103/103** assertions, both before and after the
+[solver choice](#solver-choice) change:
 
 | Test set | Assertions |
 |---|---:|

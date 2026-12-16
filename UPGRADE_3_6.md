@@ -31,26 +31,54 @@ release (`main` at `fbed9dc`, run on `dyad-3.5.0`). Validation ran on Windows on
   analysis constructs and runs without it.
 - **Pins.** MotorTemperatureSciML's LazyArrays cap (`≤ 2.14.4`, needed for ArrayLayouts
   1.14 on 3.5) is lifted to `2.13.1 - 2`, which resolves to 2.14.13 with ArrayLayouts
-  1.16.1. MakieWebinar's `OptimizationMOI = "=1.4.1"` pin is **kept**, see open decisions.
+  1.16.1. MakieWebinar's `OptimizationMOI = "=1.4.1"` pin is **kept**, see Decisions.
   The notebooks' fallback DyadOrchestrator pin is now 0.16.3 (the bundled version).
+- **Solver choice.** 39 transient analyses now declare `alg = ODEAlg.Auto()`, each one
+  measured, see below.
 - **Small fixes.** DynamicSteadyState: trailing comments that 3.6 reports as
-  `misplace-comment` were moved, and the generated code is byte-identical. MakieWebinar's
-  `no_damping.jl` accuracy test pins `alg = ODEAlg.Auto()`, see below. README and script
-  commands now use `julia +dyad-3.6.0`.
+  `misplace-comment` were moved, and the generated code is byte-identical. README and
+  script commands now use `julia +dyad-3.6.0`.
 
-## Behaviour change: default transient solver
+## Behaviour change: default transient solver, and per-analysis choice
 
 The 3.6 compiler changes the default `alg` of every `TransientAnalysis` from
-`ODEAlg.Auto()` to `ODEAlg.AutoImplicit()` (dyad-lang#2409). No demo sets `alg`
-explicitly, so every transient now starts on a stiff solver (Rosenbrock23/Rodas5P instead
-of Tsit5/Vern7). Most 3.5 → 3.6 differences come from this, and they are larger than the
-3.4 → 3.5 differences. When 3.6 is rerun with `Auto()` (MakieWebinar, FrictionBrakeDemo,
-MultibodyDemo) or both versions are run at tight tolerances (TurkeyDemo,
-ThermalHouseDemo), the results agree with 3.5 to about 1e-9 or to the earlier 3.4 → 3.5
-sensitivity. The models themselves are unchanged. Side effects at the declared
-tolerances: PassiveSuspension's passive wheel velocity is about 100× less accurate
-against a tight reference (5.9e-4 vs 6.9e-6 m/s), and some solves save more steps
-(FrictionBrake's VehicleCycle saves 2.2× as many).
+`ODEAlg.Auto()` to `ODEAlg.AutoImplicit()` (dyad-lang#2409), so transients start on a
+stiff solver (Rosenbrock23/Rodas5P instead of Tsit5/Vern7). Before the solver choice
+below, this caused most of the 3.5 → 3.6 differences. When 3.6 was rerun with `Auto()`,
+or both versions at tight tolerances, the results agreed with 3.5 to about 1e-9 or to the
+earlier 3.4 → 3.5 sensitivity. The models themselves are unchanged.
+
+Neither default is uniformly better. Every transient analysis that did not already set
+`alg` (76 in 16 projects; CoffeeMugDemo already sets its solvers, and HL20Demo has none)
+was solved at its declared tolerances with both `Auto()` and `AutoImplicit()`. Each was
+compared with a tight-tolerance reference (Rodas5P at 1e-10, cross-checked against a
+second tight solver), and timed. Calibration and training analyses were left alone.
+
+**Rule:** declare `alg = ODEAlg.Auto()` when it is clearly more accurate (≥ ~3× smaller
+error) and not meaningfully slower (≤ ~1.5×), or about as accurate and clearly faster
+(≥ ~1.5×). Otherwise keep the 3.6 default.
+
+**Result: 39 analyses now declare `Auto()`. 37 keep `AutoImplicit()`, including 11
+signal-only harnesses with no states.** Each project's validation doc has a "Solver
+choice" table with both errors and times.
+
+| Project | Now `Auto()` | Notable |
+|---|---|---|
+| MakieWebinar | 17 of 19 | 5–430× more accurate (NoDamping 0.156 → 2e-4). TestDiffusion30x30 and TestFHNWave20x20 stay on the default, which is more accurate there. The `no_damping.jl` test pin was removed. |
+| FrictionBrakeDemo | 5 of 9 | Vehicle runs 630–730× more accurate. VehicleCycle 2.4× faster. Brake/driver analyses stay on the default (up to 26× more accurate there). |
+| PassiveSuspension | 2 of 2 | Passive 86× more accurate and 33× faster. Active 8.6× faster. |
+| CFDReducedOrderModeling | 3 of 5 | The three ROM transients run 20–30× faster and match 3.5 exactly. The CFD truth analyses stay on the default (15× more accurate). |
+| DrivelineSciML | 2 of 5 | MaxwellOnly chirp 29× more accurate, SlowCycle 1.55× faster. |
+| MultibodyDemo | 2 of 4 | Pendulum and SpringDamper 30–41× more accurate. |
+| SatelliteGNC | 1 of 7 | ClosedLoop 5.6× more accurate. FullGNC/6-DOF stay on the default (20–30× more accurate there). |
+| TurkeyDemo, ThermalHouseDemo, DynamicSteadyState | 1 each | Turkey 10× and open-loop house about 5000× more accurate. Diurnal 2.1× faster. |
+| LinearActuatorSystem, FIRFilterComponents | 1 each (`World`) | 6–7× more accurate. |
+| MotorTemperatureSciML | 1 of 4 | TestTNNModel 490× more accurate. |
+| QuarterTruckSciML | 1 of 5 | AnalysisFullNNSin 8.7× more accurate. |
+| HybridTransmission, CLibraryIntegration | 0 | Hybrid is a mass-matrix DAE, where both choices give Rodas5P. In CLib's stateless transient the default is 22× more accurate. |
+
+Several decisions involve sub-millisecond solves, where timing ratios are noisy (±10%
+on a shared machine). DrivelineSciML SlowCycle (1.55×) is right at the threshold.
 
 ## Validation results
 
@@ -60,50 +88,52 @@ also occurs on 3.5.0 (QuarterTruckSciML, see below).
 | Project / detailed results | Analyses | Result and observed 3.5 → 3.6 changes |
 |---|---:|---|
 | [CoffeeMugDemo](CoffeeMugDemo/docs/upgrade-3.6-validation.md) | 2 | All Success; 10/10 tests; largest change 1.37e-8 °C. |
-| [TurkeyDemo](TurkeyDemo/docs/upgrade-3.6-validation.md) | 1 | Success; 6/6 tests; largest change 3.57e-3 K (center). Within 4e-9 K at tight tolerances (solver path). |
-| [ThermalHouseDemo](ThermalHouseDemo/docs/upgrade-3.6-validation.md) | 2 | All Success; 11/11 tests; largest change 3.46e-4 K indoor, 7.1e-4 W heater. Within 6e-10 K at tight tolerances. |
-| [DynamicSteadyState](DynamicSteadyState/docs/upgrade-3.6-validation.md) | 3 | All Success; 15/15 tests; sizing ≤ 2.3e-13 W; diurnal zone temperatures ≤ 1.28 mK sampled, < 1 µK final. |
-| [FrictionBrakeDemo](FrictionBrakeDemo/docs/upgrade-3.6-validation.md) | 9 | All Success; 2121/2121 tests; vehicle position 0.020 m of 2431 m, disk temperature 0.024 K. With `Auto()` ≤ 0.035 K (3.4 → 3.5 level). |
+| [TurkeyDemo](TurkeyDemo/docs/upgrade-3.6-validation.md) | 1 | Success on `Auto()`; 6/6 tests; matches 3.5 to 2.7e-9 K (was 3.6e-3 K on the 3.6 default). |
+| [ThermalHouseDemo](ThermalHouseDemo/docs/upgrade-3.6-validation.md) | 2 | All Success; 11/11 tests; open-loop house on `Auto()` matches 3.5 to 5.3e-11 K; controlled house (default) heater 7.1e-4 W. |
+| [DynamicSteadyState](DynamicSteadyState/docs/upgrade-3.6-validation.md) | 3 | All Success; 15/15 tests; sizing ≤ 2.3e-13 W; diurnal on `Auto()` ≤ 2.5 mK, the same size as either solver's error at the declared 1e-6. |
+| [FrictionBrakeDemo](FrictionBrakeDemo/docs/upgrade-3.6-validation.md) | 9 | All Success; 2121/2121 tests; 5 on `Auto()`; vehicle positions bit-identical to 3.5; largest change 0.024 K heat-cutoff disk temperature (default solver). |
 | [HybridTransmission](HybridTransmission/docs/upgrade-3.6-validation.md) | 1 | Success; 407/407 tests; all 7 states identical to rounding (fuel 1291.969317 g on both). |
-| [PassiveSuspension](PassiveSuspension/docs/upgrade-3.6-validation.md) | 2 | Both pass; 701/701 tests; passive wheel velocity 5.97e-4 m/s (`AutoImplicit` is less accurate here than 3.5's Tsit5). |
-| [LinearActuatorSystem](LinearActuatorSystem/docs/upgrade-3.6-validation.md) | 7 | All Success; 514/514 tests on both; `hall.n` 9.8e-4 rpm, current 1.5e-5 A. |
-| [DrivelineSciML](DrivelineSciML/docs/upgrade-3.6-validation.md) | 7 | All Success; 27/27 tests; engine speed ≤ 0.0111 rad/s; calibration parameters ≤ 0.044%. Chained Stage 2 Success on 3.6, `Infeasible` on 3.5.0. |
-| [QuarterTruckSciML](QuarterTruckSciML/docs/upgrade-3.6-validation.md) | 8 | 5 transients Success, finals within 6e-10; calibration `MaxIters` at 100 iterations on **both** versions; bounded Adam/LBFGS (25/10) change ≤ 3.1e-6; tests 33/34. |
-| [MotorTemperatureSciML](MotorTemperatureSciML/docs/upgrade-3.6-validation.md) | 11 | 11/11 Success on 3.6; 103/103 tests; quick training (A2) Success at 10 outer iterations, 3.6 only; largest change 0.0043 °C story RMS. |
+| [PassiveSuspension](PassiveSuspension/docs/upgrade-3.6-validation.md) | 2 | Both pass on `Auto()`; 701/701 tests; passive wheel velocity 2.9e-6 m/s, active identical to rounding. |
+| [LinearActuatorSystem](LinearActuatorSystem/docs/upgrade-3.6-validation.md) | 7 | All Success; 514/514 tests on both; `World` on `Auto()` identical to 3.5; `hall.n` 9.8e-4 rpm, current 1.5e-5 A. |
+| [DrivelineSciML](DrivelineSciML/docs/upgrade-3.6-validation.md) | 7 | All Success; 27/27 tests; 2 transients on `Auto()` (MaxwellOnly now 3.5e-4 rad/s from 3.5, was 0.0111); calibration parameters ≤ 0.044%. Chained Stage 2 Success on 3.6, `Infeasible` on 3.5.0. |
+| [QuarterTruckSciML](QuarterTruckSciML/docs/upgrade-3.6-validation.md) | 8 | 5 transients Success, finals within 6e-10 (measured before AnalysisFullNNSin moved to `Auto()`); calibration `MaxIters` at 100 iterations on **both** versions; bounded Adam/LBFGS (25/10) change ≤ 3.1e-6; tests 33/34. |
+| [MotorTemperatureSciML](MotorTemperatureSciML/docs/upgrade-3.6-validation.md) | 11 | 11/11 Success on 3.6; 103/103 tests; quick training (A2) Success at 10 outer iterations, 3.6 only; TestTNNModel on `Auto()` (final change 3.2e-11); largest change 0.0043 °C story RMS. |
 | [HL20Demo](HL20Demo/docs/upgrade-3.6-validation.md) | 0 | No declared analyses; 20/20 tests; aerodynamic core constructs. |
-| [SatelliteGNC](SatelliteGNC/docs/upgrade-3.6-validation.md) | 7 | All Success; states ≤ 1.7e-3 m / 9.6e-5 rad; largest sampled change 0.0145 in a 6-DOF jet command (on [-1, 1]). The test suite has 0 assertions. |
-| [MakieWebinar](MakieWebinar/docs/upgrade-3.6-validation.md) | 19 | All Success; 5/5 tests; NoDamping 0.156 N of 43 N (phase), ReactionGrowth 0.33 of 643. With `Auto()` ≤ 1.05e-3, 9 bit-identical. PID autotune: see open decisions. |
-| [FIRFilterComponents](FIRFilterComponents/docs/upgrade-3.6-validation.md) | 2 | Both pass; 7/7 tests; clocked FIR exact against the recurrence (26 ticks); World 1.25e-3 K (relative 4e-6). |
-| [CLibraryIntegration](CLibraryIntegration/docs/upgrade-3.6-validation.md) | 2 | Both Success; 36/36 tests on both using a Windows-adapted runner; tire force 4.0e-5 N; stateful ≤ 9e-13. |
-| [MultibodyDemo](MultibodyDemo/docs/upgrade-3.6-validation.md) | 4 | All Success; 31/31 tests; **TwoTrack car displacement 2.0 → 9.6 m** (MultibodyComponents 0.3.1 wheel-slip change, not the solver). Others ≤ 3e-4. |
-| [CFDReducedOrderModeling](CFDReducedOrderModeling/docs/upgrade-3.6-validation.md) | 5 | All Success; 119/119 tests; largest change 0.0114 K; dashboard RMS identical. |
+| [SatelliteGNC](SatelliteGNC/docs/upgrade-3.6-validation.md) | 7 | All Success; ClosedLoop on `Auto()` matches 3.5 to 6e-14; largest change 0.0145 in a 6-DOF jet command (on [-1, 1], default solver, which is more accurate there). The test suite has 0 assertions. |
+| [MakieWebinar](MakieWebinar/docs/upgrade-3.6-validation.md) | 19 | All Success; 5/5 tests; 17 on `Auto()`, 9 of them bit-identical to 3.5; Diffusion30x30 0.043 sampled (the default is more accurate; 3.5 was off by about that much). PID autotune: see Decisions. |
+| [FIRFilterComponents](FIRFilterComponents/docs/upgrade-3.6-validation.md) | 2 | Both pass; 7/7 tests; clocked FIR exact against the recurrence (26 ticks); `World` on `Auto()` bit-identical to 3.5. |
+| [CLibraryIntegration](CLibraryIntegration/docs/upgrade-3.6-validation.md) | 2 | Both Success; 36/36 tests on both using a Windows-adapted runner; tire force 4.0e-5 N (default solver, more accurate); stateful ≤ 9e-13. |
+| [MultibodyDemo](MultibodyDemo/docs/upgrade-3.6-validation.md) | 4 | All Success; 31/31 tests; **TwoTrack car displacement 2.0 → 9.6 m** (MultibodyComponents 0.3.1 wheel-slip change, not the solver). Pendulum/SpringDamper on `Auto()` ≤ 9e-10; DyadBalans2D 2.4e-4. |
+| [CFDReducedOrderModeling](CFDReducedOrderModeling/docs/upgrade-3.6-validation.md) | 5 | All Success; 119/119 tests; 3 ROMs on `Auto()` identical to 3.5; largest change 0.0114 K (training truth, default solver); dashboard RMS identical. |
 
 The full 5000/200 QuarterTruck training, MotorTemperature's standalone long-training
 scripts, documentation builds, GUIs and dashboards, and animation export were not run.
 The docs and scripts environments were instantiated where they exist.
 
-## Open decisions
+## Decisions
 
-1. **Default solver.** Keep `AutoImplicit()` as the 3.6 default (current state), or set
-   `alg = ODEAlg.Auto()` in the `.dyad` analyses that are more accurate or faster with it
-   (PassiveSuspension, FrictionBrakeDemo, MakieWebinar). That would restore 3.5 numerics.
-2. **QuarterTruckSciML "Physical calibration converges" test** fails on both 3.5.0 and
-   3.6.0: MadNLP stops at the 100-iteration limit with parameters within 0.1% of truth.
-   The README's "Success in 43 iterations" was measured on 3.5-RC2. CI will fail on this
-   until the budget, test or algorithm changes.
-3. **MultibodyDemo TwoTrack.** The new 9.6 m displacement looks physically more
-   plausible (a rough estimate gives about 7.5 m). Its test only checks > 0.1 m, so
-   consider tightening it.
-4. **MakieWebinar PID autotune.** On 3.6 it succeeds with a near-identical cost
-   (0.000232913 vs 0.000232781), but Ipopt stops at "Solved To Acceptable Level" and kp/ki
-   differ greatly from 3.5 (kp about 8e6×, ki about 150×). This is likely a flat cost
-   surface plus DyadControlSystems 2.5 → 2.7. The closed loop was not simulated.
-5. **OptimizationMOI pin.** It could be relaxed to `"1.4.1"`: OptimizationMOI 1.6.3
-   resolves with OptimizationBase 5.10.1 and the autotune result is unchanged. But
-   `MakieWebinar/scripts` is a member of the root workspace, so this needs a root
-   `Pkg.resolve`/`update`. It was left pinned.
-6. **`SatelliteGNC/.migration-backups/`** contains Dyad Studio snapshots committed by
-   accident (it is not in that project's `.gitignore`). It is probably safe to delete.
+Accepted:
+
+- **MultibodyDemo TwoTrack.** The new 9.6 m displacement (was 2.0 m on 3.5) comes from
+  the MultibodyComponents 0.3.1 wheel-slip regularization and is accepted as more
+  physically plausible (a rough estimate gives about 7.5 m).
+- **`SatelliteGNC/.migration-backups/`** was committed by accident and has been deleted.
+  It is now ignored, as in the other demos.
+
+Deferred to follow-up work:
+
+- **QuarterTruckSciML "Physical calibration converges" test** fails on both 3.5.0 and
+  3.6.0: MadNLP stops at the 100-iteration limit with parameters within 0.1% of truth.
+  The README's "Success in 43 iterations" was measured on 3.5-RC2. **CI will fail on this
+  test** until the budget, test or algorithm changes.
+- **MakieWebinar PID autotune.** On 3.6 it succeeds with a near-identical cost
+  (0.000232913 vs 0.000232781), but Ipopt stops at "Solved To Acceptable Level" and kp/ki
+  differ greatly from 3.5 (kp about 8e6×, ki about 150×). This is likely a flat cost
+  surface plus DyadControlSystems 2.5 → 2.7. The closed loop was not simulated.
+- **OptimizationMOI pin** (separate PR). It could be relaxed to `"1.4.1"`:
+  OptimizationMOI 1.6.3 resolves with OptimizationBase 5.10.1 and the autotune result is
+  unchanged. But `MakieWebinar/scripts` is a member of the root workspace, so this needs
+  a root `Pkg.resolve`/`update`.
 
 ## Notes
 

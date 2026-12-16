@@ -94,9 +94,41 @@ Final values agree to better than 6e-10 in every vehicle signal. The mid-traject
 differences in the two vehicle harnesses are larger than the 3.4→3.5 differences
 (which were below 6e-10). The largest is 4.7e-5 m/s, against a `tire.v` range of
 about ±0.45 m/s (about 1e-4 relative). Displacement differences are at most
-6.5e-7 m. This is consistent with the default adaptive-solver tolerances after
-the ModelingToolkit/OrdinaryDiffEq updates, and the signal-only harnesses are
-unchanged to round-off. The cause was not investigated further.
+6.5e-7 m. The signal-only harnesses are unchanged to round-off. The vehicle
+differences come from the 3.6 default solver change (`ODEAlg.Auto()` →
+`ODEAlg.AutoImplicit()`, see [Solver choice](#solver-choice)): against a tight
+reference, `AnalysisFullNNSin` on the 3.6 default has a `tire.v` error of 4.6e-5 m/s,
+the size of the 3.5 → 3.6 change, while `Auto()` has 5.3e-6 m/s. These 3.5 → 3.6
+numbers were measured with the 3.6 default, before `AnalysisFullNNSin` was switched
+to `Auto()`.
+
+### Solver choice
+
+Each transient was solved at its declared tolerances (abstol = reltol = 1e-6,
+declared `saveat`) with `ODEAlg.Auto()` and with the 3.6 default
+`ODEAlg.AutoImplicit()`, and compared with a Rodas5P reference at abstol = reltol =
+1e-10. The reference was cross-checked against Vern9 at 1e-12: `tire.v` agrees to
+1.0e-10 m/s and all states to 2e-9 relative. Errors are the maximum `tire.v` error
+(m/s) on the 0.01 s grid. Times are the best of 10 `run_analysis` calls on a prebuilt
+setup after a warm-up, on a shared machine. All runs returned `Success`.
+
+| Analysis | Auto err | AutoImplicit err | Auto time | AutoImplicit time | Chosen |
+|---|---:|---:|---:|---:|---|
+| QuarterTruckReferenceTransient | 8.18e-6 | 7.72e-6 | 1.09 s | 1.26 s | AutoImplicit (default): same accuracy (both run Rosenbrock, about 352,600 steps), only 1.16× faster with `Auto()` |
+| AnalysisFullNNSin | 5.32e-6 | 4.63e-5 | 3.97 s | 3.76 s | **`Auto()`**: 8.7× more accurate, 1.06× slower (a plain transient of the NN model, not a training analysis) |
+| TestHalfSineBumpTransient | — | — | — | — | AutoImplicit (default): signal-only, no states |
+| TestISO8608RoadTransient | — | — | — | — | AutoImplicit (default): signal-only, no states |
+| TestDenseISO8608RoadTransient | — | — | — | — | AutoImplicit (default): signal-only, no states |
+
+`dyad/nn_analyses.dyad` now declares `alg=ODEAlg.Auto()` on `AnalysisFullNNSin`.
+After recompiling, only `generated/AnalysisFullNNSin_definition.jl` changed (the `alg`
+default), and the analysis returns `Success` over the full 5 s (501 samples). The
+3.5 → 3.6 table above was measured before this change, with the 3.6 default. With
+`Auto()` the analysis uses the same solver family as 3.5.
+`QuarterTruckReferenceTransient` is the source
+of the committed training set `assets/data/truck_sin_full_train.csv`
+(`scripts/generate_training_data.jl`). It keeps its solver and the file was not
+regenerated. The calibration and NN training analyses keep their own settings.
 
 ### Physical calibration (declared 100-iteration limit)
 

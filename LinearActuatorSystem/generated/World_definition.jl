@@ -6,7 +6,7 @@
 
 using DyadInterface
 using DyadInterface: AbstractTransientAnalysisSpec, TransientAnalysisSpec
-@component function World__System(; name = nothing, var"alg"=ODEAlg.AutoImplicit(), var"start"=0, var"stop"=10, var"abstol"=0.000001, var"reltol"=0.000001, var"saveat"=0, var"dtmax"=0, var"dt"=0, var"tstops"=[], var"automatic_discontinuity_detection"=false, var"optimize"=OptimizationLevel.Aggressive(), var"progress"=true, var"respecialize"=false, var"specialization"=SpecializationLevel.Despecialize(), var"verbose"=DEVerbosity.Standard(), var"log_file"="", var"maxiters"=0, var"inline_linear_sccs"=true, var"T_inf"=300, var"h"=0.7, __overrides = Dict{String, Any}())
+@component function World__System(; name = nothing, var"alg"=ODEAlg.Auto(), var"start"=0, var"stop"=10, var"abstol"=0.000001, var"reltol"=0.000001, var"saveat"=0, var"dtmax"=0, var"dt"=0, var"tstops"=[], var"automatic_discontinuity_detection"=false, var"optimize"=OptimizationLevel.Aggressive(), var"progress"=true, var"respecialize"=false, var"specialization"=SpecializationLevel.Despecialize(), var"verbose"=DEVerbosity.Standard(), var"log_file"="", var"maxiters"=0, var"inline_linear_sccs"=true, var"T_inf"=300, var"h"=0.7, __overrides = Dict{String, Any}())
   isnothing(name) && throw(ArgumentError("""
     The `name` keyword must be provided. Please consider using the `@named` macro,
     like so:
@@ -157,7 +157,7 @@ export World__System
   name::Symbol = :World
   __overrides::Dict{SymbolicT, SymbolicT} = Dict{SymbolicT, SymbolicT}()
   # ODE solver. `Euler`, `BS3` and `RK4` take fixed steps of size `dt`; the others adapt the step size to meet `abstol` and `reltol`.
-  var"alg"::ODEAlg.Type = ODEAlg.AutoImplicit()
+  var"alg"::ODEAlg.Type = ODEAlg.Auto()
   # Start time of the simulation.
   var"start"::Float64 = 0
   # End time of the simulation.

@@ -22,6 +22,8 @@ The earlier [3.5 validation](upgrade-3.5-validation.md) is kept as a record.
 - `scripts/analysis-notebook.ipynb`: the fallback `Pkg.add` of DyadOrchestrator now
   pins 0.16.3, the version bundled with dyad-3.6.0 (was 0.15.0, the 3.5 bundle). The
   fallback only runs when DyadOrchestrator can't be found in the distribution.
+- `scripts/solver_choice.jl` (new): the `Auto()` vs `AutoImplicit()` measurement in
+  [Solver choice](#solver-choice).
 
 This project is a member of the root workspace. `Pkg.resolve`/`Pkg.update` were not
 run and no dependencies were changed.
@@ -59,6 +61,30 @@ The 3.5.0 baseline values above come from the 3.5.0 release runtime. They differ
 3.5 report's figures (for example, 1291.98468 g fuel), which were recorded on the
 3.5.0-rc2 runtime. That rc2 → 3.5.0 difference is not a 3.6 change.
 
+## Solver choice
+
+The 3.6 compiler changed the default `TransientAnalysis` `alg` from `ODEAlg.Auto()` to
+`ODEAlg.AutoImplicit()`. For this analysis the choice makes no difference, so it stays on
+the 3.6 default. The model is a DAE with a mass matrix, so both `DefaultODEAlgorithm`
+(`Auto`) and `DefaultImplicitODEAlgorithm` (`AutoImplicit`) go straight to `Rodas5P`. The
+explicit solvers can't take a mass matrix. That is also why 3.5 and 3.6 agree to rounding.
+
+The `ODEProblem` was built once with `DyadInterface.setup_analysis` at the declared
+settings and solved as `run_analysis` does. The reference is `Rodas5P` at 1e-10, which
+agrees with `FBDF` at 1e-10 to 6.7e-5 rad on `mg1.flange.phi` (9e-8 relative to its
+6.5e5 rad scale). Errors are compared on all 1531 `saveat` points. Times are the best of
+3 solves after warm-up.
+
+| Analysis | `Auto` err | `AutoImplicit` err | `Auto` time | `AutoImplicit` time | Accepted steps | Chosen |
+|---|---:|---:|---:|---:|---:|---|
+| `TestPowerSplitHybrid` | identical | identical | 0.69 ms | 0.73 ms | 83 / 83 | default: same solver (`Rodas5P`), bit-identical results |
+
+Both return `Success`. For both, the error against the reference at the declared
+`reltol = 1e-3` is up to 31.6 rad/s in `controller.engine_omega` during a transient
+(3.1e-4 at the end), 0.086 g in `engine.fuel_consumed` (0.011 g at the end) and 2.8e-4 in
+`battery.SOC`. That comes from the declared tolerance, not the solver default, and was
+left unchanged.
+
 ## Docs and scripts environments
 
 The project's `[workspace]` lists `scripts` and `docs`, but neither directory has a
@@ -74,6 +100,7 @@ From `HybridTransmission/`, with `JULIAUP_SERVER=https://juliahub.com/juliabin`,
 dyad compile .
 julia +dyad-3.6.0 --startup-file=no --project=. -e 'using Pkg; Pkg.instantiate(); Pkg.test(; allow_reresolve=false)'
 julia +dyad-3.6.0 --startup-file=no --project=. scripts/validate_upgrade.jl /path/to/out36
+REF2=FBDF REFTOL2=1e-10 julia +dyad-3.6.0 --startup-file=no --project=. scripts/solver_choice.jl HybridTransmission 201 TestPowerSplitHybrid
 ```
 
 Baseline: `julia +dyad-3.5.0 --startup-file=no --project=. scripts/validate_upgrade.jl /path/to/out35`

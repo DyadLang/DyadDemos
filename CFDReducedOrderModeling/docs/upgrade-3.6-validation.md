@@ -23,8 +23,11 @@ version bundled with dyad-3.6.0. The notebook was not executed.
 
 One generated-code change affects numerics: the 3.6 compiler defaults
 `TransientAnalysis` to `alg = ODEAlg.AutoImplicit()` (3.5: `ODEAlg.Auto()`;
-dyad-lang#2409). None of the five analyses sets `alg`, so all of them now use the new
-default. Stop times and tolerances (`reltol = 1e-6`) are unchanged.
+dyad-lang#2409). None of the five analyses set `alg`, so the table below was measured
+with the new default on all of them. After measuring both solvers (see
+[Solver choice](#solver-choice)), `dyad/TestROMs.dyad` now sets `alg = ODEAlg.Auto()`
+on the three ROM transients. The two truth-model analyses keep the 3.6 default. Stop
+times and tolerances (`reltol = 1e-6`) are unchanged.
 
 ## Results
 
@@ -44,6 +47,11 @@ All five declared transient analyses were run on both versions with the sampling
 All runs return `Success` with finite samples; sample grids are identical. The changes
 are integration-tolerance level (largest relative change 3.4e-05) and consistent with the
 solver default change.
+
+The ROM rows above were measured with the 3.6 default. With `Auto()`, which they now
+declare, `validate_upgrade.jl` reproduces the 3.5 samples **bit for bit** for all three
+ROM transients (0 change in every `theta_z` on the 201-point grid). The truth-model rows
+are unchanged.
 
 Maximum sampled absolute difference from the committed truth-model CSVs (all 20 nodes,
 1000 times; test limit 0.02 K):
@@ -66,9 +74,35 @@ neural `train_rmse` 30.5563117 and network zone RMSE 0.267129233 K. These are ex
 and consistency checks; at these budgets the fits are not converged (for example the
 one-epoch neural training RMSE), and the default full training sweep was not run.
 
+## Solver choice
+
+Each transient was solved at its declared settings (abstol = reltol = 1e-6, saving
+every step) with `ODEAlg.Auto()` and with the 3.6 default `ODEAlg.AutoImplicit()`.
+Each was compared with a Rodas5P reference at abstol = reltol = 1e-10, interpolated
+to the solver's saved times. Vern9 at 1e-12 agrees with the reference to ≤ 4.3e-7 K
+(truth `T[1]`) and ≤ 4e-9 K (ROM `theta`). Errors are the maximum over `T[1]` (truth
+models, the node with the largest error) or `theta1` (ROMs), in K. Times are the best
+of 30 `run_analysis` calls on a prebuilt setup after a warm-up (5 for the neural and
+POD ROMs). All runs returned `Success`.
+
+| Analysis | Auto err | AutoImplicit err | Auto time | AutoImplicit time | Chosen |
+|---|---:|---:|---:|---:|---|
+| CFDTrainingAnalysis | 1.31e-2 | 8.97e-4 | 1.4 ms | 4.1 ms | AutoImplicit (default): `Auto()` is 2.9× faster but 15× less accurate |
+| CFDValidationAnalysis | 1.02e-3 | 9.88e-4 | 0.9 ms | 1.3 ms | AutoImplicit (default): same accuracy, and the 1.4–1.6× speed-up is at the threshold on a ~1 ms solve |
+| SVDThermalNetworkROMTransient | 4.04e-4 | 2.29e-4 | 0.1 ms | 1.6 ms | **Auto()**: comparable accuracy (1.8× larger max error, 3× smaller final error), 56 instead of 1377 saved steps, about 25× faster |
+| NeuralODEThermalNetworkROMTransient | 4.23e-4 | 1.93e-4 | 0.1 ms | 3.5 ms | **Auto()**: comparable accuracy (2.2× larger max error, 2.3× smaller final error), 66 instead of 1911 saved steps, about 30× faster |
+| PODDMDcROMTransient | 1.86e-5 | 1.01e-4 | 0.1 ms | 2.1 ms | **Auto()**: 5.4× more accurate, about 20× faster |
+
+The 3.5 `CFDTrainingAnalysis` difference from its CSV (0.0123 K) matches the `Auto()`
+error above (0.013 K), so on 3.6 the default solver is the more accurate choice there.
+The truth-model analyses correspond to the committed `data/cfd_training_data.csv` and
+`data/cfd_validation_data.csv` (no generator script is in the repository). They keep
+their solver, and the CSVs were not regenerated.
+
 ## Tests
 
-`Pkg.test()` on 3.6: **119/119 assertions passed** (51 transients, 13 data/persistence,
+`Pkg.test()` on 3.6: **119/119 assertions passed** (again 119/119 after the
+[solver choice](#solver-choice) change) (51 transients, 13 data/persistence,
 7 SVD zone orientation, 29 construction/artifacts, 19 dashboard handlers), the same count
 as the 3.5 report. The dashboard tests `include("app/app.jl")` and call the training and
 all three validation handlers without starting a server, so the app loads on 3.6 (the GUI

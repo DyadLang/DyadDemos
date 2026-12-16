@@ -107,6 +107,28 @@ difference in force is 2.5e-7, consistent with the 1e-9 tolerances and dense-out
 interpolation. The stateful model's response is set by the 5 ms clock and the C
 lag, so it agrees to round-off.
 
+### Solver choice
+
+Both analyses were measured on 3.6 with `ODEAlg.Auto()` and with the 3.6 default
+`ODEAlg.AutoImplicit()` at their declared tolerances (1e-9). The error is the largest
+absolute difference from a tight reference over the 201-point grid and the signal set
+above (unknowns and observed variables). The reference is `Vern9` at abstol = reltol = 1e-12, which agrees
+with `Rodas5P` at 1e-10 to 3.2e-7 N in `tire.Fy` (2e-10 relative) and 7e-12 N in `hold.y`.
+Times are the best of 3 solves after a warm-up, without problem construction. The library
+was built with the stand-in `make` described above. A switch to `Auto()` needed a clearly
+smaller error (≥ ~3×) at no more than ~1.5× the time, or similar error at ≥ ~1.5× less time.
+
+| Analysis | Auto err | AutoImplicit err | Auto time | AutoImplicit time | Chosen |
+|---|---:|---:|---:|---:|---|
+| `StatelessTransient` | 4.2e-05 N (`tire.Fy`) | 2.0e-06 N (`tire.Fy`) | 0.5 ms (81 saves) | 0.8 ms (156) | default: Auto 1.7× faster but 22× less accurate |
+| `StatefulTransient` | 6.3e-13 N (`hold.y`) | 1.1e-12 N (`hold.y`) | 2.9 ms (1612) | 2.6 ms (1614) | default: tie (round-off level, same time) |
+
+Both analyses stay on the 3.6 default; no `.dyad` file changed. On the stateless model,
+`Auto()` stays on `Vern7` and the 3.6 default uses `Rodas5P`, which is more accurate at
+the same tolerance. The 3.5 → 3.6 differences in the table above are therefore all with
+the 3.6 default. The measurement script is `scratchpad/sc_sat_mb_la_cl/solver_choice.jl`
+with config `cl.jl` (not committed).
+
 ## Docs environment
 
 `docs/Project.toml` instantiates on 3.6 (Documenter 1.20.0, Latexify 0.17.0, Plots
