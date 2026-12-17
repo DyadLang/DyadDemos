@@ -7,6 +7,7 @@
 @doc Markdown.doc"""
    BallJointForce(; name, __overrides)
 
+
 Ball joint that transmits force but no torque, without position constraints.
 
 For use inside joint assemblies that already place `frame_b` at `frame_a`

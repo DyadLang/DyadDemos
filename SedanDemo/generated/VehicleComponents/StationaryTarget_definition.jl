@@ -7,6 +7,7 @@
 @doc Markdown.doc"""
    StationaryTarget(; name, x, z, w, __overrides)
 
+
 Stationary target vehicle whose rear faces a vehicle approaching along +x.
 
 The outputs give the target's rear plane and lateral span in the world ground

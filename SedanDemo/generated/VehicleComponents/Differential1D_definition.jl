@@ -7,6 +7,7 @@
 @doc Markdown.doc"""
    Differential1D(; name, __overrides)
 
+
 Open differential distributing drive torque equally between two axle shafts.
 
 An ideal planetary gear set wired so the drive flange turns at the mean speed
@@ -72,8 +73,8 @@ two outputs are free to spin at different speeds under equal torque.
   push!(__systems, @named flange_left = __Dyad__Spline())
   push!(__systems, @named flange_right = __Dyad__Spline())
   # Subcomponent planetary of type RotationalComponents.Components.IdealPlanetaryGear
-  planetary_overrides = __pop_subcomponent_overrides!(__overrides, "planetary")
-  push!(__systems, @named planetary = RotationalComponents.Components.IdealPlanetaryGear(; ratio=Float64(-2), __overrides = planetary_overrides))
+  __sub_planetary_overrides = __pop_subcomponent_overrides!(__overrides, "planetary")
+  push!(__systems, @named planetary = RotationalComponents.Components.IdealPlanetaryGear(; ratio=Float64(-2), __overrides = __sub_planetary_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

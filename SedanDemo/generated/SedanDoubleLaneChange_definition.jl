@@ -7,6 +7,7 @@
 @doc Markdown.doc"""
    SedanDoubleLaneChange(; name, render, __overrides)
 
+
 # Sedan double lane change
 
 The sedan drives a double-lane-change course at 12 m/s: a cruise controller
@@ -67,20 +68,20 @@ piecewise-linear path that swerves 4 m to the left and back over roughly 40 m.
 
   ### Components
   # Subcomponent world of type MultibodyComponents.World
-  world_overrides = __pop_subcomponent_overrides!(__overrides, "world")
-  push!(__systems, @named world = MultibodyComponents.World(; __symbol_overrides(world_overrides)...))
+  __sub_world_overrides = __pop_subcomponent_overrides!(__overrides, "world")
+  push!(__systems, @named world = MultibodyComponents.World(; __symbol_overrides(__sub_world_overrides)...))
   # Subcomponent sedan of type SedanDemo.Sedan
-  sedan_overrides = __pop_subcomponent_overrides!(__overrides, "sedan")
-  push!(__systems, @named sedan = SedanDemo.Sedan(; render=render, __overrides = sedan_overrides))
+  __sub_sedan_overrides = __pop_subcomponent_overrides!(__overrides, "sedan")
+  push!(__systems, @named sedan = SedanDemo.Sedan(; render=render, __overrides = __sub_sedan_overrides))
   # Subcomponent v_ref of type BlockComponents.Sources.Constant
-  v_ref_overrides = __pop_subcomponent_overrides!(__overrides, "v_ref")
-  push!(__systems, @named v_ref = BlockComponents.Sources.Constant(; k=Float64(12), __overrides = v_ref_overrides))
+  __sub_v_ref_overrides = __pop_subcomponent_overrides!(__overrides, "v_ref")
+  push!(__systems, @named v_ref = BlockComponents.Sources.Constant(; k=Float64(12), __overrides = __sub_v_ref_overrides))
   # Subcomponent speed_controller of type SedanDemo.VehicleComponents.SpeedController
-  speed_controller_overrides = __pop_subcomponent_overrides!(__overrides, "speed_controller")
-  push!(__systems, @named speed_controller = SedanDemo.VehicleComponents.SpeedController(; Kp=0.4, __overrides = speed_controller_overrides))
+  __sub_speed_controller_overrides = __pop_subcomponent_overrides!(__overrides, "speed_controller")
+  push!(__systems, @named speed_controller = SedanDemo.VehicleComponents.SpeedController(; Kp=0.4, __overrides = __sub_speed_controller_overrides))
   # Subcomponent driver of type SedanDemo.VehicleComponents.PathFollowerDriver
-  driver_overrides = __pop_subcomponent_overrides!(__overrides, "driver")
-  push!(__systems, @named driver = SedanDemo.VehicleComponents.PathFollowerDriver(; npath=55, lookahead=Float64(5.0), Kp=0.8, path_x=[Float64(0.0), 3.681, 9.444, 16.875, 25.556, 35.069, Float64(45.0), 54.931, 64.444, 73.125, 80.556, 86.319, Float64(90.0), 92.26, 94.083, 96.667, 98.25, 99.844, Float64(102.0), 104.007, 106.056, 108.188, 110.444, 112.868, 115.5, 117.53, 119.241, 120.812, 122.426, 124.262, 126.5, 128.884, 131.074, 133.125, 135.093, 137.032, Float64(139.0), 140.583, 142.177, 144.333, 146.917, 148.74, Float64(151.0), 153.5, Float64(156.0), 158.5, Float64(161.0), 163.5, Float64(166.0), 168.5, Float64(171.0), 173.5, Float64(176.0), 178.5, Float64(181.0)], path_z=[Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), -0.296, -1.037, -2.0, -2.963, -3.704, -4.0, -4.0, -4.0, -4.0, -4.0, -4.0, -4.0, -3.704, -2.963, -2.0, -1.037, -0.296, Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0)], __overrides = driver_overrides))
+  __sub_driver_overrides = __pop_subcomponent_overrides!(__overrides, "driver")
+  push!(__systems, @named driver = SedanDemo.VehicleComponents.PathFollowerDriver(; npath=55, lookahead=Float64(5.0), Kp=0.8, path_x=[Float64(0.0), 3.681, 9.444, 16.875, 25.556, 35.069, Float64(45.0), 54.931, 64.444, 73.125, 80.556, 86.319, Float64(90.0), 92.26, 94.083, 96.667, 98.25, 99.844, Float64(102.0), 104.007, 106.056, 108.188, 110.444, 112.868, 115.5, 117.53, 119.241, 120.812, 122.426, 124.262, 126.5, 128.884, 131.074, 133.125, 135.093, 137.032, Float64(139.0), 140.583, 142.177, 144.333, 146.917, 148.74, Float64(151.0), 153.5, Float64(156.0), 158.5, Float64(161.0), 163.5, Float64(166.0), 168.5, Float64(171.0), 173.5, Float64(176.0), 178.5, Float64(181.0)], path_z=[Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), -0.296, -1.037, -2.0, -2.963, -3.704, -4.0, -4.0, -4.0, -4.0, -4.0, -4.0, -4.0, -3.704, -2.963, -2.0, -1.037, -0.296, Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0), Float64(0.0)], __overrides = __sub_driver_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

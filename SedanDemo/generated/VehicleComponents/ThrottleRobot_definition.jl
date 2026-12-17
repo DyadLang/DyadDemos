@@ -7,6 +7,7 @@
 @doc Markdown.doc"""
    ThrottleRobot(; name, v_test, dv_release, dv_ramp, x_armed, __overrides)
 
+
 Accelerator robot for track tests: passes the throttle command through, and
 releases the accelerator once the speed has dropped `dv_release` below the test
 speed after the vehicle has passed `x_armed`.

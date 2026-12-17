@@ -7,6 +7,7 @@
 @doc Markdown.doc"""
    SpeedController(; name, Kp, Ki, Kt, __overrides)
 
+
 Longitudinal cruise controller producing throttle and brake commands.
 
 A PI controller on the speed error splits its output into a throttle command

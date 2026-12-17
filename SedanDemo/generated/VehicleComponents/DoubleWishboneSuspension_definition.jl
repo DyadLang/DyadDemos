@@ -7,6 +7,7 @@
 @doc Markdown.doc"""
    DoubleWishboneSuspension(; name, steered, closed_form, mirror, render, lca_phi0, lca_ball_phi0, uca_rev_phi0, uca_front, uca_back, uca_upright, uca_com, uca_m, uca_inertia, lca_front, lca_back, lca_upright, lca_com, lca_m, lca_inertia, upright_com, upright_m, upright_inertia, spindle_point, tierod_chassis, tierod_upright, spring_chassis, spring_arm, c_spring, d_damper, s_unstretched, __overrides)
 
+
 Double-wishbone suspension linkage for one corner of a vehicle.
 
 Two triangular control arms (upper and lower) hinge on the chassis and carry
@@ -292,90 +293,90 @@ connectors that can be connected together ([`Frame3D`](@ref))
     push!(__systems, @named steer_frame = __Dyad__Frame3D())
   end
   # Subcomponent lca_mount of type MultibodyComponents.FixedTranslation
-  lca_mount_overrides = __pop_subcomponent_overrides!(__overrides, "lca_mount")
-  push!(__systems, @named lca_mount = MultibodyComponents.FixedTranslation(; r=r_lca_mid, render=false, __overrides = lca_mount_overrides))
+  __sub_lca_mount_overrides = __pop_subcomponent_overrides!(__overrides, "lca_mount")
+  push!(__systems, @named lca_mount = MultibodyComponents.FixedTranslation(; r=r_lca_mid, render=false, __overrides = __sub_lca_mount_overrides))
   # Subcomponent lca_rev of type MultibodyComponents.Revolute
-  lca_rev_overrides = __pop_subcomponent_overrides!(__overrides, "lca_rev")
-  lca_rev_dict = Dict{String, Any}()
-  lca_rev_dict["phi.initial"] = ModelingToolkit.default_to_parentscope(lca_phi0)
-  lca_rev_dict["w.initial"] = ModelingToolkit.default_to_parentscope(0)
-  merge!(lca_rev_dict, lca_rev_overrides)
-  push!(__systems, @named lca_rev = MultibodyComponents.Revolute(; n=n_lca, statePriority=100, render=render, __overrides = lca_rev_dict))
+  __sub_lca_rev_overrides = __pop_subcomponent_overrides!(__overrides, "lca_rev")
+  __sub_lca_rev_dict = Dict{String, Any}()
+  __sub_lca_rev_dict["phi.initial"] = ModelingToolkit.default_to_parentscope(lca_phi0)
+  __sub_lca_rev_dict["w.initial"] = ModelingToolkit.default_to_parentscope(0)
+  merge!(__sub_lca_rev_dict, __sub_lca_rev_overrides)
+  push!(__systems, @named lca_rev = MultibodyComponents.Revolute(; n=n_lca, statePriority=100, render=render, __overrides = __sub_lca_rev_dict))
   # Subcomponent lca_body of type MultibodyComponents.Body
-  lca_body_overrides = __pop_subcomponent_overrides!(__overrides, "lca_body")
-  push!(__systems, @named lca_body = MultibodyComponents.Body(; m=lca_m, r_cm=r_lca_com, I_11=lca_inertia[1], I_22=lca_inertia[3], I_33=lca_inertia[2], render=false, __overrides = lca_body_overrides))
+  __sub_lca_body_overrides = __pop_subcomponent_overrides!(__overrides, "lca_body")
+  push!(__systems, @named lca_body = MultibodyComponents.Body(; m=lca_m, r_cm=r_lca_com, I_11=lca_inertia[1], I_22=lca_inertia[3], I_33=lca_inertia[2], render=false, __overrides = __sub_lca_body_overrides))
   # Subcomponent lca_arm of type MultibodyComponents.FixedTranslation
-  lca_arm_overrides = __pop_subcomponent_overrides!(__overrides, "lca_arm")
-  push!(__systems, @named lca_arm = MultibodyComponents.FixedTranslation(; r=r_lca_ball, render=render, __overrides = lca_arm_overrides))
+  __sub_lca_arm_overrides = __pop_subcomponent_overrides!(__overrides, "lca_arm")
+  push!(__systems, @named lca_arm = MultibodyComponents.FixedTranslation(; r=r_lca_ball, render=render, __overrides = __sub_lca_arm_overrides))
   # Subcomponent lca_spring_arm of type MultibodyComponents.FixedTranslation
-  lca_spring_arm_overrides = __pop_subcomponent_overrides!(__overrides, "lca_spring_arm")
-  push!(__systems, @named lca_spring_arm = MultibodyComponents.FixedTranslation(; r=r_lca_spring, render=render, __overrides = lca_spring_arm_overrides))
+  __sub_lca_spring_arm_overrides = __pop_subcomponent_overrides!(__overrides, "lca_spring_arm")
+  push!(__systems, @named lca_spring_arm = MultibodyComponents.FixedTranslation(; r=r_lca_spring, render=render, __overrides = __sub_lca_spring_arm_overrides))
   # Subcomponent uca_mount of type MultibodyComponents.FixedTranslation
-  uca_mount_overrides = __pop_subcomponent_overrides!(__overrides, "uca_mount")
-  push!(__systems, @named uca_mount = MultibodyComponents.FixedTranslation(; r=r_uca_mid, render=false, __overrides = uca_mount_overrides))
+  __sub_uca_mount_overrides = __pop_subcomponent_overrides!(__overrides, "uca_mount")
+  push!(__systems, @named uca_mount = MultibodyComponents.FixedTranslation(; r=r_uca_mid, render=false, __overrides = __sub_uca_mount_overrides))
   # Subcomponent uca_rev of type MultibodyComponents.Revolute
-  uca_rev_overrides = __pop_subcomponent_overrides!(__overrides, "uca_rev")
+  __sub_uca_rev_overrides = __pop_subcomponent_overrides!(__overrides, "uca_rev")
   if !closed_form
-    push!(__systems, @named uca_rev = MultibodyComponents.Revolute(; n=n_uca, render=render, __overrides = uca_rev_overrides))
+    push!(__systems, @named uca_rev = MultibodyComponents.Revolute(; n=n_uca, render=render, __overrides = __sub_uca_rev_overrides))
   end
   # Subcomponent uca_body of type MultibodyComponents.Body
-  uca_body_overrides = __pop_subcomponent_overrides!(__overrides, "uca_body")
-  push!(__systems, @named uca_body = MultibodyComponents.Body(; m=uca_m, r_cm=r_uca_com, I_11=uca_inertia[1], I_22=uca_inertia[3], I_33=uca_inertia[2], render=false, __overrides = uca_body_overrides))
+  __sub_uca_body_overrides = __pop_subcomponent_overrides!(__overrides, "uca_body")
+  push!(__systems, @named uca_body = MultibodyComponents.Body(; m=uca_m, r_cm=r_uca_com, I_11=uca_inertia[1], I_22=uca_inertia[3], I_33=uca_inertia[2], render=false, __overrides = __sub_uca_body_overrides))
   # Subcomponent uca_arm of type MultibodyComponents.FixedTranslation
-  uca_arm_overrides = __pop_subcomponent_overrides!(__overrides, "uca_arm")
+  __sub_uca_arm_overrides = __pop_subcomponent_overrides!(__overrides, "uca_arm")
   if !closed_form
-    push!(__systems, @named uca_arm = MultibodyComponents.FixedTranslation(; r=r_uca_ball, render=render, __overrides = uca_arm_overrides))
+    push!(__systems, @named uca_arm = MultibodyComponents.FixedTranslation(; r=r_uca_ball, render=render, __overrides = __sub_uca_arm_overrides))
   end
   # Subcomponent lca_ball of type MultibodyComponents.Spherical
-  lca_ball_overrides = __pop_subcomponent_overrides!(__overrides, "lca_ball")
+  __sub_lca_ball_overrides = __pop_subcomponent_overrides!(__overrides, "lca_ball")
   if !closed_form
-    lca_ball_dict = Dict{String, Any}()
-    lca_ball_dict["phid.initial"] = ModelingToolkit.default_to_parentscope(missing)
-    merge!(lca_ball_dict, lca_ball_overrides)
-    push!(__systems, @named lca_ball = MultibodyComponents.Spherical(; render=render, initialize_orientation=false, __overrides = lca_ball_dict))
+    __sub_lca_ball_dict = Dict{String, Any}()
+    __sub_lca_ball_dict["phid.initial"] = ModelingToolkit.default_to_parentscope(missing)
+    merge!(__sub_lca_ball_dict, __sub_lca_ball_overrides)
+    push!(__systems, @named lca_ball = MultibodyComponents.Spherical(; render=render, initialize_orientation=false, __overrides = __sub_lca_ball_dict))
   end
   # Subcomponent upright_body of type MultibodyComponents.Body
-  upright_body_overrides = __pop_subcomponent_overrides!(__overrides, "upright_body")
-  push!(__systems, @named upright_body = MultibodyComponents.Body(; m=upright_m, r_cm=r_upright_com, I_11=upright_inertia[1], I_22=upright_inertia[3], I_33=upright_inertia[2], render=false, __overrides = upright_body_overrides))
+  __sub_upright_body_overrides = __pop_subcomponent_overrides!(__overrides, "upright_body")
+  push!(__systems, @named upright_body = MultibodyComponents.Body(; m=upright_m, r_cm=r_upright_com, I_11=upright_inertia[1], I_22=upright_inertia[3], I_33=upright_inertia[2], render=false, __overrides = __sub_upright_body_overrides))
   # Subcomponent upright_to_uca of type MultibodyComponents.FixedTranslation
-  upright_to_uca_overrides = __pop_subcomponent_overrides!(__overrides, "upright_to_uca")
+  __sub_upright_to_uca_overrides = __pop_subcomponent_overrides!(__overrides, "upright_to_uca")
   if !closed_form
-    push!(__systems, @named upright_to_uca = MultibodyComponents.FixedTranslation(; r=r_upright_uca, render=render, __overrides = upright_to_uca_overrides))
+    push!(__systems, @named upright_to_uca = MultibodyComponents.FixedTranslation(; r=r_upright_uca, render=render, __overrides = __sub_upright_to_uca_overrides))
   end
   # Subcomponent upright_to_tierod of type MultibodyComponents.FixedTranslation
-  upright_to_tierod_overrides = __pop_subcomponent_overrides!(__overrides, "upright_to_tierod")
+  __sub_upright_to_tierod_overrides = __pop_subcomponent_overrides!(__overrides, "upright_to_tierod")
   if !closed_form
-    push!(__systems, @named upright_to_tierod = MultibodyComponents.FixedTranslation(; r=r_upright_tierod, render=render, __overrides = upright_to_tierod_overrides))
+    push!(__systems, @named upright_to_tierod = MultibodyComponents.FixedTranslation(; r=r_upright_tierod, render=render, __overrides = __sub_upright_to_tierod_overrides))
   end
   # Subcomponent upright_to_spindle of type MultibodyComponents.FixedTranslation
-  upright_to_spindle_overrides = __pop_subcomponent_overrides!(__overrides, "upright_to_spindle")
-  push!(__systems, @named upright_to_spindle = MultibodyComponents.FixedTranslation(; r=r_upright_spindle, render=render, __overrides = upright_to_spindle_overrides))
+  __sub_upright_to_spindle_overrides = __pop_subcomponent_overrides!(__overrides, "upright_to_spindle")
+  push!(__systems, @named upright_to_spindle = MultibodyComponents.FixedTranslation(; r=r_upright_spindle, render=render, __overrides = __sub_upright_to_spindle_overrides))
   # Subcomponent uca_ball of type MultibodyComponents.SphericalConstraint
-  uca_ball_overrides = __pop_subcomponent_overrides!(__overrides, "uca_ball")
+  __sub_uca_ball_overrides = __pop_subcomponent_overrides!(__overrides, "uca_ball")
   if !closed_form
-    push!(__systems, @named uca_ball = MultibodyComponents.SphericalConstraint(; render=render, __overrides = uca_ball_overrides))
+    push!(__systems, @named uca_ball = MultibodyComponents.SphericalConstraint(; render=render, __overrides = __sub_uca_ball_overrides))
   end
   # Subcomponent tierod of type MultibodyComponents.SphericalSpherical
-  tierod_overrides = __pop_subcomponent_overrides!(__overrides, "tierod")
+  __sub_tierod_overrides = __pop_subcomponent_overrides!(__overrides, "tierod")
   if !closed_form
-    push!(__systems, @named tierod = MultibodyComponents.SphericalSpherical(; r_0=rod_tierod, render=render, __overrides = tierod_overrides))
+    push!(__systems, @named tierod = MultibodyComponents.SphericalSpherical(; r_0=rod_tierod, render=render, __overrides = __sub_tierod_overrides))
   end
   # Subcomponent loop of type SedanDemo.VehicleComponents.DoubleWishboneJoint
-  loop_overrides = __pop_subcomponent_overrides!(__overrides, "loop")
+  __sub_loop_overrides = __pop_subcomponent_overrides!(__overrides, "loop")
   if closed_form
-    push!(__systems, @named loop = SedanDemo.VehicleComponents.DoubleWishboneJoint(; n_b=n_uca, rUpper_ib=r_uca_ball, rUpper_ub=r_upright_uca, rTie_ub=r_upright_tierod, rTie_0=rod_tierod, upper_phi_guess=uca_rev_phi0, render=render, __overrides = loop_overrides))
+    push!(__systems, @named loop = SedanDemo.VehicleComponents.DoubleWishboneJoint(; n_b=n_uca, rUpper_ib=r_uca_ball, rUpper_ub=r_upright_uca, rTie_ub=r_upright_tierod, rTie_0=rod_tierod, upper_phi_guess=uca_rev_phi0, render=render, __overrides = __sub_loop_overrides))
   end
   # Subcomponent tierod_mount of type MultibodyComponents.FixedTranslation
-  tierod_mount_overrides = __pop_subcomponent_overrides!(__overrides, "tierod_mount")
+  __sub_tierod_mount_overrides = __pop_subcomponent_overrides!(__overrides, "tierod_mount")
   if !steered
-    push!(__systems, @named tierod_mount = MultibodyComponents.FixedTranslation(; r=r_tierod_chassis, render=false, __overrides = tierod_mount_overrides))
+    push!(__systems, @named tierod_mount = MultibodyComponents.FixedTranslation(; r=r_tierod_chassis, render=false, __overrides = __sub_tierod_mount_overrides))
   end
   # Subcomponent spring_mount of type MultibodyComponents.FixedTranslation
-  spring_mount_overrides = __pop_subcomponent_overrides!(__overrides, "spring_mount")
-  push!(__systems, @named spring_mount = MultibodyComponents.FixedTranslation(; r=r_spring_chassis, render=false, __overrides = spring_mount_overrides))
+  __sub_spring_mount_overrides = __pop_subcomponent_overrides!(__overrides, "spring_mount")
+  push!(__systems, @named spring_mount = MultibodyComponents.FixedTranslation(; r=r_spring_chassis, render=false, __overrides = __sub_spring_mount_overrides))
   # Subcomponent springdamper of type MultibodyComponents.SpringDamperParallel
-  springdamper_overrides = __pop_subcomponent_overrides!(__overrides, "springdamper")
-  push!(__systems, @named springdamper = MultibodyComponents.SpringDamperParallel(; c=c_spring, d=d_damper, s_unstretched=s_unstretched, render=render, __overrides = springdamper_overrides))
+  __sub_springdamper_overrides = __pop_subcomponent_overrides!(__overrides, "springdamper")
+  push!(__systems, @named springdamper = MultibodyComponents.SpringDamperParallel(; c=c_spring, d=d_damper, s_unstretched=s_unstretched, render=render, __overrides = __sub_springdamper_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

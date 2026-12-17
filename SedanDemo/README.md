@@ -69,15 +69,15 @@ signal blocks from `BlockComponents`.
 
 ## Getting started
 
-Use the `dyad-3.5.0` JuliaHub distribution (Julia 1.13.2). The JuliaHub
+Use the `dyad-3.6.0` JuliaHub distribution (Julia 1.13.4). The JuliaHub
 package server requires credentials for the Dyad libraries.
 
 From this demo directory:
 
 ```sh
-julia +dyad-3.5.0 --project=. -e 'using Pkg; Pkg.instantiate()'
+julia +dyad-3.6.0 --project=. -e 'using Pkg; Pkg.instantiate()'
 dyad compile .
-julia +dyad-3.5.0 --project=. -e 'using Pkg; Pkg.test()'
+julia +dyad-3.6.0 --project=. -e 'using Pkg; Pkg.test()'
 ```
 
 Set `TEST_RENDERING=true` to also check the 3D rendering of the settled sedan
@@ -88,7 +88,7 @@ Open the folder in VS Code with the
 the component diagrams. The Dyad sources live in `dyad/`; compiling generates
 the Julia code in `generated/`.
 
-To simulate a maneuver from Julia, start `julia +dyad-3.5.0 --project=scripts`
+To simulate a maneuver from Julia, start `julia +dyad-3.6.0 --project=scripts`
 (the `scripts` environment adds the solver packages) and run:
 
 ```julia
@@ -139,8 +139,8 @@ triggers the score drops to 0.56 points at 10 m/s². This is a simulation
 prediction with an ideal sensor, not a vehicle test.
 
 ```sh
-julia +dyad-3.5.0 --project=validation/sedan_aeb_ccrs -e 'using Pkg; Pkg.instantiate()'
-julia +dyad-3.5.0 --project=validation/sedan_aeb_ccrs validation/sedan_aeb_ccrs/ccrs_sweep.jl --gate --sensitivity
+julia +dyad-3.6.0 --project=validation/sedan_aeb_ccrs -e 'using Pkg; Pkg.instantiate()'
+julia +dyad-3.6.0 --project=validation/sedan_aeb_ccrs validation/sedan_aeb_ccrs/ccrs_sweep.jl --gate --sensitivity
 ```
 
 ## Provenance

@@ -7,6 +7,7 @@
 @doc Markdown.doc"""
    SedanCCRs(; name, v_test_kmh, a_on, impact_pct, t_lead, w_vut, l_front, __overrides)
 
+
 # Sedan in Euro NCAP CCRs
 
 Car-to-car rear, stationary target. A PI cruise controller accelerates the
@@ -109,32 +110,32 @@ the test speed ahead of the front bumper's start position. The test start
 
   ### Components
   # Subcomponent world of type MultibodyComponents.World
-  world_overrides = __pop_subcomponent_overrides!(__overrides, "world")
-  push!(__systems, @named world = MultibodyComponents.World(; __symbol_overrides(world_overrides)...))
+  __sub_world_overrides = __pop_subcomponent_overrides!(__overrides, "world")
+  push!(__systems, @named world = MultibodyComponents.World(; __symbol_overrides(__sub_world_overrides)...))
   # Subcomponent sedan of type SedanDemo.Sedan
-  sedan_overrides = __pop_subcomponent_overrides!(__overrides, "sedan")
-  push!(__systems, @named sedan = SedanDemo.Sedan(; abs_enabled=true, __overrides = sedan_overrides))
+  __sub_sedan_overrides = __pop_subcomponent_overrides!(__overrides, "sedan")
+  push!(__systems, @named sedan = SedanDemo.Sedan(; abs_enabled=true, __overrides = __sub_sedan_overrides))
   # Subcomponent v_ref of type BlockComponents.Sources.Constant
-  v_ref_overrides = __pop_subcomponent_overrides!(__overrides, "v_ref")
-  push!(__systems, @named v_ref = BlockComponents.Sources.Constant(; k=v_test, __overrides = v_ref_overrides))
+  __sub_v_ref_overrides = __pop_subcomponent_overrides!(__overrides, "v_ref")
+  push!(__systems, @named v_ref = BlockComponents.Sources.Constant(; k=v_test, __overrides = __sub_v_ref_overrides))
   # Subcomponent speed_controller of type SedanDemo.VehicleComponents.SpeedController
-  speed_controller_overrides = __pop_subcomponent_overrides!(__overrides, "speed_controller")
-  push!(__systems, @named speed_controller = SedanDemo.VehicleComponents.SpeedController(; Kp=0.4, Ki=0.1, Kt=Float64(5), __overrides = speed_controller_overrides))
+  __sub_speed_controller_overrides = __pop_subcomponent_overrides!(__overrides, "speed_controller")
+  push!(__systems, @named speed_controller = SedanDemo.VehicleComponents.SpeedController(; Kp=0.4, Ki=0.1, Kt=Float64(5), __overrides = __sub_speed_controller_overrides))
   # Subcomponent robot of type SedanDemo.VehicleComponents.ThrottleRobot
-  robot_overrides = __pop_subcomponent_overrides!(__overrides, "robot")
-  push!(__systems, @named robot = SedanDemo.VehicleComponents.ThrottleRobot(; v_test=v_test, x_armed=x_target - l_front - 6 * v_test, __overrides = robot_overrides))
+  __sub_robot_overrides = __pop_subcomponent_overrides!(__overrides, "robot")
+  push!(__systems, @named robot = SedanDemo.VehicleComponents.ThrottleRobot(; v_test=v_test, x_armed=x_target - l_front - 6 * v_test, __overrides = __sub_robot_overrides))
   # Subcomponent driver of type SedanDemo.VehicleComponents.PathFollowerDriver
-  driver_overrides = __pop_subcomponent_overrides!(__overrides, "driver")
-  push!(__systems, @named driver = SedanDemo.VehicleComponents.PathFollowerDriver(; npath=2, path_x=[Float64(0), Float64(10000)], path_z=[Float64(0), Float64(0)], __overrides = driver_overrides))
+  __sub_driver_overrides = __pop_subcomponent_overrides!(__overrides, "driver")
+  push!(__systems, @named driver = SedanDemo.VehicleComponents.PathFollowerDriver(; npath=2, path_x=[Float64(0), Float64(10000)], path_z=[Float64(0), Float64(0)], __overrides = __sub_driver_overrides))
   # Subcomponent target of type SedanDemo.VehicleComponents.StationaryTarget
-  target_overrides = __pop_subcomponent_overrides!(__overrides, "target")
-  push!(__systems, @named target = SedanDemo.VehicleComponents.StationaryTarget(; x=x_target, z=z_target, __overrides = target_overrides))
+  __sub_target_overrides = __pop_subcomponent_overrides!(__overrides, "target")
+  push!(__systems, @named target = SedanDemo.VehicleComponents.StationaryTarget(; x=x_target, z=z_target, __overrides = __sub_target_overrides))
   # Subcomponent sensor of type SedanDemo.VehicleComponents.IdealRangeSensor
-  sensor_overrides = __pop_subcomponent_overrides!(__overrides, "sensor")
-  push!(__systems, @named sensor = SedanDemo.VehicleComponents.IdealRangeSensor(; l_front=l_front, w=w_vut, __overrides = sensor_overrides))
+  __sub_sensor_overrides = __pop_subcomponent_overrides!(__overrides, "sensor")
+  push!(__systems, @named sensor = SedanDemo.VehicleComponents.IdealRangeSensor(; l_front=l_front, w=w_vut, __overrides = __sub_sensor_overrides))
   # Subcomponent aeb of type SedanDemo.VehicleComponents.AEBController
-  aeb_overrides = __pop_subcomponent_overrides!(__overrides, "aeb")
-  push!(__systems, @named aeb = SedanDemo.VehicleComponents.AEBController(; a_on=a_on, a_full=a_on + 3, __overrides = aeb_overrides))
+  __sub_aeb_overrides = __pop_subcomponent_overrides!(__overrides, "aeb")
+  push!(__systems, @named aeb = SedanDemo.VehicleComponents.AEBController(; a_on=a_on, a_full=a_on + 3, __overrides = __sub_aeb_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

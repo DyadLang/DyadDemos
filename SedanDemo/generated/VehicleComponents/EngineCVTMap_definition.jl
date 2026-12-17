@@ -7,6 +7,7 @@
 @doc Markdown.doc"""
    EngineCVTMap(; name, nfull, nzero, ratio_min, ratio_max, target_rpm, ratio_smoothing, speed_regularization, rpm_full, tau_full, rpm_zero, tau_zero, __overrides)
 
+
 Map-based engine with a continuously variable transmission (CVT).
 
 The engine torque is interpolated from full- and closed-throttle speed-torque
@@ -180,11 +181,11 @@ delivers the full-throttle table's value there.
   push!(__systems, @named driveshaft = __Dyad__Spline())
   push!(__systems, @named support = __Dyad__Spline())
   # Subcomponent speed_sensor of type RotationalComponents.Sensors.VelocitySensor
-  speed_sensor_overrides = __pop_subcomponent_overrides!(__overrides, "speed_sensor")
-  push!(__systems, @named speed_sensor = RotationalComponents.Sensors.VelocitySensor(; __overrides = speed_sensor_overrides))
+  __sub_speed_sensor_overrides = __pop_subcomponent_overrides!(__overrides, "speed_sensor")
+  push!(__systems, @named speed_sensor = RotationalComponents.Sensors.VelocitySensor(; __overrides = __sub_speed_sensor_overrides))
   # Subcomponent torque_source of type RotationalComponents.Sources.TorqueSource
-  torque_source_overrides = __pop_subcomponent_overrides!(__overrides, "torque_source")
-  push!(__systems, @named torque_source = RotationalComponents.Sources.TorqueSource(; __overrides = torque_source_overrides))
+  __sub_torque_source_overrides = __pop_subcomponent_overrides!(__overrides, "torque_source")
+  push!(__systems, @named torque_source = RotationalComponents.Sources.TorqueSource(; __overrides = __sub_torque_source_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

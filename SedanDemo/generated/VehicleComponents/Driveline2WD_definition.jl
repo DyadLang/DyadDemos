@@ -7,6 +7,7 @@
 @doc Markdown.doc"""
    Driveline2WD(; name, drive_train_mechanics_3d, housing_reaction, final_ratio, n_drive, n_axle, J_driveshaft, J_diffbox, J_axle, __overrides)
 
+
 Two-wheel-drive shaft driveline: driveshaft, angled final drive, and an open
 differential feeding two axle shafts.
 
@@ -133,24 +134,24 @@ connectors that can be connected together ([`Frame3D`](@ref))
     push!(__systems, @named frame_a = __Dyad__Frame3D())
   end
   # Subcomponent driveshaft of type MultibodyComponents.Rotor1D
-  driveshaft_overrides = __pop_subcomponent_overrides!(__overrides, "driveshaft")
-  push!(__systems, @named driveshaft = MultibodyComponents.Rotor1D(; J=J_driveshaft, n=n_drive, drive_train_mechanics_3d=drive_train_mechanics_3d, render=false, __overrides = driveshaft_overrides))
+  __sub_driveshaft_overrides = __pop_subcomponent_overrides!(__overrides, "driveshaft")
+  push!(__systems, @named driveshaft = MultibodyComponents.Rotor1D(; J=J_driveshaft, n=n_drive, drive_train_mechanics_3d=drive_train_mechanics_3d, render=false, __overrides = __sub_driveshaft_overrides))
   # Subcomponent bevel of type MultibodyComponents.BevelGear1D
-  bevel_overrides = __pop_subcomponent_overrides!(__overrides, "bevel")
-  push!(__systems, @named bevel = MultibodyComponents.BevelGear1D(; ratio=final_ratio, n_a=n_axle, n_b=n_drive, drive_train_mechanics_3d=housing_reaction, __overrides = bevel_overrides))
+  __sub_bevel_overrides = __pop_subcomponent_overrides!(__overrides, "bevel")
+  push!(__systems, @named bevel = MultibodyComponents.BevelGear1D(; ratio=final_ratio, n_a=n_axle, n_b=n_drive, drive_train_mechanics_3d=housing_reaction, __overrides = __sub_bevel_overrides))
   __dyad_bind_final!(__bindings, bevel, Symbol[], :ratio, final_ratio)
   # Subcomponent diffbox of type MultibodyComponents.Rotor1D
-  diffbox_overrides = __pop_subcomponent_overrides!(__overrides, "diffbox")
-  push!(__systems, @named diffbox = MultibodyComponents.Rotor1D(; J=J_diffbox, n=n_axle, drive_train_mechanics_3d=drive_train_mechanics_3d, render=false, __overrides = diffbox_overrides))
+  __sub_diffbox_overrides = __pop_subcomponent_overrides!(__overrides, "diffbox")
+  push!(__systems, @named diffbox = MultibodyComponents.Rotor1D(; J=J_diffbox, n=n_axle, drive_train_mechanics_3d=drive_train_mechanics_3d, render=false, __overrides = __sub_diffbox_overrides))
   # Subcomponent diff of type SedanDemo.VehicleComponents.Differential1D
-  diff_overrides = __pop_subcomponent_overrides!(__overrides, "diff")
-  push!(__systems, @named diff = SedanDemo.VehicleComponents.Differential1D(; __overrides = diff_overrides))
+  __sub_diff_overrides = __pop_subcomponent_overrides!(__overrides, "diff")
+  push!(__systems, @named diff = SedanDemo.VehicleComponents.Differential1D(; __overrides = __sub_diff_overrides))
   # Subcomponent axle_left of type MultibodyComponents.Rotor1D
-  axle_left_overrides = __pop_subcomponent_overrides!(__overrides, "axle_left")
-  push!(__systems, @named axle_left = MultibodyComponents.Rotor1D(; J=J_axle, n=n_axle, drive_train_mechanics_3d=drive_train_mechanics_3d, render=false, __overrides = axle_left_overrides))
+  __sub_axle_left_overrides = __pop_subcomponent_overrides!(__overrides, "axle_left")
+  push!(__systems, @named axle_left = MultibodyComponents.Rotor1D(; J=J_axle, n=n_axle, drive_train_mechanics_3d=drive_train_mechanics_3d, render=false, __overrides = __sub_axle_left_overrides))
   # Subcomponent axle_right of type MultibodyComponents.Rotor1D
-  axle_right_overrides = __pop_subcomponent_overrides!(__overrides, "axle_right")
-  push!(__systems, @named axle_right = MultibodyComponents.Rotor1D(; J=J_axle, n=n_axle, drive_train_mechanics_3d=drive_train_mechanics_3d, render=false, __overrides = axle_right_overrides))
+  __sub_axle_right_overrides = __pop_subcomponent_overrides!(__overrides, "axle_right")
+  push!(__systems, @named axle_right = MultibodyComponents.Rotor1D(; J=J_axle, n=n_axle, drive_train_mechanics_3d=drive_train_mechanics_3d, render=false, __overrides = __sub_axle_right_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

@@ -7,6 +7,7 @@
 @doc Markdown.doc"""
    HalfShaft(; name, n, __overrides)
 
+
 Rigid halfshaft between an inboard differential and a wheel-joint axis flange.
 
 The drive torque passes through unchanged (`flange_a` on the differential

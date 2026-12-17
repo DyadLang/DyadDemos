@@ -7,6 +7,7 @@
 @doc Markdown.doc"""
    AEBController(; name, a_on, a_full, d_stop, d_min, tau, b_cut, __overrides)
 
+
 Autonomous emergency braking (AEB) on the deceleration required to stop short
 of an in-path target.
 

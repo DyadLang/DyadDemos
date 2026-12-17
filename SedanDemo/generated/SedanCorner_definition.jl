@@ -7,6 +7,7 @@
 @doc Markdown.doc"""
    SedanCorner(; name, steered, mirror, render, lca_phi0, lca_ball_phi0, uca_rev_phi0, mu_road, __overrides)
 
+
 One corner of the sedan: double-wishbone linkage, wheel spin joint, spindle,
 and a load-sensitive TMeasy tire with elastic normal contact.
 
@@ -123,31 +124,31 @@ connectors that can be connected together ([`Frame3D`](@ref))
   push!(__systems, @named support = __Dyad__Spline())
   push!(__systems, @named carrier = __Dyad__Frame3D())
   # Subcomponent suspension of type SedanDemo.VehicleComponents.DoubleWishboneSuspension
-  suspension_overrides = __pop_subcomponent_overrides!(__overrides, "suspension")
-  push!(__systems, @named suspension = SedanDemo.VehicleComponents.DoubleWishboneSuspension(; mirror=mirror, steered=steered, render=render, lca_phi0=lca_phi0, lca_ball_phi0=lca_ball_phi0, uca_rev_phi0=uca_rev_phi0, __overrides = suspension_overrides))
+  __sub_suspension_overrides = __pop_subcomponent_overrides!(__overrides, "suspension")
+  push!(__systems, @named suspension = SedanDemo.VehicleComponents.DoubleWishboneSuspension(; mirror=mirror, steered=steered, render=render, lca_phi0=lca_phi0, lca_ball_phi0=lca_ball_phi0, uca_rev_phi0=uca_rev_phi0, __overrides = __sub_suspension_overrides))
   # Subcomponent wheel_rotation of type MultibodyComponents.Revolute
-  wheel_rotation_overrides = __pop_subcomponent_overrides!(__overrides, "wheel_rotation")
-  wheel_rotation_dict = Dict{String, Any}()
-  wheel_rotation_dict["phi.initial"] = ModelingToolkit.default_to_parentscope(0)
-  wheel_rotation_dict["w.initial"] = ModelingToolkit.default_to_parentscope(0)
-  merge!(wheel_rotation_dict, wheel_rotation_overrides)
-  push!(__systems, @named wheel_rotation = MultibodyComponents.Revolute(; n=[Float64(0), Float64(0), Float64(-1)], n_nonzero=[false, false, true], statePriority=100, render=false, __overrides = wheel_rotation_dict))
+  __sub_wheel_rotation_overrides = __pop_subcomponent_overrides!(__overrides, "wheel_rotation")
+  __sub_wheel_rotation_dict = Dict{String, Any}()
+  __sub_wheel_rotation_dict["phi.initial"] = ModelingToolkit.default_to_parentscope(0)
+  __sub_wheel_rotation_dict["w.initial"] = ModelingToolkit.default_to_parentscope(0)
+  merge!(__sub_wheel_rotation_dict, __sub_wheel_rotation_overrides)
+  push!(__systems, @named wheel_rotation = MultibodyComponents.Revolute(; n=[Float64(0), Float64(0), Float64(-1)], n_nonzero=[false, false, true], statePriority=100, render=false, __overrides = __sub_wheel_rotation_dict))
   # Subcomponent spindle of type MultibodyComponents.Body
-  spindle_overrides = __pop_subcomponent_overrides!(__overrides, "spindle")
-  push!(__systems, @named spindle = MultibodyComponents.Body(; m=1.103, I_11=0.000478, I_22=0.000478, I_33=0.000496, render=false, __overrides = spindle_overrides))
+  __sub_spindle_overrides = __pop_subcomponent_overrides!(__overrides, "spindle")
+  push!(__systems, @named spindle = MultibodyComponents.Body(; m=1.103, I_11=0.000478, I_22=0.000478, I_33=0.000496, render=false, __overrides = __sub_spindle_overrides))
   # Subcomponent wheel of type SedanDemo.VehicleComponents.TMeasySlippingWheel
-  wheel_overrides = __pop_subcomponent_overrides!(__overrides, "wheel")
-  push!(__systems, @named wheel = SedanDemo.VehicleComponents.TMeasySlippingWheel(; radius=0.3266, width=0.245, m=24.7, I_axis=1.099, I_long=0.396, angular_state=false, elastic_contact=true, pn=3580.65, mu_0=0.8, mu_road=mu_road, c_z=456715.6, d_z=2291.8, render=false, __overrides = wheel_overrides))
+  __sub_wheel_overrides = __pop_subcomponent_overrides!(__overrides, "wheel")
+  push!(__systems, @named wheel = SedanDemo.VehicleComponents.TMeasySlippingWheel(; radius=0.3266, width=0.245, m=24.7, I_axis=1.099, I_long=0.396, angular_state=false, elastic_contact=true, pn=3580.65, mu_0=0.8, mu_road=mu_road, c_z=456715.6, d_z=2291.8, render=false, __overrides = __sub_wheel_overrides))
   __dyad_bind_final!(__bindings, wheel, Symbol[], :mu_road, mu_road)
   # Subcomponent rim_vis of type MultibodyComponents.ShapefileVisualizer
-  rim_vis_overrides = __pop_subcomponent_overrides!(__overrides, "rim_vis")
+  __sub_rim_vis_overrides = __pop_subcomponent_overrides!(__overrides, "rim_vis")
   if render
-    push!(__systems, @named rim_vis = MultibodyComponents.ShapefileVisualizer(; shapefile=sedan_asset("sedan_rim.obj"), shape_transform=T_wheel, color=[0.8, 0.8, 0.8, Float64(1.0)], render=render, __overrides = rim_vis_overrides))
+    push!(__systems, @named rim_vis = MultibodyComponents.ShapefileVisualizer(; shapefile=sedan_asset("sedan_rim.obj"), shape_transform=T_wheel, color=[0.8, 0.8, 0.8, Float64(1.0)], render=render, __overrides = __sub_rim_vis_overrides))
   end
   # Subcomponent tire_vis of type MultibodyComponents.ShapefileVisualizer
-  tire_vis_overrides = __pop_subcomponent_overrides!(__overrides, "tire_vis")
+  __sub_tire_vis_overrides = __pop_subcomponent_overrides!(__overrides, "tire_vis")
   if render
-    push!(__systems, @named tire_vis = MultibodyComponents.ShapefileVisualizer(; shapefile=sedan_asset("sedan_tire.obj"), shape_transform=T_wheel, color=[0.15, 0.15, 0.15, Float64(1.0)], render=render, __overrides = tire_vis_overrides))
+    push!(__systems, @named tire_vis = MultibodyComponents.ShapefileVisualizer(; shapefile=sedan_asset("sedan_tire.obj"), shape_transform=T_wheel, color=[0.15, 0.15, 0.15, Float64(1.0)], render=render, __overrides = __sub_tire_vis_overrides))
   end
 
   ### Check there are no unmatched overrides

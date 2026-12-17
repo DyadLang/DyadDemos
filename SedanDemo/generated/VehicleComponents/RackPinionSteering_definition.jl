@@ -7,6 +7,7 @@
 @doc Markdown.doc"""
    RackPinionSteering(; name, render, pinion_radius, max_angle, rack_mass, rack_inertia, attachment, __overrides)
 
+
 Rack-and-pinion steering mechanism.
 
 A rack body slides laterally in the vehicle on a prismatic joint, positioned
@@ -125,26 +126,26 @@ connectors that can be connected together ([`Frame3D`](@ref))
   push!(__systems, @named left_frame = __Dyad__Frame3D())
   push!(__systems, @named right_frame = __Dyad__Frame3D())
   # Subcomponent rack_prismatic of type MultibodyComponents.Prismatic
-  rack_prismatic_overrides = __pop_subcomponent_overrides!(__overrides, "rack_prismatic")
-  rack_prismatic_dict = Dict{String, Any}()
-  rack_prismatic_dict["v.initial"] = ModelingToolkit.default_to_parentscope(0)
-  merge!(rack_prismatic_dict, rack_prismatic_overrides)
-  push!(__systems, @named rack_prismatic = MultibodyComponents.Prismatic(; n=[Float64(0), Float64(0), Float64(1)], statePriority=90, render=false, __overrides = rack_prismatic_dict))
+  __sub_rack_prismatic_overrides = __pop_subcomponent_overrides!(__overrides, "rack_prismatic")
+  __sub_rack_prismatic_dict = Dict{String, Any}()
+  __sub_rack_prismatic_dict["v.initial"] = ModelingToolkit.default_to_parentscope(0)
+  merge!(__sub_rack_prismatic_dict, __sub_rack_prismatic_overrides)
+  push!(__systems, @named rack_prismatic = MultibodyComponents.Prismatic(; n=[Float64(0), Float64(0), Float64(1)], statePriority=90, render=false, __overrides = __sub_rack_prismatic_dict))
   # Subcomponent actuator of type TranslationalComponents.Sources.Position
-  actuator_overrides = __pop_subcomponent_overrides!(__overrides, "actuator")
-  push!(__systems, @named actuator = TranslationalComponents.Sources.Position(; __overrides = actuator_overrides))
+  __sub_actuator_overrides = __pop_subcomponent_overrides!(__overrides, "actuator")
+  push!(__systems, @named actuator = TranslationalComponents.Sources.Position(; __overrides = __sub_actuator_overrides))
   # Subcomponent steering_gain of type BlockComponents.Math.Gain
-  steering_gain_overrides = __pop_subcomponent_overrides!(__overrides, "steering_gain")
-  push!(__systems, @named steering_gain = BlockComponents.Math.Gain(; k=max_angle * pinion_radius, __overrides = steering_gain_overrides))
+  __sub_steering_gain_overrides = __pop_subcomponent_overrides!(__overrides, "steering_gain")
+  push!(__systems, @named steering_gain = BlockComponents.Math.Gain(; k=max_angle * pinion_radius, __overrides = __sub_steering_gain_overrides))
   # Subcomponent rack_body of type MultibodyComponents.Body
-  rack_body_overrides = __pop_subcomponent_overrides!(__overrides, "rack_body")
-  push!(__systems, @named rack_body = MultibodyComponents.Body(; m=rack_mass, r_cm=[Float64(0), Float64(0), Float64(0)], I_11=rack_inertia[1], I_22=rack_inertia[3], I_33=rack_inertia[2], render=false, __overrides = rack_body_overrides))
+  __sub_rack_body_overrides = __pop_subcomponent_overrides!(__overrides, "rack_body")
+  push!(__systems, @named rack_body = MultibodyComponents.Body(; m=rack_mass, r_cm=[Float64(0), Float64(0), Float64(0)], I_11=rack_inertia[1], I_22=rack_inertia[3], I_33=rack_inertia[2], render=false, __overrides = __sub_rack_body_overrides))
   # Subcomponent to_left of type MultibodyComponents.FixedTranslation
-  to_left_overrides = __pop_subcomponent_overrides!(__overrides, "to_left")
-  push!(__systems, @named to_left = MultibodyComponents.FixedTranslation(; r=r_left, render=render, __overrides = to_left_overrides))
+  __sub_to_left_overrides = __pop_subcomponent_overrides!(__overrides, "to_left")
+  push!(__systems, @named to_left = MultibodyComponents.FixedTranslation(; r=r_left, render=render, __overrides = __sub_to_left_overrides))
   # Subcomponent to_right of type MultibodyComponents.FixedTranslation
-  to_right_overrides = __pop_subcomponent_overrides!(__overrides, "to_right")
-  push!(__systems, @named to_right = MultibodyComponents.FixedTranslation(; r=r_right, render=render, __overrides = to_right_overrides))
+  __sub_to_right_overrides = __pop_subcomponent_overrides!(__overrides, "to_right")
+  push!(__systems, @named to_right = MultibodyComponents.FixedTranslation(; r=r_right, render=render, __overrides = __sub_to_right_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

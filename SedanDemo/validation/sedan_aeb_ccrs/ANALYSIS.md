@@ -99,7 +99,7 @@ official verification tests, and vehicle/controller acceptance are separate.
 Run the focused synthetic suite from the `SedanDemo` folder:
 
 ```sh
-julia +dyad-3.5.0 --project=validation/sedan_aeb_ccrs test/test_ccrs_analysis.jl
+julia +dyad-3.6.0 --project=validation/sedan_aeb_ccrs test/test_ccrs_analysis.jl
 ```
 
 Every testset names its requirement. Numerical error bounds in the synthetic

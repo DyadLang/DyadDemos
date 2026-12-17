@@ -7,6 +7,7 @@
 @doc Markdown.doc"""
    SedanStepSteer(; name, render, __overrides)
 
+
 # Sedan step steer
 
 A cruise controller accelerates the sedan to 15 m/s; once the speed has
@@ -67,20 +68,20 @@ steady-state left turn.
 
   ### Components
   # Subcomponent world of type MultibodyComponents.World
-  world_overrides = __pop_subcomponent_overrides!(__overrides, "world")
-  push!(__systems, @named world = MultibodyComponents.World(; __symbol_overrides(world_overrides)...))
+  __sub_world_overrides = __pop_subcomponent_overrides!(__overrides, "world")
+  push!(__systems, @named world = MultibodyComponents.World(; __symbol_overrides(__sub_world_overrides)...))
   # Subcomponent sedan of type SedanDemo.Sedan
-  sedan_overrides = __pop_subcomponent_overrides!(__overrides, "sedan")
-  push!(__systems, @named sedan = SedanDemo.Sedan(; render=render, __overrides = sedan_overrides))
+  __sub_sedan_overrides = __pop_subcomponent_overrides!(__overrides, "sedan")
+  push!(__systems, @named sedan = SedanDemo.Sedan(; render=render, __overrides = __sub_sedan_overrides))
   # Subcomponent v_ref of type BlockComponents.Sources.Constant
-  v_ref_overrides = __pop_subcomponent_overrides!(__overrides, "v_ref")
-  push!(__systems, @named v_ref = BlockComponents.Sources.Constant(; k=Float64(15), __overrides = v_ref_overrides))
+  __sub_v_ref_overrides = __pop_subcomponent_overrides!(__overrides, "v_ref")
+  push!(__systems, @named v_ref = BlockComponents.Sources.Constant(; k=Float64(15), __overrides = __sub_v_ref_overrides))
   # Subcomponent steering_step of type BlockComponents.Sources.Step
-  steering_step_overrides = __pop_subcomponent_overrides!(__overrides, "steering_step")
-  push!(__systems, @named steering_step = BlockComponents.Sources.Step(; height=0.1, start_time=Float64(12), __overrides = steering_step_overrides))
+  __sub_steering_step_overrides = __pop_subcomponent_overrides!(__overrides, "steering_step")
+  push!(__systems, @named steering_step = BlockComponents.Sources.Step(; height=0.1, start_time=Float64(12), __overrides = __sub_steering_step_overrides))
   # Subcomponent speed_controller of type SedanDemo.VehicleComponents.SpeedController
-  speed_controller_overrides = __pop_subcomponent_overrides!(__overrides, "speed_controller")
-  push!(__systems, @named speed_controller = SedanDemo.VehicleComponents.SpeedController(; Kp=0.4, __overrides = speed_controller_overrides))
+  __sub_speed_controller_overrides = __pop_subcomponent_overrides!(__overrides, "speed_controller")
+  push!(__systems, @named speed_controller = SedanDemo.VehicleComponents.SpeedController(; Kp=0.4, __overrides = __sub_speed_controller_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

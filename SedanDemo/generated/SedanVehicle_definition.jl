@@ -7,6 +7,7 @@
 @doc Markdown.doc"""
    SedanVehicle(; name, render, mu_road, __overrides)
 
+
 Mechanical model of a sedan: rigid chassis, four double-wishbone corners with
 load-sensitive TMeasy tires, and rack-and-pinion steering on the front axle.
 
@@ -109,45 +110,45 @@ connectors that can be connected together ([`Frame3D`](@ref))
   push!(__systems, @named carrier_rr = __Dyad__Frame3D())
   push!(__systems, @named chassis_frame = __Dyad__Frame3D())
   # Subcomponent chassis of type MultibodyComponents.Body
-  chassis_overrides = __pop_subcomponent_overrides!(__overrides, "chassis")
-  chassis_dict = Dict{String, Any}()
-  chassis_dict["r_0.initial"] = ModelingToolkit.default_to_parentscope([0, 0.21914, 0])
-  chassis_dict["phi.initial"] = ModelingToolkit.default_to_parentscope([0, 0, -0.045543])
-  merge!(chassis_dict, chassis_overrides)
-  push!(__systems, @named chassis = MultibodyComponents.Body(; m=Float64(1550), r_cm=[Float64(0), 0.7, Float64(0)], I_11=222.8, I_22=1053.5, I_33=944.1, orientation_state=MultibodyComponents.OrientationState.Euler(), statePriority=1000, linearStatePriority=1000, render=false, __overrides = chassis_dict))
+  __sub_chassis_overrides = __pop_subcomponent_overrides!(__overrides, "chassis")
+  __sub_chassis_dict = Dict{String, Any}()
+  __sub_chassis_dict["r_0.initial"] = ModelingToolkit.default_to_parentscope([0, 0.21914, 0])
+  __sub_chassis_dict["phi.initial"] = ModelingToolkit.default_to_parentscope([0, 0, -0.045543])
+  merge!(__sub_chassis_dict, __sub_chassis_overrides)
+  push!(__systems, @named chassis = MultibodyComponents.Body(; m=Float64(1550), r_cm=[Float64(0), 0.7, Float64(0)], I_11=222.8, I_22=1053.5, I_33=944.1, orientation_state=MultibodyComponents.OrientationState.Euler(), statePriority=1000, linearStatePriority=1000, render=false, __overrides = __sub_chassis_dict))
   # Subcomponent chassis_vis of type MultibodyComponents.ShapefileVisualizer
-  chassis_vis_overrides = __pop_subcomponent_overrides!(__overrides, "chassis_vis")
+  __sub_chassis_vis_overrides = __pop_subcomponent_overrides!(__overrides, "chassis_vis")
   if render
-    push!(__systems, @named chassis_vis = MultibodyComponents.ShapefileVisualizer(; shapefile=sedan_asset("sedan_chassis_vis.obj"), shape_transform=[Float64(1) Float64(0) Float64(0) Float64(0); Float64(0) Float64(0) Float64(1) Float64(0); Float64(0) Float64(-1) Float64(0) Float64(0); Float64(0) Float64(0) Float64(0) Float64(1)], color=[0.6, 0.6, 0.6, 0.3], render=render, __overrides = chassis_vis_overrides))
+    push!(__systems, @named chassis_vis = MultibodyComponents.ShapefileVisualizer(; shapefile=sedan_asset("sedan_chassis_vis.obj"), shape_transform=[Float64(1) Float64(0) Float64(0) Float64(0); Float64(0) Float64(0) Float64(1) Float64(0); Float64(0) Float64(-1) Float64(0) Float64(0); Float64(0) Float64(0) Float64(0) Float64(1)], color=[0.6, 0.6, 0.6, 0.3], render=render, __overrides = __sub_chassis_vis_overrides))
   end
   # Subcomponent to_front of type MultibodyComponents.FixedTranslation
-  to_front_overrides = __pop_subcomponent_overrides!(__overrides, "to_front")
-  push!(__systems, @named to_front = MultibodyComponents.FixedTranslation(; r=[1.388, 0.25, Float64(0)], render=false, __overrides = to_front_overrides))
+  __sub_to_front_overrides = __pop_subcomponent_overrides!(__overrides, "to_front")
+  push!(__systems, @named to_front = MultibodyComponents.FixedTranslation(; r=[1.388, 0.25, Float64(0)], render=false, __overrides = __sub_to_front_overrides))
   # Subcomponent to_rear of type MultibodyComponents.FixedTranslation
-  to_rear_overrides = __pop_subcomponent_overrides!(__overrides, "to_rear")
-  push!(__systems, @named to_rear = MultibodyComponents.FixedTranslation(; r=[-1.388, 0.125, Float64(0)], render=false, __overrides = to_rear_overrides))
+  __sub_to_rear_overrides = __pop_subcomponent_overrides!(__overrides, "to_rear")
+  push!(__systems, @named to_rear = MultibodyComponents.FixedTranslation(; r=[-1.388, 0.125, Float64(0)], render=false, __overrides = __sub_to_rear_overrides))
   # Subcomponent to_steer of type MultibodyComponents.FixedTranslation
-  to_steer_overrides = __pop_subcomponent_overrides!(__overrides, "to_steer")
-  push!(__systems, @named to_steer = MultibodyComponents.FixedTranslation(; r=[1.2, 0.14, Float64(0)], render=false, __overrides = to_steer_overrides))
+  __sub_to_steer_overrides = __pop_subcomponent_overrides!(__overrides, "to_steer")
+  push!(__systems, @named to_steer = MultibodyComponents.FixedTranslation(; r=[1.2, 0.14, Float64(0)], render=false, __overrides = __sub_to_steer_overrides))
   # Subcomponent corner_fl of type SedanDemo.SedanCorner
-  corner_fl_overrides = __pop_subcomponent_overrides!(__overrides, "corner_fl")
-  push!(__systems, @named corner_fl = SedanDemo.SedanCorner(; mirror=true, steered=true, render=render, lca_phi0=0.096203, lca_ball_phi0=[-0.0835121, 0.0184215, -0.0079627], uca_rev_phi0=0.1298739, mu_road=mu_road, __overrides = corner_fl_overrides))
+  __sub_corner_fl_overrides = __pop_subcomponent_overrides!(__overrides, "corner_fl")
+  push!(__systems, @named corner_fl = SedanDemo.SedanCorner(; mirror=true, steered=true, render=render, lca_phi0=0.096203, lca_ball_phi0=[-0.0835121, 0.0184215, -0.0079627], uca_rev_phi0=0.1298739, mu_road=mu_road, __overrides = __sub_corner_fl_overrides))
   __dyad_bind_final!(__bindings, corner_fl, Symbol[], :mu_road, mu_road)
   # Subcomponent corner_fr of type SedanDemo.SedanCorner
-  corner_fr_overrides = __pop_subcomponent_overrides!(__overrides, "corner_fr")
-  push!(__systems, @named corner_fr = SedanDemo.SedanCorner(; mirror=false, steered=true, render=render, lca_phi0=-0.096203, lca_ball_phi0=[0.0835121, -0.0184215, -0.0079627], uca_rev_phi0=-0.1298739, mu_road=mu_road, __overrides = corner_fr_overrides))
+  __sub_corner_fr_overrides = __pop_subcomponent_overrides!(__overrides, "corner_fr")
+  push!(__systems, @named corner_fr = SedanDemo.SedanCorner(; mirror=false, steered=true, render=render, lca_phi0=-0.096203, lca_ball_phi0=[0.0835121, -0.0184215, -0.0079627], uca_rev_phi0=-0.1298739, mu_road=mu_road, __overrides = __sub_corner_fr_overrides))
   __dyad_bind_final!(__bindings, corner_fr, Symbol[], :mu_road, mu_road)
   # Subcomponent corner_rl of type SedanDemo.SedanCorner
-  corner_rl_overrides = __pop_subcomponent_overrides!(__overrides, "corner_rl")
-  push!(__systems, @named corner_rl = SedanDemo.SedanCorner(; mirror=true, render=render, lca_phi0=0.092663, lca_ball_phi0=[-0.0804888, 0.0178293, -0.0076816], uca_rev_phi0=0.1250692, mu_road=mu_road, __overrides = corner_rl_overrides))
+  __sub_corner_rl_overrides = __pop_subcomponent_overrides!(__overrides, "corner_rl")
+  push!(__systems, @named corner_rl = SedanDemo.SedanCorner(; mirror=true, render=render, lca_phi0=0.092663, lca_ball_phi0=[-0.0804888, 0.0178293, -0.0076816], uca_rev_phi0=0.1250692, mu_road=mu_road, __overrides = __sub_corner_rl_overrides))
   __dyad_bind_final!(__bindings, corner_rl, Symbol[], :mu_road, mu_road)
   # Subcomponent corner_rr of type SedanDemo.SedanCorner
-  corner_rr_overrides = __pop_subcomponent_overrides!(__overrides, "corner_rr")
-  push!(__systems, @named corner_rr = SedanDemo.SedanCorner(; mirror=false, render=render, lca_phi0=-0.092663, lca_ball_phi0=[0.0804888, -0.0178293, -0.0076816], uca_rev_phi0=-0.1250692, mu_road=mu_road, __overrides = corner_rr_overrides))
+  __sub_corner_rr_overrides = __pop_subcomponent_overrides!(__overrides, "corner_rr")
+  push!(__systems, @named corner_rr = SedanDemo.SedanCorner(; mirror=false, render=render, lca_phi0=-0.092663, lca_ball_phi0=[0.0804888, -0.0178293, -0.0076816], uca_rev_phi0=-0.1250692, mu_road=mu_road, __overrides = __sub_corner_rr_overrides))
   __dyad_bind_final!(__bindings, corner_rr, Symbol[], :mu_road, mu_road)
   # Subcomponent rack of type SedanDemo.VehicleComponents.RackPinionSteering
-  rack_overrides = __pop_subcomponent_overrides!(__overrides, "rack")
-  push!(__systems, @named rack = SedanDemo.VehicleComponents.RackPinionSteering(; render=render, __overrides = rack_overrides))
+  __sub_rack_overrides = __pop_subcomponent_overrides!(__overrides, "rack")
+  push!(__systems, @named rack = SedanDemo.VehicleComponents.RackPinionSteering(; render=render, __overrides = __sub_rack_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

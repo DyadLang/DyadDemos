@@ -7,6 +7,7 @@
 @doc Markdown.doc"""
    ABSBrake(; name, abs_enabled, tau_max, w0, r, slip_on, slip_off, v_off, v_on, __overrides)
 
+
 Friction brake with a per-wheel slip limiter: an idealized anti-lock brake (ABS).
 
 The torque of `Brake` is scaled by a factor `k` that keeps the wheel from

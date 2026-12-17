@@ -7,6 +7,7 @@
 @doc Markdown.doc"""
    DoubleWishboneJoint(; name, upper_positive_branch, spin_positive_branch, n_b, rUpper_ib, rUpper_ub, rTie_ub, rTie_0, upper_phi_guess, spin_guess, spin_branch_sign, render, rod_radius, rod_color, __overrides)
 
+
 Joint assembly that closes the kinematic loops of a double-wishbone suspension
 analytically: the upright hangs on a **spherical** joint at `frame_a` (lower ball
 joint), its upper ball joint sits on an arm hinged by a **revolute** joint at
@@ -185,26 +186,26 @@ connectors that can be connected together ([`Frame3D`](@ref))
   push!(__systems, @named frame_ub = __Dyad__Frame3D())
   push!(__systems, @named frame_ib = __Dyad__Frame3D())
   # Subcomponent revolute of type MultibodyComponents.RevoluteWithLengthConstraint
-  revolute_overrides = __pop_subcomponent_overrides!(__overrides, "revolute")
-  push!(__systems, @named revolute = MultibodyComponents.RevoluteWithLengthConstraint(; n=n_b, length_constraint=upper_length, phi_guess=upper_phi_guess, positive_branch=upper_positive_branch, __overrides = revolute_overrides))
+  __sub_revolute_overrides = __pop_subcomponent_overrides!(__overrides, "revolute")
+  push!(__systems, @named revolute = MultibodyComponents.RevoluteWithLengthConstraint(; n=n_b, length_constraint=upper_length, phi_guess=upper_phi_guess, positive_branch=upper_positive_branch, __overrides = __sub_revolute_overrides))
   # Subcomponent upper_arm of type MultibodyComponents.FixedTranslation
-  upper_arm_overrides = __pop_subcomponent_overrides!(__overrides, "upper_arm")
-  push!(__systems, @named upper_arm = MultibodyComponents.FixedTranslation(; r=rUpper_ib, render=render, radius=rod_radius, color=rod_color, __overrides = upper_arm_overrides))
+  __sub_upper_arm_overrides = __pop_subcomponent_overrides!(__overrides, "upper_arm")
+  push!(__systems, @named upper_arm = MultibodyComponents.FixedTranslation(; r=rUpper_ib, render=render, radius=rod_radius, color=rod_color, __overrides = __sub_upper_arm_overrides))
   # Subcomponent lower_ball of type MultibodyComponents.Spherical
-  lower_ball_overrides = __pop_subcomponent_overrides!(__overrides, "lower_ball")
-  push!(__systems, @named lower_ball = MultibodyComponents.Spherical(; orientation_state=MultibodyComponents.OrientationState.None(), render=render, __overrides = lower_ball_overrides))
+  __sub_lower_ball_overrides = __pop_subcomponent_overrides!(__overrides, "lower_ball")
+  push!(__systems, @named lower_ball = MultibodyComponents.Spherical(; orientation_state=MultibodyComponents.OrientationState.None(), render=render, __overrides = __sub_lower_ball_overrides))
   # Subcomponent upright_upper of type MultibodyComponents.FixedTranslation
-  upright_upper_overrides = __pop_subcomponent_overrides!(__overrides, "upright_upper")
-  push!(__systems, @named upright_upper = MultibodyComponents.FixedTranslation(; r=rUpper_ub, render=render, radius=rod_radius, color=rod_color, __overrides = upright_upper_overrides))
+  __sub_upright_upper_overrides = __pop_subcomponent_overrides!(__overrides, "upright_upper")
+  push!(__systems, @named upright_upper = MultibodyComponents.FixedTranslation(; r=rUpper_ub, render=render, radius=rod_radius, color=rod_color, __overrides = __sub_upright_upper_overrides))
   # Subcomponent upright_tie of type MultibodyComponents.FixedTranslation
-  upright_tie_overrides = __pop_subcomponent_overrides!(__overrides, "upright_tie")
-  push!(__systems, @named upright_tie = MultibodyComponents.FixedTranslation(; r=rTie_ub, render=render, radius=rod_radius, color=rod_color, __overrides = upright_tie_overrides))
+  __sub_upright_tie_overrides = __pop_subcomponent_overrides!(__overrides, "upright_tie")
+  push!(__systems, @named upright_tie = MultibodyComponents.FixedTranslation(; r=rTie_ub, render=render, radius=rod_radius, color=rod_color, __overrides = __sub_upright_tie_overrides))
   # Subcomponent upper_ball of type SedanDemo.VehicleComponents.BallJointForce
-  upper_ball_overrides = __pop_subcomponent_overrides!(__overrides, "upper_ball")
-  push!(__systems, @named upper_ball = SedanDemo.VehicleComponents.BallJointForce(; __overrides = upper_ball_overrides))
+  __sub_upper_ball_overrides = __pop_subcomponent_overrides!(__overrides, "upper_ball")
+  push!(__systems, @named upper_ball = SedanDemo.VehicleComponents.BallJointForce(; __overrides = __sub_upper_ball_overrides))
   # Subcomponent tierod of type MultibodyComponents.SphericalSpherical
-  tierod_overrides = __pop_subcomponent_overrides!(__overrides, "tierod")
-  push!(__systems, @named tierod = MultibodyComponents.SphericalSpherical(; r_0=rTie_0, kinematic_constraint=false, constraint_residue_external=true, render=render, radius=rod_radius, color=rod_color, __overrides = tierod_overrides))
+  __sub_tierod_overrides = __pop_subcomponent_overrides!(__overrides, "tierod")
+  push!(__systems, @named tierod = MultibodyComponents.SphericalSpherical(; r_0=rTie_0, kinematic_constraint=false, constraint_residue_external=true, render=render, radius=rod_radius, color=rod_color, __overrides = __sub_tierod_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

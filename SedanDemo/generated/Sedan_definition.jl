@@ -7,6 +7,7 @@
 @doc Markdown.doc"""
    Sedan(; name, render, abs_enabled, final_ratio, mu_road, __overrides)
 
+
 Complete rear-wheel-drive sedan: mechanical vehicle plus map-based engine and
 continuously variable transmission, shaft driveline with open differential on
 the rear axle, and friction brakes on all four wheels, each with a slip
@@ -99,46 +100,46 @@ chassis planar pose and longitudinal speed for driver models.
 
   ### Components
   # Subcomponent vehicle of type SedanDemo.SedanVehicle
-  vehicle_overrides = __pop_subcomponent_overrides!(__overrides, "vehicle")
-  push!(__systems, @named vehicle = SedanDemo.SedanVehicle(; render=render, mu_road=mu_road, __overrides = vehicle_overrides))
+  __sub_vehicle_overrides = __pop_subcomponent_overrides!(__overrides, "vehicle")
+  push!(__systems, @named vehicle = SedanDemo.SedanVehicle(; render=render, mu_road=mu_road, __overrides = __sub_vehicle_overrides))
   __dyad_bind_final!(__bindings, vehicle, Symbol[], :mu_road, mu_road)
   # Subcomponent position_sensor of type MultibodyComponents.AbsolutePosition
-  position_sensor_overrides = __pop_subcomponent_overrides!(__overrides, "position_sensor")
-  push!(__systems, @named position_sensor = MultibodyComponents.AbsolutePosition(; resolve_in_frame=MultibodyComponents.ResolveInFrame.World(), __overrides = position_sensor_overrides))
+  __sub_position_sensor_overrides = __pop_subcomponent_overrides!(__overrides, "position_sensor")
+  push!(__systems, @named position_sensor = MultibodyComponents.AbsolutePosition(; resolve_in_frame=MultibodyComponents.ResolveInFrame.World(), __overrides = __sub_position_sensor_overrides))
   # Subcomponent velocity_sensor of type MultibodyComponents.AbsoluteVelocity
-  velocity_sensor_overrides = __pop_subcomponent_overrides!(__overrides, "velocity_sensor")
-  push!(__systems, @named velocity_sensor = MultibodyComponents.AbsoluteVelocity(; __overrides = velocity_sensor_overrides))
+  __sub_velocity_sensor_overrides = __pop_subcomponent_overrides!(__overrides, "velocity_sensor")
+  push!(__systems, @named velocity_sensor = MultibodyComponents.AbsoluteVelocity(; __overrides = __sub_velocity_sensor_overrides))
   # Subcomponent angle_sensor of type MultibodyComponents.AbsoluteAngles
-  angle_sensor_overrides = __pop_subcomponent_overrides!(__overrides, "angle_sensor")
-  push!(__systems, @named angle_sensor = MultibodyComponents.AbsoluteAngles(; __overrides = angle_sensor_overrides))
+  __sub_angle_sensor_overrides = __pop_subcomponent_overrides!(__overrides, "angle_sensor")
+  push!(__systems, @named angle_sensor = MultibodyComponents.AbsoluteAngles(; __overrides = __sub_angle_sensor_overrides))
   # Subcomponent engine of type SedanDemo.VehicleComponents.EngineCVTMap
-  engine_overrides = __pop_subcomponent_overrides!(__overrides, "engine")
-  push!(__systems, @named engine = SedanDemo.VehicleComponents.EngineCVTMap(; __overrides = engine_overrides))
+  __sub_engine_overrides = __pop_subcomponent_overrides!(__overrides, "engine")
+  push!(__systems, @named engine = SedanDemo.VehicleComponents.EngineCVTMap(; __overrides = __sub_engine_overrides))
   # Subcomponent driveline of type SedanDemo.VehicleComponents.Driveline2WD
-  driveline_overrides = __pop_subcomponent_overrides!(__overrides, "driveline")
-  push!(__systems, @named driveline = SedanDemo.VehicleComponents.Driveline2WD(; final_ratio=final_ratio, n_drive=[Float64(1), Float64(0), Float64(0)], n_axle=[Float64(0), Float64(0), Float64(-1)], __overrides = driveline_overrides))
+  __sub_driveline_overrides = __pop_subcomponent_overrides!(__overrides, "driveline")
+  push!(__systems, @named driveline = SedanDemo.VehicleComponents.Driveline2WD(; final_ratio=final_ratio, n_drive=[Float64(1), Float64(0), Float64(0)], n_axle=[Float64(0), Float64(0), Float64(-1)], __overrides = __sub_driveline_overrides))
   __dyad_bind_final!(__bindings, driveline, Symbol[], :final_ratio, final_ratio)
   # Subcomponent engine_mount of type MultibodyComponents.Mounting1D
-  engine_mount_overrides = __pop_subcomponent_overrides!(__overrides, "engine_mount")
-  push!(__systems, @named engine_mount = MultibodyComponents.Mounting1D(; n=[Float64(1), Float64(0), Float64(0)], __overrides = engine_mount_overrides))
+  __sub_engine_mount_overrides = __pop_subcomponent_overrides!(__overrides, "engine_mount")
+  push!(__systems, @named engine_mount = MultibodyComponents.Mounting1D(; n=[Float64(1), Float64(0), Float64(0)], __overrides = __sub_engine_mount_overrides))
   # Subcomponent halfshaft_l of type SedanDemo.VehicleComponents.HalfShaft
-  halfshaft_l_overrides = __pop_subcomponent_overrides!(__overrides, "halfshaft_l")
-  push!(__systems, @named halfshaft_l = SedanDemo.VehicleComponents.HalfShaft(; n=[Float64(0), Float64(0), Float64(-1)], __overrides = halfshaft_l_overrides))
+  __sub_halfshaft_l_overrides = __pop_subcomponent_overrides!(__overrides, "halfshaft_l")
+  push!(__systems, @named halfshaft_l = SedanDemo.VehicleComponents.HalfShaft(; n=[Float64(0), Float64(0), Float64(-1)], __overrides = __sub_halfshaft_l_overrides))
   # Subcomponent halfshaft_r of type SedanDemo.VehicleComponents.HalfShaft
-  halfshaft_r_overrides = __pop_subcomponent_overrides!(__overrides, "halfshaft_r")
-  push!(__systems, @named halfshaft_r = SedanDemo.VehicleComponents.HalfShaft(; n=[Float64(0), Float64(0), Float64(-1)], __overrides = halfshaft_r_overrides))
+  __sub_halfshaft_r_overrides = __pop_subcomponent_overrides!(__overrides, "halfshaft_r")
+  push!(__systems, @named halfshaft_r = SedanDemo.VehicleComponents.HalfShaft(; n=[Float64(0), Float64(0), Float64(-1)], __overrides = __sub_halfshaft_r_overrides))
   # Subcomponent brake_fl of type SedanDemo.VehicleComponents.ABSBrake
-  brake_fl_overrides = __pop_subcomponent_overrides!(__overrides, "brake_fl")
-  push!(__systems, @named brake_fl = SedanDemo.VehicleComponents.ABSBrake(; r=0.3266, abs_enabled=abs_enabled, __overrides = brake_fl_overrides))
+  __sub_brake_fl_overrides = __pop_subcomponent_overrides!(__overrides, "brake_fl")
+  push!(__systems, @named brake_fl = SedanDemo.VehicleComponents.ABSBrake(; r=0.3266, abs_enabled=abs_enabled, __overrides = __sub_brake_fl_overrides))
   # Subcomponent brake_fr of type SedanDemo.VehicleComponents.ABSBrake
-  brake_fr_overrides = __pop_subcomponent_overrides!(__overrides, "brake_fr")
-  push!(__systems, @named brake_fr = SedanDemo.VehicleComponents.ABSBrake(; r=0.3266, abs_enabled=abs_enabled, __overrides = brake_fr_overrides))
+  __sub_brake_fr_overrides = __pop_subcomponent_overrides!(__overrides, "brake_fr")
+  push!(__systems, @named brake_fr = SedanDemo.VehicleComponents.ABSBrake(; r=0.3266, abs_enabled=abs_enabled, __overrides = __sub_brake_fr_overrides))
   # Subcomponent brake_rl of type SedanDemo.VehicleComponents.ABSBrake
-  brake_rl_overrides = __pop_subcomponent_overrides!(__overrides, "brake_rl")
-  push!(__systems, @named brake_rl = SedanDemo.VehicleComponents.ABSBrake(; r=0.3266, abs_enabled=abs_enabled, __overrides = brake_rl_overrides))
+  __sub_brake_rl_overrides = __pop_subcomponent_overrides!(__overrides, "brake_rl")
+  push!(__systems, @named brake_rl = SedanDemo.VehicleComponents.ABSBrake(; r=0.3266, abs_enabled=abs_enabled, __overrides = __sub_brake_rl_overrides))
   # Subcomponent brake_rr of type SedanDemo.VehicleComponents.ABSBrake
-  brake_rr_overrides = __pop_subcomponent_overrides!(__overrides, "brake_rr")
-  push!(__systems, @named brake_rr = SedanDemo.VehicleComponents.ABSBrake(; r=0.3266, abs_enabled=abs_enabled, __overrides = brake_rr_overrides))
+  __sub_brake_rr_overrides = __pop_subcomponent_overrides!(__overrides, "brake_rr")
+  push!(__systems, @named brake_rr = SedanDemo.VehicleComponents.ABSBrake(; r=0.3266, abs_enabled=abs_enabled, __overrides = __sub_brake_rr_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

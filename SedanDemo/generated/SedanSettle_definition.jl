@@ -7,6 +7,7 @@
 @doc Markdown.doc"""
    SedanSettle(; name, render, __overrides)
 
+
 # Sedan settle
 
 The sedan is released just above its equilibrium ride height with all driver
@@ -69,14 +70,14 @@ centers level out.
 
   ### Components
   # Subcomponent world of type MultibodyComponents.World
-  world_overrides = __pop_subcomponent_overrides!(__overrides, "world")
-  push!(__systems, @named world = MultibodyComponents.World(; __symbol_overrides(world_overrides)...))
+  __sub_world_overrides = __pop_subcomponent_overrides!(__overrides, "world")
+  push!(__systems, @named world = MultibodyComponents.World(; __symbol_overrides(__sub_world_overrides)...))
   # Subcomponent sedan of type SedanDemo.Sedan
-  sedan_overrides = __pop_subcomponent_overrides!(__overrides, "sedan")
-  push!(__systems, @named sedan = SedanDemo.Sedan(; render=render, __overrides = sedan_overrides))
+  __sub_sedan_overrides = __pop_subcomponent_overrides!(__overrides, "sedan")
+  push!(__systems, @named sedan = SedanDemo.Sedan(; render=render, __overrides = __sub_sedan_overrides))
   # Subcomponent zero of type BlockComponents.Sources.Constant
-  zero_overrides = __pop_subcomponent_overrides!(__overrides, "zero")
-  push!(__systems, @named zero = BlockComponents.Sources.Constant(; k=Float64(0), __overrides = zero_overrides))
+  __sub_zero_overrides = __pop_subcomponent_overrides!(__overrides, "zero")
+  push!(__systems, @named zero = BlockComponents.Sources.Constant(; k=Float64(0), __overrides = __sub_zero_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

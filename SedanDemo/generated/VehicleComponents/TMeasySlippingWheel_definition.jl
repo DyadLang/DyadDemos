@@ -7,6 +7,7 @@
 @doc Markdown.doc"""
    TMeasySlippingWheel(; name, iscut, surface, elastic_contact, low_speed_model, angular_state, render, color, radius, m, I_axis, I_long, width, pn, mu_0, mu_road, c_z, d_z, rolling_resistance, __overrides)
 
+
 Wheel with mass, inertia, and the TMeasy semi-empirical tire model on the flat
 plane y = 0.
 
@@ -187,8 +188,8 @@ connectors that can be connected together ([`Frame3D`](@ref))
     push!(__systems, @named surface_frame = __Dyad__Frame3D())
   end
   # Subcomponent wheeljoint of type SedanDemo.VehicleComponents.TMeasyWheelJoint
-  wheeljoint_overrides = __pop_subcomponent_overrides!(__overrides, "wheeljoint")
-  push!(__systems, @named wheeljoint = SedanDemo.VehicleComponents.TMeasyWheelJoint(; radius=radius, width=width, pn=pn, mu_0=mu_0, mu_road=mu_road, c_z=c_z, d_z=d_z, rolling_resistance=rolling_resistance, iscut=iscut, surface=surface, angular_state=angular_state, elastic_contact=elastic_contact, low_speed_model=low_speed_model, render=render, color=color, __overrides = wheeljoint_overrides))
+  __sub_wheeljoint_overrides = __pop_subcomponent_overrides!(__overrides, "wheeljoint")
+  push!(__systems, @named wheeljoint = SedanDemo.VehicleComponents.TMeasyWheelJoint(; radius=radius, width=width, pn=pn, mu_0=mu_0, mu_road=mu_road, c_z=c_z, d_z=d_z, rolling_resistance=rolling_resistance, iscut=iscut, surface=surface, angular_state=angular_state, elastic_contact=elastic_contact, low_speed_model=low_speed_model, render=render, color=color, __overrides = __sub_wheeljoint_overrides))
   __dyad_bind_final!(__bindings, wheeljoint, Symbol[], :radius, radius)
   __dyad_bind_final!(__bindings, wheeljoint, Symbol[], :width, width)
   __dyad_bind_final!(__bindings, wheeljoint, Symbol[], :pn, pn)
@@ -198,8 +199,8 @@ connectors that can be connected together ([`Frame3D`](@ref))
   __dyad_bind_final!(__bindings, wheeljoint, Symbol[], :d_z, d_z)
   __dyad_bind_final!(__bindings, wheeljoint, Symbol[], :rolling_resistance, rolling_resistance)
   # Subcomponent body of type MultibodyComponents.Body
-  body_overrides = __pop_subcomponent_overrides!(__overrides, "body")
-  push!(__systems, @named body = MultibodyComponents.Body(; m=m, I_11=I_long, I_22=I_long, I_33=I_axis, r_cm=[Float64(0), Float64(0), Float64(0)], render=false, __overrides = body_overrides))
+  __sub_body_overrides = __pop_subcomponent_overrides!(__overrides, "body")
+  push!(__systems, @named body = MultibodyComponents.Body(; m=m, I_11=I_long, I_22=I_long, I_33=I_axis, r_cm=[Float64(0), Float64(0), Float64(0)], render=false, __overrides = __sub_body_overrides))
   __dyad_bind_final!(__bindings, body, Symbol[], :m, m)
   __dyad_bind_final!(__bindings, body, Symbol[], :I_11, I_long)
   __dyad_bind_final!(__bindings, body, Symbol[], :I_22, I_long)

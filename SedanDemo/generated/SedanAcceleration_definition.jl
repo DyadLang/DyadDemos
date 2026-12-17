@@ -7,6 +7,7 @@
 @doc Markdown.doc"""
    SedanAcceleration(; name, render, __overrides)
 
+
 # Sedan full-throttle acceleration
 
 After a one-second settling phase the throttle is stepped to full and the
@@ -66,17 +67,17 @@ sedan accelerates in a straight line while its CVT varies the ratio continuously
 
   ### Components
   # Subcomponent world of type MultibodyComponents.World
-  world_overrides = __pop_subcomponent_overrides!(__overrides, "world")
-  push!(__systems, @named world = MultibodyComponents.World(; __symbol_overrides(world_overrides)...))
+  __sub_world_overrides = __pop_subcomponent_overrides!(__overrides, "world")
+  push!(__systems, @named world = MultibodyComponents.World(; __symbol_overrides(__sub_world_overrides)...))
   # Subcomponent sedan of type SedanDemo.Sedan
-  sedan_overrides = __pop_subcomponent_overrides!(__overrides, "sedan")
-  push!(__systems, @named sedan = SedanDemo.Sedan(; render=render, __overrides = sedan_overrides))
+  __sub_sedan_overrides = __pop_subcomponent_overrides!(__overrides, "sedan")
+  push!(__systems, @named sedan = SedanDemo.Sedan(; render=render, __overrides = __sub_sedan_overrides))
   # Subcomponent zero of type BlockComponents.Sources.Constant
-  zero_overrides = __pop_subcomponent_overrides!(__overrides, "zero")
-  push!(__systems, @named zero = BlockComponents.Sources.Constant(; k=Float64(0), __overrides = zero_overrides))
+  __sub_zero_overrides = __pop_subcomponent_overrides!(__overrides, "zero")
+  push!(__systems, @named zero = BlockComponents.Sources.Constant(; k=Float64(0), __overrides = __sub_zero_overrides))
   # Subcomponent throttle_step of type BlockComponents.Sources.Step
-  throttle_step_overrides = __pop_subcomponent_overrides!(__overrides, "throttle_step")
-  push!(__systems, @named throttle_step = BlockComponents.Sources.Step(; height=Float64(1), start_time=Float64(1), __overrides = throttle_step_overrides))
+  __sub_throttle_step_overrides = __pop_subcomponent_overrides!(__overrides, "throttle_step")
+  push!(__systems, @named throttle_step = BlockComponents.Sources.Step(; height=Float64(1), start_time=Float64(1), __overrides = __sub_throttle_step_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

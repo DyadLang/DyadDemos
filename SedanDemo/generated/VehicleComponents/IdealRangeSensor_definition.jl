@@ -7,6 +7,7 @@
 @doc Markdown.doc"""
    IdealRangeSensor(; name, l_front, w, __overrides)
 
+
 Ideal forward range sensor for a stationary target.
 
 Measures the gap along x to the target's rear plane and the closing speed, with
@@ -139,13 +140,13 @@ target out of path, the gap runs from the bumper end nearest the target's span.
 
   ### Assertions
   __assertions = []
-  push!(__assertions, (cos(yaw) > 0 => "IdealRangeSensor needs the yaw within ±90°; the bumper faces away from the target (at aeb.dyad:113:3)"))
+  push!(__assertions, (cos(yaw) > 0 => "IdealRangeSensor needs the yaw within ±90°; the bumper faces away from the target (at aeb.dyad:114:3)"))
 
   ### Equations
   push!(__eqs, x_front ~ x + l_front * cos(yaw))
   push!(__eqs, z_front ~ z - l_front * sin(yaw))
-  push!(__eqs, s_lo ~ max(-w / 2, min(w / 2, (target_z - target_width / 2 - z_front) / cos(yaw))))
-  push!(__eqs, s_hi ~ max(-w / 2, min(w / 2, (target_z + target_width / 2 - z_front) / cos(yaw))))
+  push!(__eqs, s_lo ~ max(-(w / 2), min(w / 2, (target_z - target_width / 2 - z_front) / cos(yaw))))
+  push!(__eqs, s_hi ~ max(-(w / 2), min(w / 2, (target_z + target_width / 2 - z_front) / cos(yaw))))
   push!(__eqs, gap ~ target_x - x_front - max(s_lo * sin(yaw), s_hi * sin(yaw)))
   push!(__eqs, closing_speed ~ v * cos(yaw))
   push!(__eqs, in_path ~ ifelse(s_lo < s_hi, 1.0, 0.0))

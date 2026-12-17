@@ -7,6 +7,7 @@
 @doc Markdown.doc"""
    Brake(; name, tau_max, w0, __overrides)
 
+
 Friction brake applying a commanded torque between two rotational flanges.
 
 The brake torque opposes the relative angular velocity of the two flanges and

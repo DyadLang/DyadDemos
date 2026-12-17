@@ -7,6 +7,7 @@
 @doc Markdown.doc"""
    PathFollowerDriver(; name, npath, path_x, path_z, lookahead, Kp, Ki, __overrides)
 
+
 Lateral path-following steering controller with a look-ahead point.
 
 The path is a piecewise-linear table `z_path(x_path)` of lateral position as a
