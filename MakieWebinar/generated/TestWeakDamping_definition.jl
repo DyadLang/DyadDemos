@@ -52,8 +52,8 @@
 
   ### Components
   # Subcomponent system of type MakieWebinar.ControlledOscillator
-  system_overrides = __pop_subcomponent_overrides!(__overrides, "system")
-  push!(__systems, @named system = MakieWebinar.ControlledOscillator(; pid_k=Float64(1.0), pid_Td=0.1, pid_y_max=Float64(10.0), pid_y_min=-10.0, __overrides = system_overrides))
+  __sub_system_overrides = __pop_subcomponent_overrides!(__overrides, "system")
+  push!(__systems, @named system = MakieWebinar.ControlledOscillator(; pid_k=Float64(1.0), pid_Td=0.1, pid_y_max=Float64(10.0), pid_y_min=-10.0, __overrides = __sub_system_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

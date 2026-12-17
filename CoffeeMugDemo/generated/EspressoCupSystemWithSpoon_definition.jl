@@ -52,20 +52,20 @@
 
   ### Components
   # Subcomponent coffeeMug of type CoffeeMugDemo.CoffeeMugSubsystem
-  coffeeMug_overrides = __pop_subcomponent_overrides!(__overrides, "coffeeMug")
-  push!(__systems, @named coffeeMug = CoffeeMugDemo.CoffeeMugSubsystem(; __overrides = coffeeMug_overrides))
+  __sub_coffeeMug_overrides = __pop_subcomponent_overrides!(__overrides, "coffeeMug")
+  push!(__systems, @named coffeeMug = CoffeeMugDemo.CoffeeMugSubsystem(; __overrides = __sub_coffeeMug_overrides))
   # Subcomponent steam of type CoffeeMugDemo.SteamSubsystem
-  steam_overrides = __pop_subcomponent_overrides!(__overrides, "steam")
-  push!(__systems, @named steam = CoffeeMugDemo.SteamSubsystem(; __overrides = steam_overrides))
+  __sub_steam_overrides = __pop_subcomponent_overrides!(__overrides, "steam")
+  push!(__systems, @named steam = CoffeeMugDemo.SteamSubsystem(; __overrides = __sub_steam_overrides))
   # Subcomponent spoon of type CoffeeMugDemo.SpoonSubsystem
-  spoon_overrides = __pop_subcomponent_overrides!(__overrides, "spoon")
-  push!(__systems, @named spoon = CoffeeMugDemo.SpoonSubsystem(; __overrides = spoon_overrides))
+  __sub_spoon_overrides = __pop_subcomponent_overrides!(__overrides, "spoon")
+  push!(__systems, @named spoon = CoffeeMugDemo.SpoonSubsystem(; __overrides = __sub_spoon_overrides))
   # Subcomponent hand of type CoffeeMugDemo.HandSubsystem
-  hand_overrides = __pop_subcomponent_overrides!(__overrides, "hand")
-  push!(__systems, @named hand = CoffeeMugDemo.HandSubsystem(; __overrides = hand_overrides))
+  __sub_hand_overrides = __pop_subcomponent_overrides!(__overrides, "hand")
+  push!(__systems, @named hand = CoffeeMugDemo.HandSubsystem(; __overrides = __sub_hand_overrides))
   # Subcomponent environment of type ThermalComponents.Sources.FixedTemperature
-  environment_overrides = __pop_subcomponent_overrides!(__overrides, "environment")
-  push!(__systems, @named environment = ThermalComponents.Sources.FixedTemperature(; T=293.15, __overrides = environment_overrides))
+  __sub_environment_overrides = __pop_subcomponent_overrides!(__overrides, "environment")
+  push!(__systems, @named environment = ThermalComponents.Sources.FixedTemperature(; T=293.15, __overrides = __sub_environment_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

@@ -8,8 +8,8 @@ measurements.
 This repository holds full-sized demos of that workflow. Each one is a
 standalone project: open the folder, run it, and read its own README.
 
-These demos use the **dyad-3.5.0** Julia distribution (Julia 1.13.2) and target the **3.5.1** Dyad CLI.
-See [the toolchain and validation notes](./UPGRADE_3_5.md) for setup and results.
+These demos use the **dyad-3.6.0** Julia distribution (Julia 1.13.4) and target the **3.6.0** Dyad CLI.
+See [the 3.6 upgrade and validation notes](./UPGRADE_3_6.md) for results ([3.5 notes](./UPGRADE_3_5.md) for toolchain setup).
 
 | | Demo | Description |
 |---|---|---|

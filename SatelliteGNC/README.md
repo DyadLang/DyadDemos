@@ -118,6 +118,9 @@ the `list_analyses` cell, then run the cells. The two full maneuvers are
   component's tests.
 
 
-## Dyad 3.5 validation
+## Dyad 3.6 validation
 
-See the [upgrade validation report](docs/upgrade-3.5-validation.md) for toolchain pins, executed checks and numerical comparisons.
+The project targets the `dyad-3.6.0` Julia distribution (Julia 1.13.4) and the Dyad 3.6.0
+CLI. See the [3.6 upgrade validation report](docs/upgrade-3.6-validation.md) for toolchain
+pins, executed checks and numerical comparisons against 3.5. The earlier
+[3.5 report](docs/upgrade-3.5-validation.md) is kept as a historical record.

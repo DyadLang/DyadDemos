@@ -7,6 +7,7 @@
 @doc Markdown.doc"""
    AveragedHBridge(; name, R_on, __overrides)
 
+
 Cycle-averaged full H-bridge (two half-bridge legs) with conduction losses.
 
 Each leg is a cycle-averaged half-bridge: its output terminal sits at the leg duty ratio

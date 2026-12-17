@@ -7,6 +7,7 @@
 @doc Markdown.doc"""
    CapacitanceBlock(; name, n_out, caps, __overrides)
 
+
 Thermal capacitance block for the Thermal Neural Network (TNN).
 
 Outputs 4 inverse thermal capacitance values computed as `exp(caps[i])`.

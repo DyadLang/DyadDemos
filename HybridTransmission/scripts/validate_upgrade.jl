@@ -1,4 +1,4 @@
-# Run from this project: julia --project=. scripts/validate_upgrade.jl [output-directory]
+# Run from this project: julia +dyad-3.6.0 --project=. scripts/validate_upgrade.jl [output-directory]
 using DyadInterface, ModelingToolkit
 output_dir = isempty(ARGS) ? mktempdir() : only(ARGS)
 using HybridTransmission

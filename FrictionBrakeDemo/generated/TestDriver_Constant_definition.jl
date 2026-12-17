@@ -79,11 +79,11 @@
 
   ### Components
   # Subcomponent speed_ref_source of type BlockComponents.Sources.Step
-  speed_ref_source_overrides = __pop_subcomponent_overrides!(__overrides, "speed_ref_source")
-  push!(__systems, @named speed_ref_source = BlockComponents.Sources.Step(; height=Float64(20.0), offset=Float64(0.0), start_time=Float64(1.0), __overrides = speed_ref_source_overrides))
+  __sub_speed_ref_source_overrides = __pop_subcomponent_overrides!(__overrides, "speed_ref_source")
+  push!(__systems, @named speed_ref_source = BlockComponents.Sources.Step(; height=Float64(20.0), offset=Float64(0.0), start_time=Float64(1.0), __overrides = __sub_speed_ref_source_overrides))
   # Subcomponent driver of type FrictionBrakeDemo.Driver
-  driver_overrides = __pop_subcomponent_overrides!(__overrides, "driver")
-  push!(__systems, @named driver = FrictionBrakeDemo.Driver(; __overrides = driver_overrides))
+  __sub_driver_overrides = __pop_subcomponent_overrides!(__overrides, "driver")
+  push!(__systems, @named driver = FrictionBrakeDemo.Driver(; __overrides = __sub_driver_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

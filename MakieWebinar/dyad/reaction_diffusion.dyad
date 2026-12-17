@@ -64,7 +64,8 @@ relations
 end
 
 analysis TestReactionGrowthTransient
-  extends TransientAnalysis(stop=2.0, saveat=0.02)
+  # Dyad 3.6 defaults to AutoImplicit(); Auto() is ~8600x more accurate and 5x faster here.
+  extends TransientAnalysis(stop=2.0, saveat=0.02, alg=ODEAlg.Auto())
   model = TestReactionGrowth5x5()
 end
 
@@ -139,7 +140,8 @@ relations
 end
 
 analysis TestReactionGrowth20x20Transient
-  extends TransientAnalysis(stop=1.5, saveat=0.015)
+  # Dyad 3.6 defaults to AutoImplicit(); Auto() is ~270x more accurate and ~100x faster here.
+  extends TransientAnalysis(stop=1.5, saveat=0.015, alg=ODEAlg.Auto())
   model = TestReactionGrowth20x20()
 end
 
@@ -206,7 +208,8 @@ relations
 end
 
 analysis TestFHNWaveTransient
-  extends TransientAnalysis(stop=10.0, saveat=0.1)
+  # Dyad 3.6 defaults to AutoImplicit(); Auto() is as accurate and 2.5x faster here.
+  extends TransientAnalysis(stop=10.0, saveat=0.1, alg=ODEAlg.Auto())
   model = TestFHNWave5x5()
 end
 

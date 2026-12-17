@@ -7,6 +7,7 @@
 @doc Markdown.doc"""
    HighFidelityOilPassage(; name, N, k_wall, rho_wall, cp_wall, L_wall, A_wall, Gc_cool, T_cool, T0_arr, __overrides)
 
+
 High-fidelity 1D thermal model of a hydraulic oil passage wall.
 
 Represents a 20-node finite-difference discretization through the wall

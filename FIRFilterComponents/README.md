@@ -4,7 +4,7 @@
 
 A finite impulse response filter built from clocked delays and weighted taps.
 
-[Dyad 3.5 validation](docs/upgrade-3.5-validation.md)
+[Dyad 3.6 validation](docs/upgrade-3.6-validation.md) (historical: [Dyad 3.5 validation](docs/upgrade-3.5-validation.md))
   
 ## Getting Started
   

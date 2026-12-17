@@ -210,6 +210,7 @@ relations
 end
 
 analysis TestHouseWinterDesign
-  extends TransientAnalysis(stop=7200.0)
+  # Dyad 3.6 defaults to AutoImplicit(); Auto() is ~5000x more accurate here, at the same speed.
+  extends TransientAnalysis(stop=7200.0, alg=ODEAlg.Auto())
   model = TestThermalHouse()
 end
