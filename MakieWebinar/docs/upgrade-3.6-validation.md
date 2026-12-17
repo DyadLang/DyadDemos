@@ -2,7 +2,7 @@
 
 Validated on 2026-12-16 with the **Dyad 3.6.0 CLI** and the **dyad-3.6.0** Julia distribution (Julia 1.13.4), against the Dyad 3.5 baseline (`main`, committed 3.5 `generated/`, `julia +dyad-3.5.0`, Julia 1.13.2). Two Julia threads. The earlier [3.5 record](upgrade-3.5-validation.md) is kept unchanged.
 
-Resolved libraries (shared root workspace manifest): BlockComponents 5.1.0, ElectricalComponents 3.0.1, RotationalComponents 3.0.0, ThermalComponents 3.0.0, TranslationalComponents 3.0.1, DyadExampleComponents 2.0.0, DyadInterface 7.6.0, DyadData 2.3.0, ModelingToolkit 11.46.1 (ModelingToolkitBase 1.81.0), SciMLBase 3.58.0, Symbolics 7.49.0, OrdinaryDiffEqDefault 2.6.2, DataInterpolations 10.1.4, Makie 0.24.17, CairoMakie 0.15.17, GLMakie 0.13.17. Scripts environment: DyadControlSystems 2.7.0 (3.5: 2.5.0), OptimizationMOI 1.4.1, OptimizationBase 5.10.1, Ipopt 1.17.3. Docs environment: Documenter 1.20.0.
+Resolved libraries (shared root workspace manifest): BlockComponents 5.1.0, ElectricalComponents 3.0.1, RotationalComponents 3.0.0, ThermalComponents 3.0.0, TranslationalComponents 3.0.1, DyadExampleComponents 2.0.0, DyadInterface 7.6.0, DyadData 2.3.0, ModelingToolkit 11.46.1 (ModelingToolkitBase 1.81.0), SciMLBase 3.58.0, Symbolics 7.49.0, OrdinaryDiffEqDefault 2.6.2, DataInterpolations 10.1.4, Makie 0.24.17, CairoMakie 0.15.17, GLMakie 0.13.17. Scripts environment: DyadControlSystems 2.7.0 (3.5: 2.5.0), OptimizationMOI 1.4.1 (1.6.3 after the follow-up below), OptimizationBase 5.10.1, Ipopt 1.17.3. Docs environment: Documenter 1.20.0.
 
 ## Source changes
 
@@ -106,15 +106,12 @@ Lifting the pin to a caret bound (`"1.4.1"`) was tested in an isolated copy of t
 
 The 3.6 optimum has nearly the same cost (+0.06 %) and a similar `kd`/`Tf`, but `kp` and `ki` are about 8×10⁶ and 150× larger, and Ipopt now stops at its "acceptable" tolerance level instead of full optimality. Since the MOI version does not change the result, this comes from the rest of the 3.6 stack (DyadControlSystems 2.5.0→2.7.0, ModelingToolkit, linearization). The cost surface is evidently flat in `kp`/`ki`; the 3.6 controller was not simulated or compared further. Disk-based margins of the 3.6 result: gain margins 0.4 and 2.8, phase margin 50.8°. The record is [upgrade-3.6-autotuning.toml](upgrade-3.6-autotuning.toml).
 
-**The pin was not lifted in this checkout.** Because `scripts/` shares the root workspace manifest, editing its compat changes the workspace project hash: every workspace member (all seven root-workspace projects) then warns "The project dependencies or compat requirements have changed since the manifest was last resolved" until the shared manifest is re-resolved. That is a shared-manifest decision for the workspace owner. The tested replacement is:
+**Follow-up (2026-12-17): the pin and the direct dependency were removed.** Nothing in `scripts/` imports OptimizationMOI. It was a direct dependency only so the 3.5 pin could be declared (commit `f42d15f`). DyadControlSystems depends on it, so its version is now governed by DyadControlSystems' own compat. Re-resolving the root workspace manifest and running `Pkg.update("OptimizationMOI")` changed exactly one entry, **OptimizationMOI 1.4.1 → 1.6.3**. That is the version a fresh resolve (as in CI) picks. On that manifest:
 
-```toml
-# Dyad 3.5 needed an exact 1.4.1 pin (OptimizationBase 5.7; MOI 1.4.2+ requires 5.8+).
-# Dyad 3.6 ships OptimizationBase 5.10.1, which also satisfies MOI 1.6.x (needs 5.10+).
-OptimizationMOI = "1.4.1"
-```
+- The headless autotuning check reproduced the 3.6 record to every digit: parameters `[88152.6009461555, 1.305412037580204e8, 287453.0211838735, 0.00029827304504617783]`, cost `0.00023291321759383302`, 567 frequencies, `Success` ("Solved To Acceptable Level"), 215 s.
+- `Pkg.test()` passed 5/5.
 
-followed by a root `Pkg.resolve()` (keeps 1.4.1) or `Pkg.update("OptimizationMOI")` (moves to 1.6.3, the only change).
+Anyone with an existing checkout should run `Pkg.resolve()` once at the repository root. Otherwise the workspace members warn that the project changed since the manifest was resolved.
 
 Warnings seen in the autotuning run (also present in 3.5): underdetermined linearization initialization (0 equations for 11 unknowns), frequency grid below the Nyquist-constraint frequency, and RobustAndOptimalControl "Connected signals have different names".
 
