@@ -5,7 +5,7 @@ Generates the animated 3D isometric building visualization with strip charts
 for the 24-hour diurnal simulation. Produces `building_diurnal_3d.gif`.
 
 Run from the project root:
-    julia --project scripts/generate_diurnal_3d_gif.jl
+    julia +dyad-3.6.0 --project scripts/generate_diurnal_3d_gif.jl
 
 Requirements: CairoMakie, ColorSchemes, DynamicSteadyState, DyadInterface
 =#

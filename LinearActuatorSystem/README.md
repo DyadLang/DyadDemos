@@ -109,3 +109,9 @@ None of it is implemented yet:
 - linearize the model and produce Bode and root-locus plots
 - tune the cascaded controller with `DiscreteAutoTuningProblem`
 - check the tuned loop's disk margins
+
+## Dyad version
+
+Requires Dyad 3.6 (Julia 1.13.4, channel `dyad-3.6.0`). See the
+[Dyad 3.6 upgrade validation report](docs/upgrade-3.6-validation.md) for the
+analysis inventory, the 3.5/3.6 comparison and the test results.

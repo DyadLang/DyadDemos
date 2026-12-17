@@ -52,17 +52,17 @@
 
   ### Components
   # Subcomponent vehicle of type FrictionBrakeDemo.SimpleVehicle
-  vehicle_overrides = __pop_subcomponent_overrides!(__overrides, "vehicle")
-  push!(__systems, @named vehicle = FrictionBrakeDemo.SimpleVehicle(; __overrides = vehicle_overrides))
+  __sub_vehicle_overrides = __pop_subcomponent_overrides!(__overrides, "vehicle")
+  push!(__systems, @named vehicle = FrictionBrakeDemo.SimpleVehicle(; __overrides = __sub_vehicle_overrides))
   # Subcomponent torque_input of type BlockComponents.Sources.Constant
-  torque_input_overrides = __pop_subcomponent_overrides!(__overrides, "torque_input")
-  push!(__systems, @named torque_input = BlockComponents.Sources.Constant(; k=Float64(250.0), __overrides = torque_input_overrides))
+  __sub_torque_input_overrides = __pop_subcomponent_overrides!(__overrides, "torque_input")
+  push!(__systems, @named torque_input = BlockComponents.Sources.Constant(; k=Float64(250.0), __overrides = __sub_torque_input_overrides))
   # Subcomponent torque_source of type RotationalComponents.Sources.TorqueSource
-  torque_source_overrides = __pop_subcomponent_overrides!(__overrides, "torque_source")
-  push!(__systems, @named torque_source = RotationalComponents.Sources.TorqueSource(; __overrides = torque_source_overrides))
+  __sub_torque_source_overrides = __pop_subcomponent_overrides!(__overrides, "torque_source")
+  push!(__systems, @named torque_source = RotationalComponents.Sources.TorqueSource(; __overrides = __sub_torque_source_overrides))
   # Subcomponent torque_ground of type RotationalComponents.Components.Fixed
-  torque_ground_overrides = __pop_subcomponent_overrides!(__overrides, "torque_ground")
-  push!(__systems, @named torque_ground = RotationalComponents.Components.Fixed(; __overrides = torque_ground_overrides))
+  __sub_torque_ground_overrides = __pop_subcomponent_overrides!(__overrides, "torque_ground")
+  push!(__systems, @named torque_ground = RotationalComponents.Components.Fixed(; __overrides = __sub_torque_ground_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

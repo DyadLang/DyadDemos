@@ -7,6 +7,7 @@
 @doc Markdown.doc"""
    TestSVDThermalNetworkROM(; name, __overrides)
 
+
 Test harnesses for the three data-driven ROMs.
 Each wires a RampSource (0→400 W) to the ROM component.
 """
@@ -55,11 +56,11 @@ Each wires a RampSource (0→400 W) to the ROM component.
 
   ### Components
   # Subcomponent source of type CFDReducedOrderModeling.RampSource
-  source_overrides = __pop_subcomponent_overrides!(__overrides, "source")
-  push!(__systems, @named source = CFDReducedOrderModeling.RampSource(; height=Float64(400.0), duration=Float64(50.0), start_time=Float64(5.0), __overrides = source_overrides))
+  __sub_source_overrides = __pop_subcomponent_overrides!(__overrides, "source")
+  push!(__systems, @named source = CFDReducedOrderModeling.RampSource(; height=Float64(400.0), duration=Float64(50.0), start_time=Float64(5.0), __overrides = __sub_source_overrides))
   # Subcomponent rom of type CFDReducedOrderModeling.SVDThermalNetworkROM
-  rom_overrides = __pop_subcomponent_overrides!(__overrides, "rom")
-  push!(__systems, @named rom = CFDReducedOrderModeling.SVDThermalNetworkROM(; __overrides = rom_overrides))
+  __sub_rom_overrides = __pop_subcomponent_overrides!(__overrides, "rom")
+  push!(__systems, @named rom = CFDReducedOrderModeling.SVDThermalNetworkROM(; __overrides = __sub_rom_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

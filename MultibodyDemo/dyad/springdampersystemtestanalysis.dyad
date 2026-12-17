@@ -1,6 +1,7 @@
 "short SpringDamperSystemTestAnalysis analysis description"
 analysis SpringDamperSystemTestAnalysis
-  extends Dyad.TransientAnalysis(stop = 10)
+  # Dyad 3.6 defaults to AutoImplicit(); Auto() is 41x more accurate and 1.4x faster here.
+  extends Dyad.TransientAnalysis(stop = 10, alg = ODEAlg.Auto())
   model = MultibodyDemo.SpringDamperSystemTest()
 relations
 metadata {

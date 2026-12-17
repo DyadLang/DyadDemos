@@ -90,14 +90,14 @@ A sliding mass at constant forward speed.
 
   ### Components
   # Subcomponent sampler of type DiscreteComponents.Sampler
-  sampler_overrides = __pop_subcomponent_overrides!(__overrides, "sampler")
-  push!(__systems, @named sampler = DiscreteComponents.Sampler(; __overrides = sampler_overrides))
+  __sub_sampler_overrides = __pop_subcomponent_overrides!(__overrides, "sampler")
+  push!(__systems, @named sampler = DiscreteComponents.Sampler(; __overrides = __sub_sampler_overrides))
   # Subcomponent tire of type CLibraryIntegration.RelaxationTire
-  tire_overrides = __pop_subcomponent_overrides!(__overrides, "tire")
-  push!(__systems, @named tire = CLibraryIntegration.RelaxationTire(; vx=U, dt=dt, __symbol_overrides(tire_overrides)...))
+  __sub_tire_overrides = __pop_subcomponent_overrides!(__overrides, "tire")
+  push!(__systems, @named tire = CLibraryIntegration.RelaxationTire(; vx=U, dt=dt, __symbol_overrides(__sub_tire_overrides)...))
   # Subcomponent hold of type DiscreteComponents.ZeroOrderHold
-  hold_overrides = __pop_subcomponent_overrides!(__overrides, "hold")
-  push!(__systems, @named hold = DiscreteComponents.ZeroOrderHold(; __overrides = hold_overrides))
+  __sub_hold_overrides = __pop_subcomponent_overrides!(__overrides, "hold")
+  push!(__systems, @named hold = DiscreteComponents.ZeroOrderHold(; __overrides = __sub_hold_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

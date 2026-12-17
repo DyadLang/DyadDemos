@@ -1,4 +1,6 @@
-# Run from this project: julia --project=. scripts/validate_upgrade.jl [output-directory]
+# Run from this project: julia +dyad-3.6.0 --project=. scripts/validate_upgrade.jl [output-directory]
+# Set VALIDATE_ALG=Auto (any ODEAlg name) to override the declared solver, e.g. to separate
+# the Dyad 3.6 default-solver change (ODEAlg.Auto -> ODEAlg.AutoImplicit) from other changes.
 using DyadInterface, ModelingToolkit
 output_dir = isempty(ARGS) ? mktempdir() : only(ARGS)
 using FrictionBrakeDemo
@@ -14,7 +16,9 @@ open(joinpath(output_dir, "analyses.tsv"), "w") do io
     for name in analyses
         println("START ", name); flush(stdout)
         try
-            spec = getfield(mod, name)(; progress=false)
+            alg_name = get(ENV, "VALIDATE_ALG", "")
+            alg_kw = isempty(alg_name) ? (;) : (; alg=getfield(DyadInterface.ODEAlg, Symbol(alg_name))())
+            spec = getfield(mod, name)(; progress=false, alg_kw...)
             result = DyadInterface.run_analysis(spec)
             sol = DyadInterface.rebuild_sol(result)
             model = DyadInterface.get_model(result)

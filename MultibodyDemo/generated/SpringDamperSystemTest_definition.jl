@@ -54,17 +54,17 @@ This example shows how to use a spring and a damper in combination. The motion o
 
   ### Components
   # Subcomponent world of type MultibodyComponents.PlanarMechanics.World
-  world_overrides = __pop_subcomponent_overrides!(__overrides, "world")
-  push!(__systems, @named world = MultibodyComponents.PlanarMechanics.World(; __symbol_overrides(world_overrides)...))
+  __sub_world_overrides = __pop_subcomponent_overrides!(__overrides, "world")
+  push!(__systems, @named world = MultibodyComponents.PlanarMechanics.World(; __symbol_overrides(__sub_world_overrides)...))
   # Subcomponent fixed_translation of type MultibodyComponents.PlanarMechanics.FixedTranslation
-  fixed_translation_overrides = __pop_subcomponent_overrides!(__overrides, "fixed_translation")
-  push!(__systems, @named fixed_translation = MultibodyComponents.PlanarMechanics.FixedTranslation(; r=[-1.0, Float64(0.0)], __overrides = fixed_translation_overrides))
+  __sub_fixed_translation_overrides = __pop_subcomponent_overrides!(__overrides, "fixed_translation")
+  push!(__systems, @named fixed_translation = MultibodyComponents.PlanarMechanics.FixedTranslation(; r=[-1.0, Float64(0.0)], __overrides = __sub_fixed_translation_overrides))
   # Subcomponent spring_damper of type MultibodyComponents.PlanarMechanics.SpringDamper
-  spring_damper_overrides = __pop_subcomponent_overrides!(__overrides, "spring_damper")
-  push!(__systems, @named spring_damper = MultibodyComponents.PlanarMechanics.SpringDamper(; c_x=Float64(5.0), c_y=Float64(5.0), c_phi=Float64(0.0), d_x=Float64(1.0), d_y=Float64(1.0), d_phi=Float64(0.0), s_relx0=Float64(0.0), s_rely0=Float64(0.0), __overrides = spring_damper_overrides))
+  __sub_spring_damper_overrides = __pop_subcomponent_overrides!(__overrides, "spring_damper")
+  push!(__systems, @named spring_damper = MultibodyComponents.PlanarMechanics.SpringDamper(; c_x=Float64(5.0), c_y=Float64(5.0), c_phi=Float64(0.0), d_x=Float64(1.0), d_y=Float64(1.0), d_phi=Float64(0.0), s_relx0=Float64(0.0), s_rely0=Float64(0.0), __overrides = __sub_spring_damper_overrides))
   # Subcomponent body of type MultibodyComponents.PlanarMechanics.Body
-  body_overrides = __pop_subcomponent_overrides!(__overrides, "body")
-  push!(__systems, @named body = MultibodyComponents.PlanarMechanics.Body(; m=0.5, I=0.1, __overrides = body_overrides))
+  __sub_body_overrides = __pop_subcomponent_overrides!(__overrides, "body")
+  push!(__systems, @named body = MultibodyComponents.PlanarMechanics.Body(; m=0.5, I=0.1, __overrides = __sub_body_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

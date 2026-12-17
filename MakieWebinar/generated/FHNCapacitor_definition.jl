@@ -18,7 +18,8 @@
 
 ## Connectors
 
- * `port` - 2D Reaction-Diffusion Model on a Grid
+ * `port` - 
+2D Reaction-Diffusion Model on a Grid
 
 Each cell represents a spatial region with a concentration value.
 Cells connect to their neighbors and exchange mass through diffusion,
@@ -32,7 +33,7 @@ Supported dynamics:
 - Pure diffusion (R = 0)
 - Gray-Scott reaction-diffusion (pattern formation)
 - FitzHugh-Nagumo (excitable media, waves)
-- Exponential growth/decay with diffusion ([`DiffusionPort`](@ref))
+- Exponential growth/decay with diffusion ([`DiffusionPort`](@ref))
 
 ## Variables
 
