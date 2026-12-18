@@ -1,7 +1,7 @@
 all_conduct_valid = true
-commit = "4774273"
+commit = "c23f36a"
 dirty = false
-julia = "1.13.2"
+julia = "1.13.4"
 
 [cells."10_kmh_+000_pct"]
 lateral_dev_worst_m = -0.0
@@ -15,7 +15,7 @@ throttle_after_release = 0.0
 ttc_at_taeb_s = 0.605
 v_impact_kmh = 0.0
 valid = true
-wall_s = 49.19
+wall_s = 124.95
 
 [cells."10_kmh_+025_pct"]
 lateral_dev_worst_m = -0.0
@@ -29,7 +29,7 @@ throttle_after_release = 0.0
 ttc_at_taeb_s = 0.605
 v_impact_kmh = 0.0
 valid = true
-wall_s = 0.27
+wall_s = 0.64
 
 [cells."10_kmh_+050_pct"]
 lateral_dev_worst_m = -0.0
@@ -43,7 +43,7 @@ throttle_after_release = 0.0
 ttc_at_taeb_s = 0.605
 v_impact_kmh = 0.0
 valid = true
-wall_s = 0.28
+wall_s = 0.89
 
 [cells."10_kmh_+075_pct"]
 lateral_dev_worst_m = -0.0
@@ -57,7 +57,7 @@ throttle_after_release = 0.0
 ttc_at_taeb_s = 0.605
 v_impact_kmh = 0.0
 valid = true
-wall_s = 0.3
+wall_s = 0.78
 
 [cells."10_kmh_+100_pct"]
 lateral_dev_worst_m = -0.0
@@ -71,7 +71,7 @@ throttle_after_release = 0.0
 ttc_at_taeb_s = 0.605
 v_impact_kmh = 0.0
 valid = true
-wall_s = 0.29
+wall_s = 0.75
 
 [cells."10_kmh_+125_pct"]
 lateral_dev_worst_m = -0.0
@@ -85,7 +85,7 @@ throttle_after_release = 0.0
 ttc_at_taeb_s = 0.605
 v_impact_kmh = 0.0
 valid = true
-wall_s = 0.3
+wall_s = 0.78
 
 [cells.10_kmh_-025_pct]
 lateral_dev_worst_m = -0.0
@@ -99,7 +99,7 @@ throttle_after_release = 0.0
 ttc_at_taeb_s = 0.605
 v_impact_kmh = 0.0
 valid = true
-wall_s = 0.29
+wall_s = 0.74
 
 [cells."20_kmh_+000_pct"]
 lateral_dev_worst_m = -0.0
@@ -113,7 +113,7 @@ throttle_after_release = 0.0
 ttc_at_taeb_s = 0.691
 v_impact_kmh = 0.0
 valid = true
-wall_s = 0.32
+wall_s = 0.83
 
 [cells."20_kmh_+025_pct"]
 lateral_dev_worst_m = -0.0
@@ -127,13 +127,13 @@ throttle_after_release = 0.0
 ttc_at_taeb_s = 0.691
 v_impact_kmh = 0.0
 valid = true
-wall_s = 0.32
+wall_s = 0.79
 
 [cells."20_kmh_+050_pct"]
 lateral_dev_worst_m = -0.0
 peak_a_req_mps2 = 7.3
 peak_braking = 0.659
-speed_dev_worst_kmh = -0.058
+speed_dev_worst_kmh = -0.057
 stop_gap_m = 0.981
 t0_s = 26.342
 taeb_s = 29.648
@@ -141,13 +141,13 @@ throttle_after_release = 0.0
 ttc_at_taeb_s = 0.691
 v_impact_kmh = 0.0
 valid = true
-wall_s = 0.32
+wall_s = 0.86
 
 [cells."20_kmh_+075_pct"]
 lateral_dev_worst_m = -0.0
 peak_a_req_mps2 = 7.3
 peak_braking = 0.659
-speed_dev_worst_kmh = -0.058
+speed_dev_worst_kmh = -0.057
 stop_gap_m = 0.981
 t0_s = 26.342
 taeb_s = 29.648
@@ -155,13 +155,13 @@ throttle_after_release = 0.0
 ttc_at_taeb_s = 0.691
 v_impact_kmh = 0.0
 valid = true
-wall_s = 0.33
+wall_s = 0.75
 
 [cells."20_kmh_+100_pct"]
 lateral_dev_worst_m = -0.0
 peak_a_req_mps2 = 7.3
 peak_braking = 0.659
-speed_dev_worst_kmh = -0.058
+speed_dev_worst_kmh = -0.057
 stop_gap_m = 0.981
 t0_s = 26.342
 taeb_s = 29.648
@@ -169,7 +169,7 @@ throttle_after_release = 0.0
 ttc_at_taeb_s = 0.691
 v_impact_kmh = 0.0
 valid = true
-wall_s = 0.32
+wall_s = 0.85
 
 [cells."20_kmh_+125_pct"]
 lateral_dev_worst_m = -0.0
@@ -183,13 +183,13 @@ throttle_after_release = 0.0
 ttc_at_taeb_s = 0.691
 v_impact_kmh = 0.0
 valid = true
-wall_s = 0.32
+wall_s = 0.94
 
 [cells.20_kmh_-025_pct]
 lateral_dev_worst_m = -0.0
 peak_a_req_mps2 = 7.3
 peak_braking = 0.659
-speed_dev_worst_kmh = -0.058
+speed_dev_worst_kmh = -0.057
 stop_gap_m = 0.981
 t0_s = 26.342
 taeb_s = 29.648
@@ -197,11 +197,11 @@ throttle_after_release = 0.0
 ttc_at_taeb_s = 0.691
 v_impact_kmh = 0.0
 valid = true
-wall_s = 0.32
+wall_s = 0.9
 
 [cells."30_kmh_+000_pct"]
 lateral_dev_worst_m = -0.0
-peak_a_req_mps2 = 7.53
+peak_a_req_mps2 = 7.54
 peak_braking = 0.57
 speed_dev_worst_kmh = -0.068
 stop_gap_m = 0.979
@@ -211,7 +211,7 @@ throttle_after_release = 0.0
 ttc_at_taeb_s = 0.896
 v_impact_kmh = 0.0
 valid = true
-wall_s = 0.36
+wall_s = 0.97
 
 [cells."30_kmh_+025_pct"]
 lateral_dev_worst_m = -0.0
@@ -225,7 +225,7 @@ throttle_after_release = 0.0
 ttc_at_taeb_s = 0.896
 v_impact_kmh = 0.0
 valid = true
-wall_s = 0.35
+wall_s = 1.02
 
 [cells."30_kmh_+050_pct"]
 lateral_dev_worst_m = -0.0
@@ -239,7 +239,7 @@ throttle_after_release = 0.0
 ttc_at_taeb_s = 0.896
 v_impact_kmh = 0.0
 valid = true
-wall_s = 0.38
+wall_s = 1.02
 
 [cells."30_kmh_+075_pct"]
 lateral_dev_worst_m = -0.0
@@ -253,7 +253,7 @@ throttle_after_release = 0.0
 ttc_at_taeb_s = 0.896
 v_impact_kmh = 0.0
 valid = true
-wall_s = 0.36
+wall_s = 1.05
 
 [cells."30_kmh_+100_pct"]
 lateral_dev_worst_m = -0.0
@@ -267,7 +267,7 @@ throttle_after_release = 0.0
 ttc_at_taeb_s = 0.896
 v_impact_kmh = 0.0
 valid = true
-wall_s = 0.38
+wall_s = 1.02
 
 [cells."30_kmh_+125_pct"]
 lateral_dev_worst_m = -0.0
@@ -281,7 +281,7 @@ throttle_after_release = 0.0
 ttc_at_taeb_s = 0.896
 v_impact_kmh = 0.0
 valid = true
-wall_s = 0.37
+wall_s = 1.01
 
 [cells.30_kmh_-025_pct]
 lateral_dev_worst_m = -0.0
@@ -295,13 +295,13 @@ throttle_after_release = 0.0
 ttc_at_taeb_s = 0.896
 v_impact_kmh = 0.0
 valid = true
-wall_s = 0.36
+wall_s = 1.0
 
 [cells."40_kmh_+000_pct"]
 lateral_dev_worst_m = -0.0
 peak_a_req_mps2 = 7.19
 peak_braking = 0.569
-speed_dev_worst_kmh = -0.098
+speed_dev_worst_kmh = -0.099
 stop_gap_m = 0.984
 t0_s = 27.009
 taeb_s = 29.878
@@ -309,7 +309,7 @@ throttle_after_release = 0.0
 ttc_at_taeb_s = 1.129
 v_impact_kmh = 0.0
 valid = true
-wall_s = 0.39
+wall_s = 1.0
 
 [cells."40_kmh_+025_pct"]
 lateral_dev_worst_m = -0.0
@@ -323,25 +323,11 @@ throttle_after_release = 0.0
 ttc_at_taeb_s = 1.129
 v_impact_kmh = 0.0
 valid = true
-wall_s = 0.38
+wall_s = 0.95
 
 [cells."40_kmh_+050_pct"]
 lateral_dev_worst_m = -0.0
 peak_a_req_mps2 = 7.19
-peak_braking = 0.569
-speed_dev_worst_kmh = -0.098
-stop_gap_m = 0.984
-t0_s = 27.009
-taeb_s = 29.877
-throttle_after_release = 0.0
-ttc_at_taeb_s = 1.129
-v_impact_kmh = 0.0
-valid = true
-wall_s = 0.37
-
-[cells."40_kmh_+075_pct"]
-lateral_dev_worst_m = -0.0
-peak_a_req_mps2 = 7.2
 peak_braking = 0.569
 speed_dev_worst_kmh = -0.099
 stop_gap_m = 0.984
@@ -351,7 +337,21 @@ throttle_after_release = 0.0
 ttc_at_taeb_s = 1.129
 v_impact_kmh = 0.0
 valid = true
-wall_s = 0.39
+wall_s = 1.06
+
+[cells."40_kmh_+075_pct"]
+lateral_dev_worst_m = -0.0
+peak_a_req_mps2 = 7.19
+peak_braking = 0.569
+speed_dev_worst_kmh = -0.099
+stop_gap_m = 0.984
+t0_s = 27.009
+taeb_s = 29.878
+throttle_after_release = 0.0
+ttc_at_taeb_s = 1.129
+v_impact_kmh = 0.0
+valid = true
+wall_s = 1.03
 
 [cells."40_kmh_+100_pct"]
 lateral_dev_worst_m = -0.0
@@ -365,7 +365,7 @@ throttle_after_release = 0.0
 ttc_at_taeb_s = 1.129
 v_impact_kmh = 0.0
 valid = true
-wall_s = 0.39
+wall_s = 1.01
 
 [cells."40_kmh_+125_pct"]
 lateral_dev_worst_m = -0.0
@@ -379,13 +379,13 @@ throttle_after_release = 0.0
 ttc_at_taeb_s = 1.129
 v_impact_kmh = 0.0
 valid = true
-wall_s = 0.37
+wall_s = 1.06
 
 [cells.40_kmh_-025_pct]
 lateral_dev_worst_m = -0.0
 peak_a_req_mps2 = 7.19
 peak_braking = 0.569
-speed_dev_worst_kmh = -0.098
+speed_dev_worst_kmh = -0.099
 stop_gap_m = 0.984
 t0_s = 27.009
 taeb_s = 29.878
@@ -393,7 +393,7 @@ throttle_after_release = 0.0
 ttc_at_taeb_s = 1.129
 v_impact_kmh = 0.0
 valid = true
-wall_s = 0.39
+wall_s = 1.06
 
 [cells."50_kmh_+000_pct"]
 lateral_dev_worst_m = -0.0
@@ -407,7 +407,7 @@ throttle_after_release = 0.0
 ttc_at_taeb_s = 1.37
 v_impact_kmh = 0.0
 valid = true
-wall_s = 0.39
+wall_s = 1.06
 
 [cells."50_kmh_+025_pct"]
 lateral_dev_worst_m = -0.0
@@ -421,7 +421,7 @@ throttle_after_release = 0.0
 ttc_at_taeb_s = 1.37
 v_impact_kmh = 0.0
 valid = true
-wall_s = 0.4
+wall_s = 1.08
 
 [cells."50_kmh_+050_pct"]
 lateral_dev_worst_m = -0.0
@@ -435,7 +435,7 @@ throttle_after_release = 0.0
 ttc_at_taeb_s = 1.37
 v_impact_kmh = 0.0
 valid = true
-wall_s = 0.39
+wall_s = 1.09
 
 [cells."50_kmh_+075_pct"]
 lateral_dev_worst_m = -0.0
@@ -449,7 +449,7 @@ throttle_after_release = 0.0
 ttc_at_taeb_s = 1.37
 v_impact_kmh = 0.0
 valid = true
-wall_s = 0.38
+wall_s = 1.09
 
 [cells."50_kmh_+100_pct"]
 lateral_dev_worst_m = -0.0
@@ -463,12 +463,12 @@ throttle_after_release = 0.0
 ttc_at_taeb_s = 1.37
 v_impact_kmh = 0.0
 valid = true
-wall_s = 0.39
+wall_s = 1.03
 
 [cells."50_kmh_+125_pct"]
 lateral_dev_worst_m = -0.0
 peak_a_req_mps2 = 7.03
-peak_braking = 0.529
+peak_braking = 0.53
 speed_dev_worst_kmh = -0.136
 stop_gap_m = 0.982
 t0_s = 27.329
@@ -477,7 +477,7 @@ throttle_after_release = 0.0
 ttc_at_taeb_s = 1.37
 v_impact_kmh = 0.0
 valid = true
-wall_s = 0.39
+wall_s = 1.09
 
 [cells.50_kmh_-025_pct]
 lateral_dev_worst_m = -0.0
@@ -491,23 +491,9 @@ throttle_after_release = 0.0
 ttc_at_taeb_s = 1.37
 v_impact_kmh = 0.0
 valid = true
-wall_s = 0.39
+wall_s = 1.08
 
 [cells."60_kmh_+000_pct"]
-lateral_dev_worst_m = -0.0
-peak_a_req_mps2 = 7.1
-peak_braking = 0.531
-speed_dev_worst_kmh = -0.201
-stop_gap_m = 0.982
-t0_s = 27.625
-taeb_s = 30.018
-throttle_after_release = 0.0
-ttc_at_taeb_s = 1.608
-v_impact_kmh = 0.0
-valid = true
-wall_s = 0.37
-
-[cells."60_kmh_+025_pct"]
 lateral_dev_worst_m = -0.0
 peak_a_req_mps2 = 7.1
 peak_braking = 0.53
@@ -519,7 +505,21 @@ throttle_after_release = 0.0
 ttc_at_taeb_s = 1.608
 v_impact_kmh = 0.0
 valid = true
-wall_s = 0.39
+wall_s = 0.91
+
+[cells."60_kmh_+025_pct"]
+lateral_dev_worst_m = -0.0
+peak_a_req_mps2 = 7.1
+peak_braking = 0.529
+speed_dev_worst_kmh = -0.201
+stop_gap_m = 0.981
+t0_s = 27.625
+taeb_s = 30.018
+throttle_after_release = 0.0
+ttc_at_taeb_s = 1.608
+v_impact_kmh = 0.0
+valid = true
+wall_s = 1.0
 
 [cells."60_kmh_+050_pct"]
 lateral_dev_worst_m = -0.0
@@ -533,7 +533,7 @@ throttle_after_release = 0.0
 ttc_at_taeb_s = 1.608
 v_impact_kmh = 0.0
 valid = true
-wall_s = 0.37
+wall_s = 1.05
 
 [cells."60_kmh_+075_pct"]
 lateral_dev_worst_m = -0.0
@@ -547,7 +547,7 @@ throttle_after_release = 0.0
 ttc_at_taeb_s = 1.608
 v_impact_kmh = 0.0
 valid = true
-wall_s = 0.37
+wall_s = 1.09
 
 [cells."60_kmh_+100_pct"]
 lateral_dev_worst_m = -0.0
@@ -561,7 +561,7 @@ throttle_after_release = 0.0
 ttc_at_taeb_s = 1.608
 v_impact_kmh = 0.0
 valid = true
-wall_s = 0.37
+wall_s = 1.05
 
 [cells."60_kmh_+125_pct"]
 lateral_dev_worst_m = -0.0
@@ -575,7 +575,7 @@ throttle_after_release = 0.0
 ttc_at_taeb_s = 1.608
 v_impact_kmh = 0.0
 valid = true
-wall_s = 0.37
+wall_s = 1.08
 
 [cells.60_kmh_-025_pct]
 lateral_dev_worst_m = -0.0
@@ -589,7 +589,7 @@ throttle_after_release = 0.0
 ttc_at_taeb_s = 1.608
 v_impact_kmh = 0.0
 valid = true
-wall_s = 0.37
+wall_s = 0.89
 
 [cells."70_kmh_+000_pct"]
 lateral_dev_worst_m = -0.0
@@ -603,7 +603,7 @@ throttle_after_release = 0.0
 ttc_at_taeb_s = 1.842
 v_impact_kmh = 0.0
 valid = true
-wall_s = 0.39
+wall_s = 1.11
 
 [cells."70_kmh_+025_pct"]
 lateral_dev_worst_m = -0.0
@@ -617,7 +617,7 @@ throttle_after_release = 0.0
 ttc_at_taeb_s = 1.842
 v_impact_kmh = 0.0
 valid = true
-wall_s = 0.4
+wall_s = 1.08
 
 [cells."70_kmh_+050_pct"]
 lateral_dev_worst_m = -0.0
@@ -631,7 +631,7 @@ throttle_after_release = 0.0
 ttc_at_taeb_s = 1.842
 v_impact_kmh = 0.0
 valid = true
-wall_s = 0.4
+wall_s = 1.11
 
 [cells."70_kmh_+075_pct"]
 lateral_dev_worst_m = -0.0
@@ -645,7 +645,7 @@ throttle_after_release = 0.0
 ttc_at_taeb_s = 1.842
 v_impact_kmh = 0.0
 valid = true
-wall_s = 0.4
+wall_s = 1.13
 
 [cells."70_kmh_+100_pct"]
 lateral_dev_worst_m = -0.0
@@ -659,7 +659,7 @@ throttle_after_release = 0.0
 ttc_at_taeb_s = 1.842
 v_impact_kmh = 0.0
 valid = true
-wall_s = 0.4
+wall_s = 1.09
 
 [cells."70_kmh_+125_pct"]
 lateral_dev_worst_m = -0.0
@@ -673,7 +673,7 @@ throttle_after_release = 0.0
 ttc_at_taeb_s = 1.842
 v_impact_kmh = 0.0
 valid = true
-wall_s = 0.39
+wall_s = 1.02
 
 [cells.70_kmh_-025_pct]
 lateral_dev_worst_m = -0.0
@@ -687,7 +687,7 @@ throttle_after_release = 0.0
 ttc_at_taeb_s = 1.842
 v_impact_kmh = 0.0
 valid = true
-wall_s = 0.41
+wall_s = 1.07
 
 [cells."80_kmh_+000_pct"]
 lateral_dev_worst_m = -0.0
@@ -701,7 +701,7 @@ throttle_after_release = 0.0
 ttc_at_taeb_s = 2.085
 v_impact_kmh = 0.0
 valid = true
-wall_s = 0.39
+wall_s = 1.14
 
 [cells."80_kmh_+025_pct"]
 lateral_dev_worst_m = -0.0
@@ -715,7 +715,7 @@ throttle_after_release = 0.0
 ttc_at_taeb_s = 2.085
 v_impact_kmh = 0.0
 valid = true
-wall_s = 0.4
+wall_s = 1.15
 
 [cells."80_kmh_+050_pct"]
 lateral_dev_worst_m = -0.0
@@ -729,7 +729,7 @@ throttle_after_release = 0.0
 ttc_at_taeb_s = 2.085
 v_impact_kmh = 0.0
 valid = true
-wall_s = 0.4
+wall_s = 1.16
 
 [cells."80_kmh_+075_pct"]
 lateral_dev_worst_m = -0.0
@@ -743,7 +743,7 @@ throttle_after_release = 0.0
 ttc_at_taeb_s = 2.085
 v_impact_kmh = 0.0
 valid = true
-wall_s = 0.4
+wall_s = 1.14
 
 [cells."80_kmh_+100_pct"]
 lateral_dev_worst_m = -0.0
@@ -757,12 +757,12 @@ throttle_after_release = 0.0
 ttc_at_taeb_s = 2.085
 v_impact_kmh = 0.0
 valid = true
-wall_s = 0.4
+wall_s = 1.03
 
 [cells."80_kmh_+125_pct"]
 lateral_dev_worst_m = -0.0
 peak_a_req_mps2 = 7.06
-peak_braking = 0.533
+peak_braking = 0.532
 speed_dev_worst_kmh = -0.333
 stop_gap_m = 0.981
 t0_s = 28.188
@@ -771,7 +771,7 @@ throttle_after_release = 0.0
 ttc_at_taeb_s = 2.085
 v_impact_kmh = 0.0
 valid = true
-wall_s = 0.39
+wall_s = 1.1
 
 [cells.80_kmh_-025_pct]
 lateral_dev_worst_m = -0.0
@@ -785,7 +785,7 @@ throttle_after_release = 0.0
 ttc_at_taeb_s = 2.085
 v_impact_kmh = 0.0
 valid = true
-wall_s = 0.4
+wall_s = 0.94
 
 [score]
 extended_credit = 1.0

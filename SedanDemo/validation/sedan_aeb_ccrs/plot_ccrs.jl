@@ -156,7 +156,7 @@ let i = findlast(<=(late.t_impact), late.t)
 end
 
 Label(fig[4, 1:3],
-    "Model: SedanDemo Sedan in Dyad (kernel 3.5.0) with ABS, an ideal range sensor and an AEB that brakes on the deceleration " *
+    "Model: SedanDemo Sedan in Dyad (kernel 3.6.0) with ABS, an ideal range sensor and an AEB that brakes on the deceleration " *
     "needed to stop 1.0 m short (DEC-12). Launch from rest, T0 at TTC 4 s.\n" *
     "Colours and points: Euro NCAP Crash Avoidance – Frontal Collisions v1.2, Fig. 5-1 and §5.3. REQ-AEB-1: full avoidance at 10 and 20 km/h (§5.1). " *
     "Threshold study: design study, no criterion.\n" *

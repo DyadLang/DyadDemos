@@ -248,7 +248,7 @@ text!(ax3, 0.42, 2 * ceil(dmax / 2) + 1.6;
 
 # Footer: provenance.
 Label(fig[4, 1:3],
-    "Model: SedanDemo Sedan in Dyad (kernel 3.5.0), TMeasy tires, road μ 0.9, brakes 4 × 2000 N·m. " *
+    "Model: SedanDemo Sedan in Dyad (kernel 3.6.0), TMeasy tires, road μ 0.9, brakes 4 × 2000 N·m. " *
     "Brake command steps 0 → 1 at t = 0. A path follower holds a straight line.\n" *
     "ABS: the brake torque scale falls 1 → 0 as wheel slip rises 8 → 16 %. " *
     @sprintf("Data: brake_traces.csv (200 Hz) and brake_spike.toml, commit %s%s. Simulation, not test data.",
