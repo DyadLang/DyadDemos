@@ -1,6 +1,6 @@
-commit = "3f889c2"
-dirty = false
-julia = "1.13.2"
+commit = "c23f36a"
+dirty = true
+julia = "1.13.4"
 t_brake_s = 12.0
 t_end_s = 18.0
 
@@ -17,7 +17,7 @@ tau_max_front_Nm = 2000.0
 tau_max_rear_Nm = 2000.0
 v0_kmh = 79.16
 v_end_kmh = -0.003
-wall_s = 0.3
+wall_s = 1.67
 yaw_change_deg = -0.0
 
     [cases."abs_0.35".min_wheel_speed_ratio]
@@ -39,7 +39,7 @@ tau_max_front_Nm = 2000.0
 tau_max_rear_Nm = 2000.0
 v0_kmh = 79.16
 v_end_kmh = -0.001
-wall_s = 14.41
+wall_s = 46.13
 yaw_change_deg = -0.06
 
     [cases.abs_full.min_wheel_speed_ratio]
@@ -61,7 +61,7 @@ tau_max_front_Nm = 2000.0
 tau_max_rear_Nm = 2000.0
 v0_kmh = 79.16
 v_end_kmh = -0.002
-wall_s = 0.38
+wall_s = 1.85
 yaw_change_deg = -0.02
 
     [cases.abs_half.min_wheel_speed_ratio]
@@ -83,7 +83,7 @@ tau_max_front_Nm = 2000.0
 tau_max_rear_Nm = 2000.0
 v0_kmh = 79.16
 v_end_kmh = -0.001
-wall_s = 19.55
+wall_s = 66.15
 yaw_change_deg = -0.85
 
     [cases.noabs_full.min_wheel_speed_ratio]
