@@ -7,6 +7,7 @@
 @doc Markdown.doc"""
    ControlledOscillator(; name, pid_with_I, pid_with_D, pid_k, pid_Ti, pid_Td, pid_y_max, pid_y_min, __overrides)
 
+
 Undamped spring-mass oscillator with PID damping control.
 The system oscillates without natural damping, and the PID controller
 can apply damping force to suppress oscillations.
@@ -92,32 +93,32 @@ can apply damping force to suppress oscillations.
 
   ### Components
   # Subcomponent mass of type TranslationalComponents.Components.Mass
-  mass_overrides = __pop_subcomponent_overrides!(__overrides, "mass")
-  push!(__systems, @named mass = TranslationalComponents.Components.Mass(; m=Float64(1.0), __overrides = mass_overrides))
+  __sub_mass_overrides = __pop_subcomponent_overrides!(__overrides, "mass")
+  push!(__systems, @named mass = TranslationalComponents.Components.Mass(; m=Float64(1.0), __overrides = __sub_mass_overrides))
   # Subcomponent spring of type TranslationalComponents.Components.Spring
-  spring_overrides = __pop_subcomponent_overrides!(__overrides, "spring")
-  push!(__systems, @named spring = TranslationalComponents.Components.Spring(; c=Float64(100.0), s_rel0=Float64(0.0), __overrides = spring_overrides))
+  __sub_spring_overrides = __pop_subcomponent_overrides!(__overrides, "spring")
+  push!(__systems, @named spring = TranslationalComponents.Components.Spring(; c=Float64(100.0), s_rel0=Float64(0.0), __overrides = __sub_spring_overrides))
   # Subcomponent fixed of type TranslationalComponents.Components.Fixed
-  fixed_overrides = __pop_subcomponent_overrides!(__overrides, "fixed")
-  push!(__systems, @named fixed = TranslationalComponents.Components.Fixed(; s0=Float64(0.0), __overrides = fixed_overrides))
+  __sub_fixed_overrides = __pop_subcomponent_overrides!(__overrides, "fixed")
+  push!(__systems, @named fixed = TranslationalComponents.Components.Fixed(; s0=Float64(0.0), __overrides = __sub_fixed_overrides))
   # Subcomponent pid of type BlockComponents.Continuous.LimPID
-  pid_overrides = __pop_subcomponent_overrides!(__overrides, "pid")
-  push!(__systems, @named pid = BlockComponents.Continuous.LimPID(; with_I=pid_with_I, with_D=pid_with_D, k=pid_k, Ti=pid_Ti, Td=pid_Td, y_max=pid_y_max, y_min=pid_y_min, __overrides = pid_overrides))
+  __sub_pid_overrides = __pop_subcomponent_overrides!(__overrides, "pid")
+  push!(__systems, @named pid = BlockComponents.Continuous.LimPID(; with_I=pid_with_I, with_D=pid_with_D, k=pid_k, Ti=pid_Ti, Td=pid_Td, y_max=pid_y_max, y_min=pid_y_min, __overrides = __sub_pid_overrides))
   # Subcomponent setpoint of type BlockComponents.Sources.Constant
-  setpoint_overrides = __pop_subcomponent_overrides!(__overrides, "setpoint")
-  push!(__systems, @named setpoint = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = setpoint_overrides))
+  __sub_setpoint_overrides = __pop_subcomponent_overrides!(__overrides, "setpoint")
+  push!(__systems, @named setpoint = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = __sub_setpoint_overrides))
   # Subcomponent velocity_sensor of type TranslationalComponents.Sensors.VelocitySensor
-  velocity_sensor_overrides = __pop_subcomponent_overrides!(__overrides, "velocity_sensor")
-  push!(__systems, @named velocity_sensor = TranslationalComponents.Sensors.VelocitySensor(; __overrides = velocity_sensor_overrides))
+  __sub_velocity_sensor_overrides = __pop_subcomponent_overrides!(__overrides, "velocity_sensor")
+  push!(__systems, @named velocity_sensor = TranslationalComponents.Sensors.VelocitySensor(; __overrides = __sub_velocity_sensor_overrides))
   # Subcomponent control_force of type TranslationalComponents.Sources.Force
-  control_force_overrides = __pop_subcomponent_overrides!(__overrides, "control_force")
-  push!(__systems, @named control_force = TranslationalComponents.Sources.Force(; __overrides = control_force_overrides))
+  __sub_control_force_overrides = __pop_subcomponent_overrides!(__overrides, "control_force")
+  push!(__systems, @named control_force = TranslationalComponents.Sources.Force(; __overrides = __sub_control_force_overrides))
   # Subcomponent ground of type TranslationalComponents.Components.Fixed
-  ground_overrides = __pop_subcomponent_overrides!(__overrides, "ground")
-  push!(__systems, @named ground = TranslationalComponents.Components.Fixed(; s0=Float64(0.0), __overrides = ground_overrides))
+  __sub_ground_overrides = __pop_subcomponent_overrides!(__overrides, "ground")
+  push!(__systems, @named ground = TranslationalComponents.Components.Fixed(; s0=Float64(0.0), __overrides = __sub_ground_overrides))
   # Subcomponent ff_input of type BlockComponents.Sources.Constant
-  ff_input_overrides = __pop_subcomponent_overrides!(__overrides, "ff_input")
-  push!(__systems, @named ff_input = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = ff_input_overrides))
+  __sub_ff_input_overrides = __pop_subcomponent_overrides!(__overrides, "ff_input")
+  push!(__systems, @named ff_input = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = __sub_ff_input_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

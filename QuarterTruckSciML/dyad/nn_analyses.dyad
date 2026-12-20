@@ -13,7 +13,8 @@
 
 "Sanity: sin-driven gray-box truck with random NN init (should integrate cleanly but NOT match the GT)."
 analysis AnalysisFullNNSin
-  extends TransientAnalysis(stop=5.0, saveat=0.01)
+  # Dyad 3.6 defaults to AutoImplicit(); Auto() is 8.7x more accurate here at similar cost.
+  extends TransientAnalysis(stop=5.0, saveat=0.01, alg=ODEAlg.Auto())
   model = TestQuarterTruckFullNNSin()
 end
 
@@ -30,8 +31,8 @@ analysis TruckFullNNTrainingAnalysis
     alg = ODEAlg.Tsit5(),
     abstol = 1e-4,
     reltol = 1e-4,
-    calibration_alg = "SingleShooting",
-    optimizer = "Adam",
+    calibration_alg = DyadModelOptimizer.CalibrationAlg.SingleShooting(),
+    optimizer = DyadModelOptimizer.OptimizerAlg.Adam(),
     # Enzyme's gradient is wrong here until JuliaComputing/DyadModelOptimizer.jl#1356.
     adtype = DyadModelOptimizer.ADChoice.ForwardDiff(),
     optimizer_maxiters = 5000,
@@ -52,8 +53,8 @@ analysis TruckFullNNTrainingAnalysisLBFGS
     alg = ODEAlg.Tsit5(),
     abstol = 1e-4,
     reltol = 1e-4,
-    calibration_alg = "SingleShooting",
-    optimizer = "LBFGS",
+    calibration_alg = DyadModelOptimizer.CalibrationAlg.SingleShooting(),
+    optimizer = DyadModelOptimizer.OptimizerAlg.LBFGS(),
     adtype = DyadModelOptimizer.ADChoice.ForwardDiff(),
     optimizer_maxiters = 200,
     network_component = "model.scaled_nn.nn",

@@ -85,46 +85,27 @@ REPL command), then activate this project:
 export JULIAUP_SERVER="https://juliahub.com/juliabin"
 export JULIAUP_DEPOT_PATH="$HOME/.julia/juliaup-depots/juliahub.com"
 cd DrivelineSciML
-julia +dyad-3.5.0 --project -e 'using Pkg; Pkg.instantiate()'
+julia +dyad-3.6.0 --project -e 'using Pkg; Pkg.instantiate()'
 ```
 
 ### Recompiling with Dyad Studio or CLI
 
-**Every Dyad Studio recompile, including compile on save, requires rerunning
-`scripts/fix_analysis_codegen.jl` before loading the project again.** The same
-applies after every CLI compile:
-
-```bash
-dyad compile .  # use the 3.5.1 compiler
-julia +dyad-3.5.0 --project scripts/fix_analysis_codegen.jl
-```
-
-The RC2 compiler emitted `@parameters (data::DyadData.DyadTimeseries)`, whose
-`UnionAll` type causes a `MethodError` converting to `DataType` when constructing
-both calibration analyses. The script changes only that annotation to
-`typeof(__local__data)`, preserving compiler whitespace. See the matching
-[upstream compiler issue #1958](https://github.com/JuliaComputing/dyad-lang/issues/1958).
-Keep the workaround until regeneration and the analysis construction tests pass
-without it on a compiler containing an upstream fix.
-
-The workaround is retained pending validation with 3.5.1. The affected compiler was tag `v3.5.0-rc2`, commit
-`a24a2240667872d432a3b86c4db1240d77150e35`. A reproduction from this project
-directory, with a fresh Julia process and deliberately before applying the fix:
+Recompile with the Dyad 3.6 compiler; no post-processing step is needed:
 
 ```bash
 dyad compile .
-julia +dyad-3.5.0 --project -e 'using DrivelineSciML; DrivelineSciML.DrivelineStage1CalibrationAnalysis__Spec()'
 ```
 
-On RC2 this failed with `Cannot convert an object of type Type{DyadData.DyadTimeseries}
-to an object of type DataType`. Run the fix script before retrying. The tests
-construct every affected analysis without running calibration or training.
+(The Dyad 3.5 RC2 compiler needed a `scripts/fix_analysis_codegen.jl` workaround
+for [dyad-lang #1958](https://github.com/JuliaComputing/dyad-lang/issues/1958).
+Dyad 3.6 generated analyses no longer declare a symbolic `data` parameter, so the
+workaround has been removed. The tests construct both calibration analyses.)
 
 The measurement CSVs are committed, so calibration runs immediately:
 
 ```bash
-julia +dyad-3.5.0 --project scripts/run_calibration.jl   # both stages, ~2 min
-julia +dyad-3.5.0 --project scripts/validate.jl          # → assets/validation_tipin.png
+julia +dyad-3.6.0 --project scripts/run_calibration.jl   # both stages, ~2 min
+julia +dyad-3.6.0 --project scripts/validate.jl          # → assets/validation_tipin.png
 ```
 
 Stage 1 limits the ODE step to 0.1 ms (at least 20 steps per 500 Hz chirp
@@ -144,7 +125,7 @@ still 11.27% below truth; successful optimization does not imply exact recovery.
 To regenerate the synthetic measurements from the truth model:
 
 ```bash
-julia +dyad-3.5.0 --project scripts/generate_calibration_data.jl
+julia +dyad-3.6.0 --project scripts/generate_calibration_data.jl
 ```
 
 ### Expected results
@@ -199,7 +180,7 @@ feasibility residuals separately and rejects failed fits before chaining.
 ### Smoke tests
 
 ```bash
-julia +dyad-3.5.0 --project -e 'using Pkg; Pkg.test()'
+julia +dyad-3.6.0 --project -e 'using Pkg; Pkg.test()'
 ```
 
 Verifies four things:
@@ -221,9 +202,8 @@ The natural Dyad port adds a gray-box `DrivelineSystem` variant — known physic
 `NNTrainingAnalysis` on the slow-cycle data. That mirrors the
 `QuarterTruckSciML` NN-discovery demo.
 
-## Dyad 3.5 validation
+## Dyad upgrade validation
 
-See [the upgrade validation report](docs/upgrade-3.5-validation.md) for the
-full analysis inventory, old/new numerical comparisons, and regeneration steps.
-Follow the [recompile workflow](#recompiling-with-dyad-studio-or-cli) after
-every Studio or CLI compile to reapply the required annotation workaround.
+See [the Dyad 3.6 upgrade validation report](docs/upgrade-3.6-validation.md) for the
+current analysis inventory, 3.5/3.6 numerical comparisons, and reproduction steps.
+The earlier [Dyad 3.5 report](docs/upgrade-3.5-validation.md) is kept as a record.

@@ -16,7 +16,7 @@ Finding damper values that reach it is the point of the demo.
 
 ## Getting Started
 
-Requires Dyad 3.5 (Julia 1.13.2). See the [upgrade validation report](docs/upgrade-3.5-validation.md) for analysis results and regression checks.
+Requires Dyad 3.6 (Julia 1.13.4). See the [3.6 upgrade validation report](docs/upgrade-3.6-validation.md) for analysis results and regression checks ([3.5 report](docs/upgrade-3.5-validation.md) kept for history).
 
 Download this folder to your machine and open it in VS Code with the [Dyad
 extension](https://help.juliahub.com/dyad/dev/getting_started/).

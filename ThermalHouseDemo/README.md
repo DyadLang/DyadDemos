@@ -93,5 +93,6 @@ sol = TestControlledHouseWinterDesign(k_p=15000.0, T_i=300.0)
 
 ## Dyad version
 
-Use Dyad 3.5 (Julia 1.13.2), using `dyad-3.5.0`.
-See [upgrade validation](docs/upgrade-3.5-validation.md) for analysis coverage and results.
+Use Dyad 3.6 (Julia 1.13.4), using `dyad-3.6.0`.
+See [upgrade validation](docs/upgrade-3.6-validation.md) for analysis coverage and results
+(the earlier [3.5 validation](docs/upgrade-3.5-validation.md) is kept for reference).

@@ -91,20 +91,20 @@
   push!(__systems, @named liquidInterface = __Dyad__HeatPort())
   push!(__systems, @named ambient = __Dyad__HeatPort())
   # Subcomponent spoonMass of type ThermalComponents.Components.HeatCapacitor
-  spoonMass_overrides = __pop_subcomponent_overrides!(__overrides, "spoonMass")
-  push!(__systems, @named spoonMass = ThermalComponents.Components.HeatCapacitor(; C=C_spoon, T0=T0_spoon, __overrides = spoonMass_overrides))
+  __sub_spoonMass_overrides = __pop_subcomponent_overrides!(__overrides, "spoonMass")
+  push!(__systems, @named spoonMass = ThermalComponents.Components.HeatCapacitor(; C=C_spoon, T0=T0_spoon, __overrides = __sub_spoonMass_overrides))
   # Subcomponent liquidContact of type ThermalComponents.Components.ThermalConductor
-  liquidContact_overrides = __pop_subcomponent_overrides!(__overrides, "liquidContact")
-  push!(__systems, @named liquidContact = ThermalComponents.Components.ThermalConductor(; G=G_liquid_contact, __overrides = liquidContact_overrides))
+  __sub_liquidContact_overrides = __pop_subcomponent_overrides!(__overrides, "liquidContact")
+  push!(__systems, @named liquidContact = ThermalComponents.Components.ThermalConductor(; G=G_liquid_contact, __overrides = __sub_liquidContact_overrides))
   # Subcomponent convExposed of type ThermalComponents.Components.Convection
-  convExposed_overrides = __pop_subcomponent_overrides!(__overrides, "convExposed")
-  push!(__systems, @named convExposed = ThermalComponents.Components.Convection(; __overrides = convExposed_overrides))
+  __sub_convExposed_overrides = __pop_subcomponent_overrides!(__overrides, "convExposed")
+  push!(__systems, @named convExposed = ThermalComponents.Components.Convection(; __overrides = __sub_convExposed_overrides))
   # Subcomponent gcExposed of type BlockComponents.Sources.Constant
-  gcExposed_overrides = __pop_subcomponent_overrides!(__overrides, "gcExposed")
-  push!(__systems, @named gcExposed = BlockComponents.Sources.Constant(; k=Gc_exposed, __overrides = gcExposed_overrides))
+  __sub_gcExposed_overrides = __pop_subcomponent_overrides!(__overrides, "gcExposed")
+  push!(__systems, @named gcExposed = BlockComponents.Sources.Constant(; k=Gc_exposed, __overrides = __sub_gcExposed_overrides))
   # Subcomponent radExposed of type ThermalComponents.Components.BodyRadiation
-  radExposed_overrides = __pop_subcomponent_overrides!(__overrides, "radExposed")
-  push!(__systems, @named radExposed = ThermalComponents.Components.BodyRadiation(; Gr=Gr_exposed, __overrides = radExposed_overrides))
+  __sub_radExposed_overrides = __pop_subcomponent_overrides!(__overrides, "radExposed")
+  push!(__systems, @named radExposed = ThermalComponents.Components.BodyRadiation(; Gr=Gr_exposed, __overrides = __sub_radExposed_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))
