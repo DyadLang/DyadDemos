@@ -7,7 +7,6 @@
 @doc Markdown.doc"""
    QuarterTruckFullNN(; name, n_input, n_output, nn_depth, nn_width, chain, s_rel0_tire, s_rel0_seat, s_scale_tire, v_friction_scale, v_seat_scale, f_scale_tire, f_scale_friction, __overrides)
 
-
 Quarter truck whose three missing nonlinear forces come from a single neural
 network, trained rather than hand-derived.
 
