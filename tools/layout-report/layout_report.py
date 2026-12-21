@@ -2243,8 +2243,8 @@ def solution_from_drawing(prob, dg):
 
 # dyad-layout WASM builds this tool has been checked against: release tag ->
 # the sha256 of the files dyad_layout_score.mjs loads, and the string the
-# WASM's version() returns. v0.1.1 (commit bb4582c) is what the Dyad 3.5.0 CLI
-# ships; its crate version was never bumped, so it reports 0.0.1.
+# WASM's version() returns. v0.1.1 (commit bb4582c) is what the Dyad 3.5.0 and
+# 3.6.0 CLIs ship; its crate version was never bumped, so it reports 0.0.1.
 PINNED_SCORERS = {
     "v0.1.1": {
         "reports": "0.0.1",

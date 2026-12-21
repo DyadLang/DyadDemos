@@ -14,11 +14,11 @@ counts appear next to the tool's own.
 
 ```sh
 # every diagram in one library
-python3 tools/layout-report/layout_report.py --dir HL20Demo -o /tmp/hl20-report
+python3 tools/layout-report/layout_report.py --dir SedanDemo -o /tmp/sedan-report
 
 # a few components, with dyad-layout's own objective on the same geometry
-python3 tools/layout-report/layout_report.py --dir HL20Demo -c HL20Vehicle -c QuatToBody \
-    --extract --dyad-layout-wasm ../dyad-layout/wasm/pkg -o /tmp/r
+python3 tools/layout-report/layout_report.py --dir SedanDemo -c Sedan -c SedanVehicle \
+    --extract --dyad-layout-wasm ~/node_modules/@juliacomputing/dyad-layout/wasm/pkg -o /tmp/r
 
 # every library under the repository root, four at a time
 python3 tools/layout-report/layout_report.py --root . -j 4 -o /tmp/all
@@ -62,10 +62,21 @@ Requirements:
   3.12.
 - The Dyad CLI (`--dyad`, default `$DYAD` or `dyad`) with a working
   `JULIA_EXECUTABLE`, as for any `dyad` command. It is needed for anything
-  except `--svg`.
+  except `--svg`. Checked with the 3.6.0 CLI and the `dyad-3.6.0` channel.
+  `--dyad` takes a single executable, so if you run the CLI through `npx`,
+  point it at a small wrapper script (`exec npx dyad "$@"`).
+- `JULIA_PKG_SERVER=https://juliahub.com`. `dyad render` instantiates each
+  demo's environment, and several demos depend on private Dyad packages
+  (DyadControlSystems, DyadModelDiscovery, DiscreteComponents, SynchToolkit)
+  that the default public package server cannot serve. Without it, those
+  diagrams fail with a `failed to clone` error.
 - For `--dyad-layout-wasm`: Node 18 or newer and the `wasm/pkg` directory of
-  [JuliaComputing/dyad-layout](https://github.com/JuliaComputing/dyad-layout).
-  The repository is private. The Dyad 3.5.0 CLI ships dyad-layout 0.1.1:
+  dyad-layout. The Dyad CLI installs it as an npm dependency, so with the CLI
+  in `~/node_modules` it is at
+  `~/node_modules/@juliacomputing/dyad-layout/wasm/pkg`. Both the 3.5.0 and
+  3.6.0 CLIs ship dyad-layout 0.1.1, the pinned build. Without the CLI's npm
+  install, clone the private
+  [JuliaComputing/dyad-layout](https://github.com/JuliaComputing/dyad-layout):
   `gh repo clone JuliaComputing/dyad-layout -- --branch v0.1.1 --depth 1`.
   The tool checks the sha256 of `dyad_layout_wasm_bg.wasm` and
   `dyad_layout_wasm.js` against the builds it pins (`PINNED_SCORERS`; v0.1.1,
@@ -102,7 +113,7 @@ Lengths are in Dyad diagram units. A dyad-layout half-square is 50 units.
 | `lbl/glyph` | `label_covered`: labels a glyph lies on. |
 | `lbl/icon` | `label_covered_by_icon`: labels under their own block's glyph as much as at the block's default size (the child component's icon puts the glyph there). |
 | `jct/glyph` | `junction_on_glyph`: junction dots on a glyph. |
-| `unrt` | `connect()` statements with no route metadata (the 3.5.0 `apply` bug, or never laid out). Connects inside `for` loops are counted separately, as `loop_connects`. |
+| `unrt` | `connect()` statements with no route metadata (the 3.5.0 `apply` bug, or never laid out; not rechecked on 3.6.0). Connects inside `for` loops are counted separately, as `loop_connects`. |
 | `blk ovl` | overlapping block placement boxes or boundary-port glyphs. |
 | `lbl/blk`, `lbl/lbl`, `lbl/wire` | labels overlapping a block, another label, or a wire: block labels (instance names, parameter values), boundary-port names and free diagram text. One block's own labels are not tested against each other. Labels collide by their text's ink, not their line box (see [Studio geometry](#studio-geometry)). A wire hits a label when it runs more than a unit through the ink grown by half the width of Studio's 1.5-unit wire (`WIRE_HALF`): a wire through the line box's padding around the text is not a hit. `report.json` names the labels a wire runs through (`labels_hit_by_wires`). |
 | `bends/w`, `bends max` | bends per wire. |
@@ -147,7 +158,8 @@ counted.
 
 `dyad render` and Dyad Studio draw the same placement boxes differently, and
 the defects people see are in Studio's drawing. Studio 3.5.1's diagram view
-(checked against its DOM, see [Calibration](#calibration)):
+(checked against its DOM, see [Calibration](#calibration); not yet rechecked
+against Studio 3.6):
 
 - **Icons keep their aspect ratio.** A block's icon is fitted into its
   placement box, centred (SVG `xMidYMid meet`). `dyad render` stretches it to
