@@ -31,7 +31,7 @@ release (`main` at `fbed9dc`, run on `dyad-3.5.0`). Validation ran on Windows on
   analysis constructs and runs without it.
 - **Pins.** MotorTemperatureSciML's LazyArrays cap (`≤ 2.14.4`, needed for ArrayLayouts
   1.14 on 3.5) is lifted to `2.13.1 - 2`, which resolves to 2.14.13 with ArrayLayouts
-  1.16.1. MakieWebinar's `OptimizationMOI = "=1.4.1"` pin is **kept**, see Decisions.
+  1.16.1. MakieWebinar's `OptimizationMOI = "=1.4.1"` pin was kept in the upgrade and later removed, see Decisions.
   The notebooks' fallback DyadOrchestrator pin is now 0.16.3 (the bundled version).
 - **Solver choice.** 39 transient analyses now declare `alg = ODEAlg.Auto()`, each one
   measured, see below.
@@ -130,10 +130,13 @@ Deferred to follow-up work:
   (0.000232913 vs 0.000232781), but Ipopt stops at "Solved To Acceptable Level" and kp/ki
   differ greatly from 3.5 (kp about 8e6×, ki about 150×). This is likely a flat cost
   surface plus DyadControlSystems 2.5 → 2.7. The closed loop was not simulated.
-- **OptimizationMOI pin** (separate PR). It could be relaxed to `"1.4.1"`:
-  OptimizationMOI 1.6.3 resolves with OptimizationBase 5.10.1 and the autotune result is
-  unchanged. But `MakieWebinar/scripts` is a member of the root workspace, so this needs
-  a root `Pkg.resolve`/`update`.
+
+Resolved in a follow-up:
+
+- **OptimizationMOI pin:** removed, together with the direct dependency in
+  `MakieWebinar/scripts`, which existed only to hold the 3.5 pin. DyadControlSystems'
+  own compat now decides the version: 1.6.3, with an identical autotune result. Existing
+  checkouts should run `Pkg.resolve()` once at the repository root.
 
 ## Notes
 
