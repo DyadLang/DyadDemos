@@ -7,6 +7,7 @@
 @doc Markdown.doc"""
    TrapezoidalProfile(; name, target_angle, w_max, a_max, __overrides)
 
+
 Single-axis trapezoidal velocity profile for rest-to-rest slew maneuvers.
 
 Generates a smooth reference trajectory that respects maximum angular rate

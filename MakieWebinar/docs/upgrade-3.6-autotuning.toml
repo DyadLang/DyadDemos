@@ -1,0 +1,11 @@
+# Dyad 3.6.0, Julia 1.13.4; script reference_input, ref=1.0, output=y (headless run_analysis)
+# DyadControlSystems 2.7.0, OptimizationBase 5.10.1, Ipopt 1.17.3
+# Identical results with OptimizationMOI 1.4.1 (shared workspace manifest) and 1.6.3 (pin lifted).
+# Ipopt reported "Solved To Acceptable Level" (3.5: "Optimal Solution Found"); SciML retcode Success.
+# Parameters are [kp, ki, kd, Tf] in parallel PID form.
+parameters = [88152.6009461555, 1.305412037580204e8, 287453.0211838735, 0.00029827304504617783]
+retcode = "Success"
+cost = 0.00023291321759383302
+frequency_count = 567
+# run_analysis wall time including JIT, 2 threads: 241.1 s with MOI 1.4.1, 193.2 s with MOI 1.6.3
+elapsed = 241.1475874

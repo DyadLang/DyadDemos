@@ -7,6 +7,7 @@
 @doc Markdown.doc"""
    SatelliteBody(; name, Ixx, Iyy, Izz, __overrides)
 
+
 3-axis rigid body satellite dynamics.
 
 Euler's rotational equations of motion for a rigid body with principal-axis

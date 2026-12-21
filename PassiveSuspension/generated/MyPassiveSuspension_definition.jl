@@ -124,20 +124,20 @@
 
   ### Components
   # Subcomponent wheel of type DyadExampleComponents.MassSpringDamper
-  wheel_overrides = __pop_subcomponent_overrides!(__overrides, "wheel")
-  push!(__systems, @named wheel = DyadExampleComponents.MassSpringDamper(; m=wheel_mass, d=wheel_damping, c=wheel_stiffness, g=Float64(-10), theta=pi / 2, __overrides = wheel_overrides))
+  __sub_wheel_overrides = __pop_subcomponent_overrides!(__overrides, "wheel")
+  push!(__systems, @named wheel = DyadExampleComponents.MassSpringDamper(; m=wheel_mass, d=wheel_damping, c=wheel_stiffness, g=Float64(-10), theta=pi / 2, __overrides = __sub_wheel_overrides))
   # Subcomponent car_and_suspension of type DyadExampleComponents.MassSpringDamper
-  car_and_suspension_overrides = __pop_subcomponent_overrides!(__overrides, "car_and_suspension")
-  push!(__systems, @named car_and_suspension = DyadExampleComponents.MassSpringDamper(; m=car_mass, d=suspension_damping, c=suspension_stiffness, g=Float64(-10), theta=pi / 2, __overrides = car_and_suspension_overrides))
+  __sub_car_and_suspension_overrides = __pop_subcomponent_overrides!(__overrides, "car_and_suspension")
+  push!(__systems, @named car_and_suspension = DyadExampleComponents.MassSpringDamper(; m=car_mass, d=suspension_damping, c=suspension_stiffness, g=Float64(-10), theta=pi / 2, __overrides = __sub_car_and_suspension_overrides))
   # Subcomponent seat of type DyadExampleComponents.MassSpringDamper
-  seat_overrides = __pop_subcomponent_overrides!(__overrides, "seat")
-  push!(__systems, @named seat = DyadExampleComponents.MassSpringDamper(; m=human_and_seat_mass, d=seat_damping, c=seat_stiffness, g=Float64(-10), theta=pi / 2, __overrides = seat_overrides))
+  __sub_seat_overrides = __pop_subcomponent_overrides!(__overrides, "seat")
+  push!(__systems, @named seat = DyadExampleComponents.MassSpringDamper(; m=human_and_seat_mass, d=seat_damping, c=seat_stiffness, g=Float64(-10), theta=pi / 2, __overrides = __sub_seat_overrides))
   # Subcomponent road_profile of type PassiveSuspension.ISO8608RoadC
-  road_profile_overrides = __pop_subcomponent_overrides!(__overrides, "road_profile")
-  push!(__systems, @named road_profile = PassiveSuspension.ISO8608RoadC(; v=speed, __overrides = road_profile_overrides))
+  __sub_road_profile_overrides = __pop_subcomponent_overrides!(__overrides, "road_profile")
+  push!(__systems, @named road_profile = PassiveSuspension.ISO8608RoadC(; v=speed, __overrides = __sub_road_profile_overrides))
   # Subcomponent road of type DyadExampleComponents.SimplePosition
-  road_overrides = __pop_subcomponent_overrides!(__overrides, "road")
-  push!(__systems, @named road = DyadExampleComponents.SimplePosition(; __overrides = road_overrides))
+  __sub_road_overrides = __pop_subcomponent_overrides!(__overrides, "road")
+  push!(__systems, @named road = DyadExampleComponents.SimplePosition(; __overrides = __sub_road_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

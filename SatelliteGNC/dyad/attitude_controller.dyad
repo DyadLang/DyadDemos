@@ -282,7 +282,8 @@ metadata {
 end
 
 analysis TestSatelliteClosedLoopSim
-  extends TransientAnalysis(stop = 30.0)
+  # Dyad 3.6 defaults to AutoImplicit(); Auto() is 5.6x more accurate and 1.3x faster here.
+  extends TransientAnalysis(stop = 30.0, alg = ODEAlg.Auto())
   model = TestSatelliteClosedLoop()
 relations
 end

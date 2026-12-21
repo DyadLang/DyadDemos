@@ -101,17 +101,17 @@ Two-inertia EV driveline: torque source -> engine/motor inertia -> Maxwell-Bouc-
 
   ### Components
   # Subcomponent torque of type RotationalComponents.Sources.TorqueSource
-  torque_overrides = __pop_subcomponent_overrides!(__overrides, "torque")
-  push!(__systems, @named torque = RotationalComponents.Sources.TorqueSource(; __overrides = torque_overrides))
+  __sub_torque_overrides = __pop_subcomponent_overrides!(__overrides, "torque")
+  push!(__systems, @named torque = RotationalComponents.Sources.TorqueSource(; __overrides = __sub_torque_overrides))
   # Subcomponent torque_support of type RotationalComponents.Components.Fixed
-  torque_support_overrides = __pop_subcomponent_overrides!(__overrides, "torque_support")
-  push!(__systems, @named torque_support = RotationalComponents.Components.Fixed(; __overrides = torque_support_overrides))
+  __sub_torque_support_overrides = __pop_subcomponent_overrides!(__overrides, "torque_support")
+  push!(__systems, @named torque_support = RotationalComponents.Components.Fixed(; __overrides = __sub_torque_support_overrides))
   # Subcomponent J_eng of type RotationalComponents.Components.Inertia
-  J_eng_overrides = __pop_subcomponent_overrides!(__overrides, "J_eng")
-  push!(__systems, @named J_eng = RotationalComponents.Components.Inertia(; J=0.05, __overrides = J_eng_overrides))
+  __sub_J_eng_overrides = __pop_subcomponent_overrides!(__overrides, "J_eng")
+  push!(__systems, @named J_eng = RotationalComponents.Components.Inertia(; J=0.05, __overrides = __sub_J_eng_overrides))
   # Subcomponent isolator of type DrivelineSciML.MaxwellBoucWenIsolator
-  isolator_overrides = __pop_subcomponent_overrides!(__overrides, "isolator")
-  push!(__systems, @named isolator = DrivelineSciML.MaxwellBoucWenIsolator(; k0=Float64(500.0), c0=0.5, k1=k1, c1=c1, alpha=alpha, A_bw=A_bw, beta_bw=beta_bw, gamma_bw=gamma_bw, __overrides = isolator_overrides))
+  __sub_isolator_overrides = __pop_subcomponent_overrides!(__overrides, "isolator")
+  push!(__systems, @named isolator = DrivelineSciML.MaxwellBoucWenIsolator(; k0=Float64(500.0), c0=0.5, k1=k1, c1=c1, alpha=alpha, A_bw=A_bw, beta_bw=beta_bw, gamma_bw=gamma_bw, __overrides = __sub_isolator_overrides))
   __dyad_bind_final!(__bindings, isolator, Symbol[], :k1, k1)
   __dyad_bind_final!(__bindings, isolator, Symbol[], :c1, c1)
   __dyad_bind_final!(__bindings, isolator, Symbol[], :alpha, alpha)
@@ -119,14 +119,14 @@ Two-inertia EV driveline: torque source -> engine/motor inertia -> Maxwell-Bouc-
   __dyad_bind_final!(__bindings, isolator, Symbol[], :beta_bw, beta_bw)
   __dyad_bind_final!(__bindings, isolator, Symbol[], :gamma_bw, gamma_bw)
   # Subcomponent J_load of type RotationalComponents.Components.Inertia
-  J_load_overrides = __pop_subcomponent_overrides!(__overrides, "J_load")
-  push!(__systems, @named J_load = RotationalComponents.Components.Inertia(; J=0.2, __overrides = J_load_overrides))
+  __sub_J_load_overrides = __pop_subcomponent_overrides!(__overrides, "J_load")
+  push!(__systems, @named J_load = RotationalComponents.Components.Inertia(; J=0.2, __overrides = __sub_J_load_overrides))
   # Subcomponent load_damper of type RotationalComponents.Components.Damper
-  load_damper_overrides = __pop_subcomponent_overrides!(__overrides, "load_damper")
-  push!(__systems, @named load_damper = RotationalComponents.Components.Damper(; d=0.2, __overrides = load_damper_overrides))
+  __sub_load_damper_overrides = __pop_subcomponent_overrides!(__overrides, "load_damper")
+  push!(__systems, @named load_damper = RotationalComponents.Components.Damper(; d=0.2, __overrides = __sub_load_damper_overrides))
   # Subcomponent ground of type RotationalComponents.Components.Fixed
-  ground_overrides = __pop_subcomponent_overrides!(__overrides, "ground")
-  push!(__systems, @named ground = RotationalComponents.Components.Fixed(; __overrides = ground_overrides))
+  __sub_ground_overrides = __pop_subcomponent_overrides!(__overrides, "ground")
+  push!(__systems, @named ground = RotationalComponents.Components.Fixed(; __overrides = __sub_ground_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))
