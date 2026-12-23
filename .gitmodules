@@ -49,3 +49,6 @@
 [submodule "thermal-fluids/CFDReducedOrderModeling"]
 	path = thermal-fluids/CFDReducedOrderModeling
 	url = https://github.com/DyadLang/CFDReducedOrderModeling.git
+[submodule "thermal-fluids/TurkeyDemo"]
+	path = thermal-fluids/TurkeyDemo
+	url = https://github.com/DyadLang/TurkeyDemo.git
