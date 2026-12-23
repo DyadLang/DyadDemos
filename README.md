@@ -11,6 +11,31 @@ standalone project: open the folder, run it, and read its own README.
 These demos use the **dyad-3.6.0** Julia distribution (Julia 1.13.4) and target the **3.6.0** Dyad CLI.
 See [the 3.6 upgrade and validation notes](./UPGRADE_3_6.md) for results ([3.5 notes](./UPGRADE_3_5.md) for toolchain setup).
 
+## Getting the demos
+
+The demos are moving into their own repositories under
+[DyadLang](https://github.com/DyadLang), one per demo. Moved demos appear here as
+git submodules, grouped by vertical (for example `capabilities/MultibodyDemo`).
+
+To get **one demo**, clone its repository directly (the table below links to it):
+
+```sh
+git clone https://github.com/DyadLang/MultibodyDemo.git
+```
+
+To get **every demo**, clone this repository with its submodules:
+
+```sh
+git clone --recursive https://github.com/DyadLang/DyadDemos.git
+# or, in an existing clone:
+git submodule update --init
+```
+
+A plain `git clone` or GitHub's "Download ZIP" leaves the moved demos' folders
+empty; use one of the commands above. After pulling, run
+`git submodule update --init` again to check out the demo versions this
+repository pins.
+
 | | Demo | Description |
 |---|---|---|
 | <img src="./FrictionBrakeDemo/assets/icon.svg" width="48"/> | [**FrictionBrakeDemo**](./FrictionBrakeDemo/) | A vehicle friction brake system with thermal effects and a cycle test. |
@@ -29,6 +54,6 @@ See [the 3.6 upgrade and validation notes](./UPGRADE_3_6.md) for results ([3.5 n
 | <img src="./FIRFilterComponents/assets/icon.svg" width="48"/> | [**FIRFilterComponents**](./FIRFilterComponents/) | A clocked finite impulse response filter, showing sampled signals, delay history, and discrete filtering alongside continuous dynamics. |
 | <img src="./CLibraryIntegration/assets/icon.svg" width="48"/> | [**CLibraryIntegration**](./CLibraryIntegration/) | Six small stages for bringing a C tire library into Julia and Dyad, including derivatives and stateful co-simulation. |
 | <img src="./CFDReducedOrderModeling/assets/icon.svg" width="48"/> | [**CFDReducedOrderModeling**](./CFDReducedOrderModeling/) | Reduced-order thermal models learned from synthetic CFD snapshots, comparing SVD networks, neural ODE networks, and POD/DMDc. |
-| <img src="./MultibodyDemo/assets/icon.svg" width="48"/> | [**MultibodyDemo**](./MultibodyDemo/) | Four planar multibody simulations: a pendulum, spring–damper, balancing robot, and car with tire slip. |
+| <img src="https://raw.githubusercontent.com/DyadLang/MultibodyDemo/main/assets/icon.svg" width="48"/> | [**MultibodyDemo**](https://github.com/DyadLang/MultibodyDemo) | Four planar multibody simulations: a pendulum, spring–damper, balancing robot, and car with tire slip. |
 | <img src="./LinearActuatorSystem/assets/icon.svg" width="48"/> | [**LinearActuatorSystem**](./LinearActuatorSystem/) | A 24 V DC motor drives a lead screw that pushes a carriage back and forth, held at speed by a cascaded speed and current controller with Hall-sensor feedback. |
 | <img src="./SedanDemo/assets/icon.svg" width="48"/> | [**SedanDemo**](./SedanDemo/) | A full-vehicle sedan with double-wishbone suspension, TMeasy tires, steering, CVT powertrain and brakes, built from 3D multibody components and validated against Project Chrono, with a reusable `VehicleComponents` library. |

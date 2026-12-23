@@ -103,7 +103,7 @@ also occurs on 3.5.0 (QuarterTruckSciML, see below).
 | [MakieWebinar](MakieWebinar/docs/upgrade-3.6-validation.md) | 19 | All Success; 5/5 tests; 17 on `Auto()`, 9 of them bit-identical to 3.5; Diffusion30x30 0.043 sampled (the default is more accurate; 3.5 was off by about that much). PID autotune: see Decisions. |
 | [FIRFilterComponents](FIRFilterComponents/docs/upgrade-3.6-validation.md) | 2 | Both pass; 7/7 tests; clocked FIR exact against the recurrence (26 ticks); `World` on `Auto()` bit-identical to 3.5. |
 | [CLibraryIntegration](CLibraryIntegration/docs/upgrade-3.6-validation.md) | 2 | Both Success; 36/36 tests on both using a Windows-adapted runner; tire force 4.0e-5 N (default solver, more accurate); stateful ≤ 9e-13. |
-| [MultibodyDemo](MultibodyDemo/docs/upgrade-3.6-validation.md) | 4 | All Success; 31/31 tests; **TwoTrack car displacement 2.0 → 9.6 m** (MultibodyComponents 0.3.1 wheel-slip change, not the solver). Pendulum/SpringDamper on `Auto()` ≤ 9e-10; DyadBalans2D 2.4e-4. |
+| [MultibodyDemo](https://github.com/DyadLang/MultibodyDemo/blob/main/docs/upgrade-3.6-validation.md) | 4 | All Success; 31/31 tests; **TwoTrack car displacement 2.0 → 9.6 m** (MultibodyComponents 0.3.1 wheel-slip change, not the solver). Pendulum/SpringDamper on `Auto()` ≤ 9e-10; DyadBalans2D 2.4e-4. |
 | [CFDReducedOrderModeling](CFDReducedOrderModeling/docs/upgrade-3.6-validation.md) | 5 | All Success; 119/119 tests; 3 ROMs on `Auto()` identical to 3.5; largest change 0.0114 K (training truth, default solver); dashboard RMS identical. |
 
 The full 5000/200 QuarterTruck training, MotorTemperature's standalone long-training
@@ -124,8 +124,8 @@ Deferred to follow-up work:
 
 - **QuarterTruckSciML "Physical calibration converges" test** fails on both 3.5.0 and
   3.6.0: MadNLP stops at the 100-iteration limit with parameters within 0.1% of truth.
-  The README's "Success in 43 iterations" was measured on 3.5-RC2. **CI will fail on this
-  test** until the budget, test or algorithm changes.
+  The README's "Success in 43 iterations" was measured on 3.5-RC2. Resolved
+  after the upgrade by tightening the calibration's ODE tolerances to `1e-10`.
 - **MakieWebinar PID autotune.** On 3.6 it succeeds with a near-identical cost
   (0.000232913 vs 0.000232781), but Ipopt stops at "Solved To Acceptable Level" and kp/ki
   differ greatly from 3.5 (kp about 8e6×, ki about 150×). This is likely a flat cost

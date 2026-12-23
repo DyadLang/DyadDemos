@@ -140,12 +140,12 @@ perturbed nonlinear truth (mass +5%, stiffness +10%, damping +20%, friction +50%
 julia +dyad-3.6.0 --project scripts/run_calibration.jl
 ```
 
-The calibration uses squared residuals and a strict optimizer tolerance to recover
-all four parameters within 0.1% of truth and return `Success` in 43 iterations on
-RC2. On the Dyad 3.5.0 and 3.6.0 distributions it instead reaches the
-100-iteration limit (`MaxIters`, MadNLP `MAXIMUM_ITERATIONS_EXCEEDED`) with the
-parameters still within 0.1% of truth, so `run_calibration.jl` and the
-calibration test currently report failure; see the
+The calibration uses squared residuals, a strict optimizer tolerance and `1e-10`
+ODE tolerances. On Dyad 3.6.0 it recovers all four parameters within 0.1% of truth
+and returns `Success` in 64 iterations. With the earlier `1e-8` ODE tolerances it
+stalled at the 100-iteration limit (`MaxIters`) on the Dyad 3.5.0 and 3.6.0
+distributions, because integration error in the objective hid the last small
+improvements from the line search; see the
 [3.6 validation](docs/upgrade-3.6-validation.md). The weak damping/friction
 distinction makes a loose stopping tolerance inadequate. See [follow-up validation](docs/followup-validation.md) for residuals
 and limitations. To deliberately regenerate the synthetic measurements, use
