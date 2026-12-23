@@ -72,7 +72,7 @@ for every analysis, metrics, baseline adjustments, and reproduction commands.
 | [TurkeyDemo](TurkeyDemo/docs/upgrade-3.5-validation.md) | 1 | Pass; maximum sampled temperature change 1.33e-6 K. |
 | [ThermalHouseDemo](ThermalHouseDemo/docs/upgrade-3.5-validation.md) | 2 | Both pass; maximum sampled change 1.05e-8 K / 1.19e-4 W. |
 | [DynamicSteadyState](DynamicSteadyState/docs/upgrade-3.5-validation.md) | 3 | All pass; transient change up to 0.00363 K, sizing change up to 2.28e-13 W. |
-| [FrictionBrakeDemo](FrictionBrakeDemo/docs/upgrade-3.5-validation.md) | 9 | All pass; disk-temperature change up to 0.0375801 K, final change 1.97e-7 K. |
+| [FrictionBrakeDemo](https://github.com/DyadLang/FrictionBrakeDemo/blob/main/docs/upgrade-3.5-validation.md) | 9 | All pass; disk-temperature change up to 0.0375801 K, final change 1.97e-7 K. |
 | [HybridTransmission](HybridTransmission/docs/upgrade-3.5-validation.md) | 1 | Pass; final fuel +0.0453073 g (0.00351%); controller speed changes up to 16.4933 rad/s at transitions at the shipped reltol=1e-3. |
 | [PassiveSuspension](PassiveSuspension/docs/upgrade-3.5-validation.md) | 2 | Both pass; maximum passive wheel-velocity change 3.22414e-7 m/s. |
 | [DrivelineSciML](DrivelineSciML/docs/upgrade-3.5-validation.md) | 7 | Five transients pass; stage 1 calibration retains `Infeasible` on both versions, stage 2 succeeds. Largest speed change 0.01421 rad/s. Chained fit and held-out plot export complete. |

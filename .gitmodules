@@ -10,3 +10,6 @@
 [submodule "capabilities/MakieWebinar"]
 	path = capabilities/MakieWebinar
 	url = https://github.com/DyadLang/MakieWebinar.git
+[submodule "automotive/FrictionBrakeDemo"]
+	path = automotive/FrictionBrakeDemo
+	url = https://github.com/DyadLang/FrictionBrakeDemo.git

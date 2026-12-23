@@ -43,7 +43,7 @@ Full HTML passes: CoffeeMugDemo, TurkeyDemo, ThermalHouseDemo, DynamicSteadyStat
 
 All selected notebook solves return Success, reach the declared stop time, and have finite states. Orchestrator returns predefined Plotly plot artifacts; an additional run serializes each artifact as HTML. Hybrid’s conditional-bootstrap notebook was also run without a bootstrap shortcut (11.592 s). DynamicSteadyState’s absent-package fallback was corrected from Orchestrator 0.6.1 to the distribution’s 0.15.0. These notebooks were selection templates; the placeholder itself was not a solver bug. HL20 loading/discovery returns zero analyses (3.272 s); its later selection/plot cells remain inapplicable until the documented prompts build analyses.
 
-Complete scripts executed: CoffeeMug (both variants, 6000 s), Turkey (14400 s), FrictionBrake thermal (1800 s), coast-down (100 s), and vehicle cycle (2000 s). All numerical solves passed full-horizon/finite-state checks; every script plot expression executed. FrictionBrake’s old default method exhausted its step budget on both runtimes and its heat-flow plot used nonexistent `.Q` fields. The corrected script uses Rodas5P and `.Q_flow`, and now raises explicit errors for unsuccessful return codes, missing samples, incomplete horizons, or non-finite time/state samples. Its [accuracy evidence](FrictionBrakeDemo/docs/followup-validation.md) includes a 2001-point comparison with a tighter reference: maximum speed/disk/pad differences 1.94057e-6 m/s, 9.81024e-5 K, and 2.70796e-5 K.
+Complete scripts executed: CoffeeMug (both variants, 6000 s), Turkey (14400 s), FrictionBrake thermal (1800 s), coast-down (100 s), and vehicle cycle (2000 s). All numerical solves passed full-horizon/finite-state checks; every script plot expression executed. FrictionBrake’s old default method exhausted its step budget on both runtimes and its heat-flow plot used nonexistent `.Q` fields. The corrected script uses Rodas5P and `.Q_flow`, and now raises explicit errors for unsuccessful return codes, missing samples, incomplete horizons, or non-finite time/state samples. Its [accuracy evidence](https://github.com/DyadLang/FrictionBrakeDemo/blob/main/docs/followup-validation.md) includes a 2001-point comparison with a tighter reference: maximum speed/disk/pad differences 1.94057e-6 m/s, 9.81024e-5 K, and 2.70796e-5 K.
 
 DynamicSteadyState’s complete 240-frame GIF export: 204.705 s, result `0`. The full-day numerical solve is retained. Two earlier attempts timed out at 180/240 s. Old-stack two-frame export smoke: 60.473 s, result `0`; no complete 240-frame old export is claimed. Both use a task-local font cache. CairoMakie handwritten example SVG export: 50.202 s, result `0`.
 
@@ -199,7 +199,7 @@ code, empty samples, exact final time and time/state finiteness before plotting.
 The actual script rerun returned `Success`, end `2000.0`, finite states, and
 executed every plot expression (10.637459 s, exit 0).
 
-The committed [inline SVG reproducer](FrictionBrakeDemo/docs/reproduce_inline_svg.jl)
+The committed [inline SVG reproducer](https://github.com/DyadLang/FrictionBrakeDemo/blob/main/docs/reproduce_inline_svg.jl)
 uses `FrictionBrakeDemo/assets/brake_caliper.svg` (731703 bytes) directly and
 builds one temporary Documenter page with default HTML limits. This removes the
 upstream draft’s dependency on a task-local generated fixture. Both runtime

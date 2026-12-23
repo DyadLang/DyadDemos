@@ -38,7 +38,7 @@ repository pins.
 
 | | Demo | Description |
 |---|---|---|
-| <img src="./FrictionBrakeDemo/assets/icon.svg" width="48"/> | [**FrictionBrakeDemo**](./FrictionBrakeDemo/) | A vehicle friction brake system with thermal effects and a cycle test. |
+| <img src="https://raw.githubusercontent.com/DyadLang/FrictionBrakeDemo/main/assets/icon.svg" width="48"/> | [**FrictionBrakeDemo**](https://github.com/DyadLang/FrictionBrakeDemo) | A vehicle friction brake system with thermal effects and a cycle test. |
 | <img src="./TurkeyDemo/assets/icon.svg" width="48"/> | [**TurkeyDemo**](./TurkeyDemo/) | A discretized thermal model of a turkey cooking in an oven, with an interactive dashboard. |
 | <img src="./CoffeeMugDemo/assets/icon.svg" width="48"/> | [**CoffeeMugDemo**](./CoffeeMugDemo/) | A modular thermal simulation of espresso cooling in a cup, with optional spoon and steam subsystems. |
 | <img src="./HybridTransmission/assets/icon.svg" width="48"/> | [**HybridTransmission**](./HybridTransmission/) | A torque-split hybrid transmission model with ECMS control strategy over an EPA highway drive cycle. |

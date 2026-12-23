@@ -176,7 +176,7 @@ that also affects the old runtime with the same SVG content. An independent
 asset/model was preserved.
 
 **Self-contained reproduction from this checkout:** the committed
-[`reproduce_inline_svg.jl`](FrictionBrakeDemo/docs/reproduce_inline_svg.jl) reads
+[`reproduce_inline_svg.jl`](https://github.com/DyadLang/FrictionBrakeDemo/blob/main/docs/reproduce_inline_svg.jl) reads
 `FrictionBrakeDemo/assets/brake_caliper.svg` directly, creates a temporary
 Documenter site with one raw-HTML SVG block, and calls `makedocs` with the default
 `Documenter.HTML()` limits. It requires only Documenter and the checked-in asset;
