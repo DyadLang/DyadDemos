@@ -15,3 +15,12 @@ Within each demo:
   - toplevel components
 - Each library should have tests, they can be Julia-level tests or snapshot
   tests via the Dyad metadata (or both!).
+Demos are moving into their own repositories under DyadLang. A moved demo
+appears here as a git submodule under a vertical folder (for example
+`capabilities/MultibodyDemo`):
+- Change a moved demo in its own repository, not through the submodule. A
+  submodule is checked out at a pinned commit with a detached HEAD, so
+  commits made there are easily lost.
+- In this repository, only update the pinned commit (`git submodule update
+  --remote <path>`, then commit the new pointer) and the README entry, which
+  links to the demo's repository and uses an absolute icon URL.
