@@ -21,7 +21,7 @@ The notebook's DyadOrchestrator fallback pin (used only when the package cannot 
 found, which does not happen on the distribution) moved from 0.12.0 to 0.16.3, the
 version bundled with dyad-3.6.0. The notebook was not executed.
 
-Two upstream changes affect the numbers:
+Two upstream changes were examined as causes of the 3.5 → 3.6 differences:
 
 1. **Solver default.** The 3.6 compiler defaults `TransientAnalysis` to
    `alg = ODEAlg.AutoImplicit()` (3.5: `ODEAlg.Auto()`; dyad-lang#2409). No analysis here
@@ -40,6 +40,8 @@ Two upstream changes affect the numbers:
    - `dyad_balans` feedforward matrices are read at package load instead of at call time
      (relocation fix), plus path-planning type and test-model changes that this demo does not
      use.
+
+   These package changes do not explain the TwoTrack difference; see "Attribution" below.
 
 ## Results
 
@@ -81,17 +83,20 @@ default solver (`analysis(alg = MultibodyDemo.ODEAlg.X())`, a diagnostic only):
   `AutoImplicit()` reproduces the 3.6 finals. Their changes come entirely from the solver
   default and are within the 1e-6 tolerances' integration error.
 - `TwoTrackModelTestAnalysis` on 3.6 with `Auto()` still ends at `body1.r = [0.98817, 9.62060]`,
-  so its change is not the solver default. It comes with the MultibodyComponents 0.3.1
-  update, most likely the wheel-slip regularization change (the dropped `LDIV_RULE` and
-  the newer ModelingToolkit were not isolated separately). On 3.5, the same
-  analysis with `AutoImplicit()` **fails at t = 0** (`Unstable`, dt below epsilon), so the
-  3.5 model would not even run with the 3.6 default solver.
+  so its change is not the solver default. It is not the MultibodyComponents 0.3.1
+  update either: MultibodyComponents 0.3.0 on Dyad 3.6 also gives 9.62 m. The 3.5 value
+  was wrong because 3.5's aggressively optimized right-hand side did not match the
+  model's equations; 3.5 with `optimize = OptimizationLevel.None()` gives 9.6207 m.
+  On 3.5 with its default optimization, the analysis with `AutoImplicit()` **fails at
+  t = 0** (`Unstable`, dt below epsilon), so the 3.5 model would not even run with the
+  3.6 default solver.
 
 The 3.6 TwoTrack result is the physically plausible one: a constant 25 N·m engine torque
 on 0.25 m wheels pushes about 100 N on roughly 660 kg of effective mass (600 kg of bodies
 plus four 1 kg·m² wheel inertias), about 0.15 m/s², or about 7.5 m in 10 s. 3.6 travels
-8.6 m and ends at 6.6 rad/s wheel speed (1.7 m/s). 3.5 traveled only about 1 m. The test assertion
-(displacement > 0.1 m) passes in both, so the suite did not detect this behavioral change.
+8.6 m and ends at 6.6 rad/s wheel speed (1.7 m/s). 3.5 traveled only about 1 m. The
+original test assertion (displacement > 0.1 m) passed in both, so the suite did not detect
+this behavioral change. The test now also pins `last(y) ≈ 9.6205` (atol 1e-3).
 
 ## Solver choice
 
@@ -121,7 +126,8 @@ TwoTrack car still ends at `body1.r[2]` ≈ 9.62 m. The measurement script is
 `--compiled-modules=no`): **31/31 assertions passed**: 3 generated simulation tests
 (2 min 29 s, including compilation) and 28 declared-analysis assertions (19.5 s).
 No warnings or errors were logged. After the switch to `Auto()`, `dyad compile .` is clean
-and `Pkg.test()` again passes 31/31 (3 + 28).
+and `Pkg.test()` again passes 31/31 (3 + 28). The follow-up TwoTrack pin adds one
+assertion (32 in total).
 
 There is no `docs/` or `scripts/` sub-environment.
 

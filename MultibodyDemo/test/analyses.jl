@@ -35,6 +35,7 @@ using DyadInterface: symbolic_container
                 @test first(x) ≈ 1.0 atol=1e-8
                 @test first(y) ≈ 1.0 atol=1e-8
                 @test hypot(last(x) - first(x), last(y) - first(y)) > 0.1
+                @test last(y) ≈ 9.6205 atol=1e-3
             end
             println(nameof(analysis), ": ", sol.retcode, ", final time = ", last(sol.t))
         end
