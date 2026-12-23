@@ -44,8 +44,8 @@ analysis QuarterTruckCalibrationAnalysis
                           "model.friction_Fc"],
     search_space_lb    = [270.0,  16e3,  900.0,    0.0],
     search_space_ub    = [330.0,  24e3, 2100.0, 1000.0],
-    calibration_alg = "SingleShooting",
-    optimizer = "auto",
+    calibration_alg = DyadModelOptimizer.CalibrationAlg.SingleShooting(),
+    optimizer = DyadModelOptimizer.OptimizerAlg.Auto(),
     # Squared residuals avoid the L2 norm cusp; retain a strict gradient tolerance
     # so the small damping/friction sensitivities also reach the optimum.
     loss_func = DyadModelOptimizer.LossFunc.SquaredL2Loss(),

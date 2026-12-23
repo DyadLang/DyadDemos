@@ -166,140 +166,140 @@ elevator auto-trim.
 
   ### Components
   # Subcomponent abs_c of type BlockComponents.Math.Abs
-  abs_c_overrides = __pop_subcomponent_overrides!(__overrides, "abs_c")
-  push!(__systems, @named abs_c = BlockComponents.Math.Abs(; __overrides = abs_c_overrides))
+  __sub_abs_c_overrides = __pop_subcomponent_overrides!(__overrides, "abs_c")
+  push!(__systems, @named abs_c = BlockComponents.Math.Abs(; __overrides = __sub_abs_c_overrides))
   # Subcomponent c_quad of type BlockComponents.Math.Product
-  c_quad_overrides = __pop_subcomponent_overrides!(__overrides, "c_quad")
-  push!(__systems, @named c_quad = BlockComponents.Math.Product(; __overrides = c_quad_overrides))
+  __sub_c_quad_overrides = __pop_subcomponent_overrides!(__overrides, "c_quad")
+  push!(__systems, @named c_quad = BlockComponents.Math.Product(; __overrides = __sub_c_quad_overrides))
   # Subcomponent c_g1 of type BlockComponents.Math.Gain
-  c_g1_overrides = __pop_subcomponent_overrides!(__overrides, "c_g1")
-  push!(__systems, @named c_g1 = BlockComponents.Math.Gain(; k=RSQLAW / COLMAX, __overrides = c_g1_overrides))
+  __sub_c_g1_overrides = __pop_subcomponent_overrides!(__overrides, "c_g1")
+  push!(__systems, @named c_g1 = BlockComponents.Math.Gain(; k=RSQLAW / COLMAX, __overrides = __sub_c_g1_overrides))
   # Subcomponent c_lin of type BlockComponents.Math.Gain
-  c_lin_overrides = __pop_subcomponent_overrides!(__overrides, "c_lin")
-  push!(__systems, @named c_lin = BlockComponents.Math.Gain(; k=1.0 - RSQLAW, __overrides = c_lin_overrides))
+  __sub_c_lin_overrides = __pop_subcomponent_overrides!(__overrides, "c_lin")
+  push!(__systems, @named c_lin = BlockComponents.Math.Gain(; k=1.0 - RSQLAW, __overrides = __sub_c_lin_overrides))
   # Subcomponent colshc of type BlockComponents.Math.Add
-  colshc_overrides = __pop_subcomponent_overrides!(__overrides, "colshc")
-  push!(__systems, @named colshc = BlockComponents.Math.Add(; __overrides = colshc_overrides))
+  __sub_colshc_overrides = __pop_subcomponent_overrides!(__overrides, "colshc")
+  push!(__systems, @named colshc = BlockComponents.Math.Add(; __overrides = __sub_colshc_overrides))
   # Subcomponent qeps of type BlockComponents.Sources.Constant
-  qeps_overrides = __pop_subcomponent_overrides!(__overrides, "qeps")
-  push!(__systems, @named qeps = BlockComponents.Sources.Constant(; k=0.1, __overrides = qeps_overrides))
+  __sub_qeps_overrides = __pop_subcomponent_overrides!(__overrides, "qeps")
+  push!(__systems, @named qeps = BlockComponents.Sources.Constant(; k=0.1, __overrides = __sub_qeps_overrides))
   # Subcomponent qsum of type BlockComponents.Math.Add
-  qsum_overrides = __pop_subcomponent_overrides!(__overrides, "qsum")
-  push!(__systems, @named qsum = BlockComponents.Math.Add(; __overrides = qsum_overrides))
+  __sub_qsum_overrides = __pop_subcomponent_overrides!(__overrides, "qsum")
+  push!(__systems, @named qsum = BlockComponents.Math.Add(; __overrides = __sub_qsum_overrides))
   # Subcomponent gq1 of type BlockComponents.Sources.Constant
-  gq1_overrides = __pop_subcomponent_overrides!(__overrides, "gq1")
-  push!(__systems, @named gq1 = BlockComponents.Sources.Constant(; k=GQBAR1, __overrides = gq1_overrides))
+  __sub_gq1_overrides = __pop_subcomponent_overrides!(__overrides, "gq1")
+  push!(__systems, @named gq1 = BlockComponents.Sources.Constant(; k=GQBAR1, __overrides = __sub_gq1_overrides))
   # Subcomponent gdiv of type BlockComponents.Math.Division
-  gdiv_overrides = __pop_subcomponent_overrides!(__overrides, "gdiv")
-  push!(__systems, @named gdiv = BlockComponents.Math.Division(; __overrides = gdiv_overrides))
+  __sub_gdiv_overrides = __pop_subcomponent_overrides!(__overrides, "gdiv")
+  push!(__systems, @named gdiv = BlockComponents.Math.Division(; __overrides = __sub_gdiv_overrides))
   # Subcomponent gqbar of type BlockComponents.Nonlinear.Limiter
-  gqbar_overrides = __pop_subcomponent_overrides!(__overrides, "gqbar")
-  push!(__systems, @named gqbar = BlockComponents.Nonlinear.Limiter(; y_min=0.2, y_max=Float64(2.0), __overrides = gqbar_overrides))
+  __sub_gqbar_overrides = __pop_subcomponent_overrides!(__overrides, "gqbar")
+  push!(__systems, @named gqbar = BlockComponents.Nonlinear.Limiter(; y_min=0.2, y_max=Float64(2.0), __overrides = __sub_gqbar_overrides))
   # Subcomponent g5 of type BlockComponents.Math.Gain
-  g5_overrides = __pop_subcomponent_overrides!(__overrides, "g5")
-  push!(__systems, @named g5 = BlockComponents.Math.Gain(; k=Float64(5.0), __overrides = g5_overrides))
+  __sub_g5_overrides = __pop_subcomponent_overrides!(__overrides, "g5")
+  push!(__systems, @named g5 = BlockComponents.Math.Gain(; k=Float64(5.0), __overrides = __sub_g5_overrides))
   # Subcomponent gm4 of type BlockComponents.Sources.Constant
-  gm4_overrides = __pop_subcomponent_overrides!(__overrides, "gm4")
-  push!(__systems, @named gm4 = BlockComponents.Sources.Constant(; k=-4.0, __overrides = gm4_overrides))
+  __sub_gm4_overrides = __pop_subcomponent_overrides!(__overrides, "gm4")
+  push!(__systems, @named gm4 = BlockComponents.Sources.Constant(; k=-4.0, __overrides = __sub_gm4_overrides))
   # Subcomponent gsum of type BlockComponents.Math.Add
-  gsum_overrides = __pop_subcomponent_overrides!(__overrides, "gsum")
-  push!(__systems, @named gsum = BlockComponents.Math.Add(; __overrides = gsum_overrides))
+  __sub_gsum_overrides = __pop_subcomponent_overrides!(__overrides, "gsum")
+  push!(__systems, @named gsum = BlockComponents.Math.Add(; __overrides = __sub_gsum_overrides))
   # Subcomponent gmach of type BlockComponents.Nonlinear.Limiter
-  gmach_overrides = __pop_subcomponent_overrides!(__overrides, "gmach")
-  push!(__systems, @named gmach = BlockComponents.Nonlinear.Limiter(; y_min=Float64(1.0), y_max=Float64(6.0), __overrides = gmach_overrides))
+  __sub_gmach_overrides = __pop_subcomponent_overrides!(__overrides, "gmach")
+  push!(__systems, @named gmach = BlockComponents.Nonlinear.Limiter(; y_min=Float64(1.0), y_max=Float64(6.0), __overrides = __sub_gmach_overrides))
   # Subcomponent gq of type BlockComponents.Math.Product
-  gq_overrides = __pop_subcomponent_overrides!(__overrides, "gq")
-  push!(__systems, @named gq = BlockComponents.Math.Product(; __overrides = gq_overrides))
+  __sub_gq_overrides = __pop_subcomponent_overrides!(__overrides, "gq")
+  push!(__systems, @named gq = BlockComponents.Math.Product(; __overrides = __sub_gq_overrides))
   # Subcomponent ceps of type BlockComponents.Sources.Constant
-  ceps_overrides = __pop_subcomponent_overrides!(__overrides, "ceps")
-  push!(__systems, @named ceps = BlockComponents.Sources.Constant(; k=0.000001, __overrides = ceps_overrides))
+  __sub_ceps_overrides = __pop_subcomponent_overrides!(__overrides, "ceps")
+  push!(__systems, @named ceps = BlockComponents.Sources.Constant(; k=0.000001, __overrides = __sub_ceps_overrides))
   # Subcomponent csum of type BlockComponents.Math.Add
-  csum_overrides = __pop_subcomponent_overrides!(__overrides, "csum")
-  push!(__systems, @named csum = BlockComponents.Math.Add(; __overrides = csum_overrides))
+  __sub_csum_overrides = __pop_subcomponent_overrides!(__overrides, "csum")
+  push!(__systems, @named csum = BlockComponents.Math.Add(; __overrides = __sub_csum_overrides))
   # Subcomponent tdiv of type BlockComponents.Math.Division
-  tdiv_overrides = __pop_subcomponent_overrides!(__overrides, "tdiv")
-  push!(__systems, @named tdiv = BlockComponents.Math.Division(; __overrides = tdiv_overrides))
+  __sub_tdiv_overrides = __pop_subcomponent_overrides!(__overrides, "tdiv")
+  push!(__systems, @named tdiv = BlockComponents.Math.Division(; __overrides = __sub_tdiv_overrides))
   # Subcomponent tanphil of type BlockComponents.Nonlinear.Limiter
-  tanphil_overrides = __pop_subcomponent_overrides!(__overrides, "tanphil")
-  push!(__systems, @named tanphil = BlockComponents.Nonlinear.Limiter(; y_min=-1.0, y_max=Float64(1.0), __overrides = tanphil_overrides))
+  __sub_tanphil_overrides = __pop_subcomponent_overrides!(__overrides, "tanphil")
+  push!(__systems, @named tanphil = BlockComponents.Nonlinear.Limiter(; y_min=-1.0, y_max=Float64(1.0), __overrides = __sub_tanphil_overrides))
   # Subcomponent rt of type BlockComponents.Math.Product
-  rt_overrides = __pop_subcomponent_overrides!(__overrides, "rt")
-  push!(__systems, @named rt = BlockComponents.Math.Product(; __overrides = rt_overrides))
+  __sub_rt_overrides = __pop_subcomponent_overrides!(__overrides, "rt")
+  push!(__systems, @named rt = BlockComponents.Math.Product(; __overrides = __sub_rt_overrides))
   # Subcomponent qcoord of type BlockComponents.Math.Add
-  qcoord_overrides = __pop_subcomponent_overrides!(__overrides, "qcoord")
-  push!(__systems, @named qcoord = BlockComponents.Math.Add(; k2=-1.0, __overrides = qcoord_overrides))
+  __sub_qcoord_overrides = __pop_subcomponent_overrides!(__overrides, "qcoord")
+  push!(__systems, @named qcoord = BlockComponents.Math.Add(; k2=-1.0, __overrides = __sub_qcoord_overrides))
   # Subcomponent q_fb of type BlockComponents.Math.Add
-  q_fb_overrides = __pop_subcomponent_overrides!(__overrides, "q_fb")
-  push!(__systems, @named q_fb = BlockComponents.Math.Add(; k2=-1.0, __overrides = q_fb_overrides))
+  __sub_q_fb_overrides = __pop_subcomponent_overrides!(__overrides, "q_fb")
+  push!(__systems, @named q_fb = BlockComponents.Math.Add(; k2=-1.0, __overrides = __sub_q_fb_overrides))
   # Subcomponent q_rate of type BlockComponents.Math.Gain
-  q_rate_overrides = __pop_subcomponent_overrides!(__overrides, "q_rate")
-  push!(__systems, @named q_rate = BlockComponents.Math.Gain(; k=1.0 / FQBT, __overrides = q_rate_overrides))
+  __sub_q_rate_overrides = __pop_subcomponent_overrides!(__overrides, "q_rate")
+  push!(__systems, @named q_rate = BlockComponents.Math.Gain(; k=1.0 / FQBT, __overrides = __sub_q_rate_overrides))
   # Subcomponent int_qdegf of type BlockComponents.Continuous.Integrator
-  int_qdegf_overrides = __pop_subcomponent_overrides!(__overrides, "int_qdegf")
-  push!(__systems, @named int_qdegf = BlockComponents.Continuous.Integrator(; x0=QDEGF0, __overrides = int_qdegf_overrides))
+  __sub_int_qdegf_overrides = __pop_subcomponent_overrides!(__overrides, "int_qdegf")
+  push!(__systems, @named int_qdegf = BlockComponents.Continuous.Integrator(; x0=QDEGF0, __overrides = __sub_int_qdegf_overrides))
   # Subcomponent qfil of type BlockComponents.Math.Add
-  qfil_overrides = __pop_subcomponent_overrides!(__overrides, "qfil")
-  push!(__systems, @named qfil = BlockComponents.Math.Add(; k1=FQBA / FQBT, k2=FQBB - FQBA / FQBT, __overrides = qfil_overrides))
+  __sub_qfil_overrides = __pop_subcomponent_overrides!(__overrides, "qfil")
+  push!(__systems, @named qfil = BlockComponents.Math.Add(; k1=FQBA / FQBT, k2=FQBB - FQBA / FQBT, __overrides = __sub_qfil_overrides))
   # Subcomponent gdc of type BlockComponents.Math.Gain
-  gdc_overrides = __pop_subcomponent_overrides!(__overrides, "gdc")
-  push!(__systems, @named gdc = BlockComponents.Math.Gain(; k=GDQDC, __overrides = gdc_overrides))
+  __sub_gdc_overrides = __pop_subcomponent_overrides!(__overrides, "gdc")
+  push!(__systems, @named gdc = BlockComponents.Math.Gain(; k=GDQDC, __overrides = __sub_gdc_overrides))
   # Subcomponent q_err of type BlockComponents.Math.Add
-  q_err_overrides = __pop_subcomponent_overrides!(__overrides, "q_err")
-  push!(__systems, @named q_err = BlockComponents.Math.Add(; k2=-1.0, __overrides = q_err_overrides))
+  __sub_q_err_overrides = __pop_subcomponent_overrides!(__overrides, "q_err")
+  push!(__systems, @named q_err = BlockComponents.Math.Add(; k2=-1.0, __overrides = __sub_q_err_overrides))
   # Subcomponent deq of type BlockComponents.Math.Product
-  deq_overrides = __pop_subcomponent_overrides!(__overrides, "deq")
-  push!(__systems, @named deq = BlockComponents.Math.Product(; __overrides = deq_overrides))
+  __sub_deq_overrides = __pop_subcomponent_overrides!(__overrides, "deq")
+  push!(__systems, @named deq = BlockComponents.Math.Product(; __overrides = __sub_deq_overrides))
   # Subcomponent nzdiv of type BlockComponents.Math.Division
-  nzdiv_overrides = __pop_subcomponent_overrides!(__overrides, "nzdiv")
-  push!(__systems, @named nzdiv = BlockComponents.Math.Division(; __overrides = nzdiv_overrides))
+  __sub_nzdiv_overrides = __pop_subcomponent_overrides!(__overrides, "nzdiv")
+  push!(__systems, @named nzdiv = BlockComponents.Math.Division(; __overrides = __sub_nzdiv_overrides))
   # Subcomponent coordnz of type BlockComponents.Nonlinear.Limiter
-  coordnz_overrides = __pop_subcomponent_overrides!(__overrides, "coordnz")
-  push!(__systems, @named coordnz = BlockComponents.Nonlinear.Limiter(; y_min=0.9, y_max=1.41, __overrides = coordnz_overrides))
+  __sub_coordnz_overrides = __pop_subcomponent_overrides!(__overrides, "coordnz")
+  push!(__systems, @named coordnz = BlockComponents.Nonlinear.Limiter(; y_min=0.9, y_max=1.41, __overrides = __sub_coordnz_overrides))
   # Subcomponent nz_err of type BlockComponents.Math.Add
-  nz_err_overrides = __pop_subcomponent_overrides!(__overrides, "nz_err")
-  push!(__systems, @named nz_err = BlockComponents.Math.Add(; k2=-1.0, __overrides = nz_err_overrides))
+  __sub_nz_err_overrides = __pop_subcomponent_overrides!(__overrides, "nz_err")
+  push!(__systems, @named nz_err = BlockComponents.Math.Add(; k2=-1.0, __overrides = __sub_nz_err_overrides))
   # Subcomponent g1843 of type BlockComponents.Math.Gain
-  g1843_overrides = __pop_subcomponent_overrides!(__overrides, "g1843")
-  push!(__systems, @named g1843 = BlockComponents.Math.Gain(; k=Float64(1843.0), __overrides = g1843_overrides))
+  __sub_g1843_overrides = __pop_subcomponent_overrides!(__overrides, "g1843")
+  push!(__systems, @named g1843 = BlockComponents.Math.Gain(; k=Float64(1843.0), __overrides = __sub_g1843_overrides))
   # Subcomponent veps of type BlockComponents.Sources.Constant
-  veps_overrides = __pop_subcomponent_overrides!(__overrides, "veps")
-  push!(__systems, @named veps = BlockComponents.Sources.Constant(; k=0.1, __overrides = veps_overrides))
+  __sub_veps_overrides = __pop_subcomponent_overrides!(__overrides, "veps")
+  push!(__systems, @named veps = BlockComponents.Sources.Constant(; k=0.1, __overrides = __sub_veps_overrides))
   # Subcomponent vsum of type BlockComponents.Math.Add
-  vsum_overrides = __pop_subcomponent_overrides!(__overrides, "vsum")
-  push!(__systems, @named vsum = BlockComponents.Math.Add(; __overrides = vsum_overrides))
+  __sub_vsum_overrides = __pop_subcomponent_overrides!(__overrides, "vsum")
+  push!(__systems, @named vsum = BlockComponents.Math.Add(; __overrides = __sub_vsum_overrides))
   # Subcomponent gamdot of type BlockComponents.Math.Division
-  gamdot_overrides = __pop_subcomponent_overrides!(__overrides, "gamdot")
-  push!(__systems, @named gamdot = BlockComponents.Math.Division(; __overrides = gamdot_overrides))
+  __sub_gamdot_overrides = __pop_subcomponent_overrides!(__overrides, "gamdot")
+  push!(__systems, @named gamdot = BlockComponents.Math.Division(; __overrides = __sub_gamdot_overrides))
   # Subcomponent g_fb of type BlockComponents.Math.Add
-  g_fb_overrides = __pop_subcomponent_overrides!(__overrides, "g_fb")
-  push!(__systems, @named g_fb = BlockComponents.Math.Add(; k2=-1.0, __overrides = g_fb_overrides))
+  __sub_g_fb_overrides = __pop_subcomponent_overrides!(__overrides, "g_fb")
+  push!(__systems, @named g_fb = BlockComponents.Math.Add(; k2=-1.0, __overrides = __sub_g_fb_overrides))
   # Subcomponent g_rate of type BlockComponents.Math.Gain
-  g_rate_overrides = __pop_subcomponent_overrides!(__overrides, "g_rate")
-  push!(__systems, @named g_rate = BlockComponents.Math.Gain(; k=1.0 / FNZT, __overrides = g_rate_overrides))
+  __sub_g_rate_overrides = __pop_subcomponent_overrides!(__overrides, "g_rate")
+  push!(__systems, @named g_rate = BlockComponents.Math.Gain(; k=1.0 / FNZT, __overrides = __sub_g_rate_overrides))
   # Subcomponent int_gamdotf of type BlockComponents.Continuous.Integrator
-  int_gamdotf_overrides = __pop_subcomponent_overrides!(__overrides, "int_gamdotf")
-  push!(__systems, @named int_gamdotf = BlockComponents.Continuous.Integrator(; x0=GAMDOTF0, __overrides = int_gamdotf_overrides))
+  __sub_int_gamdotf_overrides = __pop_subcomponent_overrides!(__overrides, "int_gamdotf")
+  push!(__systems, @named int_gamdotf = BlockComponents.Continuous.Integrator(; x0=GAMDOTF0, __overrides = __sub_int_gamdotf_overrides))
   # Subcomponent gfil of type BlockComponents.Math.Add
-  gfil_overrides = __pop_subcomponent_overrides!(__overrides, "gfil")
-  push!(__systems, @named gfil = BlockComponents.Math.Add(; k1=FNZA / FNZT, k2=FNZB - FNZA / FNZT, __overrides = gfil_overrides))
+  __sub_gfil_overrides = __pop_subcomponent_overrides!(__overrides, "gfil")
+  push!(__systems, @named gfil = BlockComponents.Math.Add(; k1=FNZA / FNZT, k2=FNZB - FNZA / FNZT, __overrides = __sub_gfil_overrides))
   # Subcomponent degc_p of type BlockComponents.Math.Product
-  degc_p_overrides = __pop_subcomponent_overrides!(__overrides, "degc_p")
-  push!(__systems, @named degc_p = BlockComponents.Math.Product(; __overrides = degc_p_overrides))
+  __sub_degc_p_overrides = __pop_subcomponent_overrides!(__overrides, "degc_p")
+  push!(__systems, @named degc_p = BlockComponents.Math.Product(; __overrides = __sub_degc_p_overrides))
   # Subcomponent degc of type BlockComponents.Math.Gain
-  degc_overrides = __pop_subcomponent_overrides!(__overrides, "degc")
-  push!(__systems, @named degc = BlockComponents.Math.Gain(; k=-GDEGCM, __overrides = degc_overrides))
+  __sub_degc_overrides = __pop_subcomponent_overrides!(__overrides, "degc")
+  push!(__systems, @named degc = BlockComponents.Math.Gain(; k=-GDEGCM, __overrides = __sub_degc_overrides))
   # Subcomponent t_fb of type BlockComponents.Math.Add
-  t_fb_overrides = __pop_subcomponent_overrides!(__overrides, "t_fb")
-  push!(__systems, @named t_fb = BlockComponents.Math.Add(; k2=-1.0, __overrides = t_fb_overrides))
+  __sub_t_fb_overrides = __pop_subcomponent_overrides!(__overrides, "t_fb")
+  push!(__systems, @named t_fb = BlockComponents.Math.Add(; k2=-1.0, __overrides = __sub_t_fb_overrides))
   # Subcomponent t_rate of type BlockComponents.Math.Gain
-  t_rate_overrides = __pop_subcomponent_overrides!(__overrides, "t_rate")
-  push!(__systems, @named t_rate = BlockComponents.Math.Gain(; k=1.0 / FATT, __overrides = t_rate_overrides))
+  __sub_t_rate_overrides = __pop_subcomponent_overrides!(__overrides, "t_rate")
+  push!(__systems, @named t_rate = BlockComponents.Math.Gain(; k=1.0 / FATT, __overrides = __sub_t_rate_overrides))
   # Subcomponent int_detrim of type BlockComponents.Continuous.Integrator
-  int_detrim_overrides = __pop_subcomponent_overrides!(__overrides, "int_detrim")
-  push!(__systems, @named int_detrim = BlockComponents.Continuous.Integrator(; x0=DETRIM0, __overrides = int_detrim_overrides))
+  __sub_int_detrim_overrides = __pop_subcomponent_overrides!(__overrides, "int_detrim")
+  push!(__systems, @named int_detrim = BlockComponents.Continuous.Integrator(; x0=DETRIM0, __overrides = __sub_int_detrim_overrides))
   # Subcomponent decmd of type BlockComponents.Math.Add3
-  decmd_overrides = __pop_subcomponent_overrides!(__overrides, "decmd")
-  push!(__systems, @named decmd = BlockComponents.Math.Add3(; __overrides = decmd_overrides))
+  __sub_decmd_overrides = __pop_subcomponent_overrides!(__overrides, "decmd")
+  push!(__systems, @named decmd = BlockComponents.Math.Add3(; __overrides = __sub_decmd_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

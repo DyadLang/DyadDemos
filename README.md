@@ -8,8 +8,8 @@ measurements.
 This repository holds full-sized demos of that workflow. Each one is a
 standalone project: open the folder, run it, and read its own README.
 
-These demos use the **dyad-3.5.0** Julia distribution (Julia 1.13.2) and target the **3.5.1** Dyad CLI.
-See [the toolchain and validation notes](./UPGRADE_3_5.md) for setup and results.
+These demos use the **dyad-3.6.0** Julia distribution (Julia 1.13.4) and target the **3.6.0** Dyad CLI.
+See [the 3.6 upgrade and validation notes](./UPGRADE_3_6.md) for results ([3.5 notes](./UPGRADE_3_5.md) for toolchain setup).
 
 | | Demo | Description |
 |---|---|---|
@@ -31,3 +31,4 @@ See [the toolchain and validation notes](./UPGRADE_3_5.md) for setup and results
 | <img src="./CFDReducedOrderModeling/assets/icon.svg" width="48"/> | [**CFDReducedOrderModeling**](./CFDReducedOrderModeling/) | Reduced-order thermal models learned from synthetic CFD snapshots, comparing SVD networks, neural ODE networks, and POD/DMDc. |
 | <img src="./MultibodyDemo/assets/icon.svg" width="48"/> | [**MultibodyDemo**](./MultibodyDemo/) | Four planar multibody simulations: a pendulum, spring–damper, balancing robot, and car with tire slip. |
 | <img src="./LinearActuatorSystem/assets/icon.svg" width="48"/> | [**LinearActuatorSystem**](./LinearActuatorSystem/) | A 24 V DC motor drives a lead screw that pushes a carriage back and forth, held at speed by a cascaded speed and current controller with Hall-sensor feedback. |
+| <img src="./SedanDemo/assets/icon.svg" width="48"/> | [**SedanDemo**](./SedanDemo/) | A full-vehicle sedan with double-wishbone suspension, TMeasy tires, steering, CVT powertrain and brakes, built from 3D multibody components and validated against Project Chrono, with a reusable `VehicleComponents` library. |

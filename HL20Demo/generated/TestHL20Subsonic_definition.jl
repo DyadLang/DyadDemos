@@ -55,29 +55,29 @@ Open-loop HL20Vehicle at the NASA subsonic trim with constant surfaces
 
   ### Components
   # Subcomponent vehicle of type HL20Demo.HL20Vehicle
-  vehicle_overrides = __pop_subcomponent_overrides!(__overrides, "vehicle")
-  push!(__systems, @named vehicle = HL20Demo.HL20Vehicle(; __overrides = vehicle_overrides))
+  __sub_vehicle_overrides = __pop_subcomponent_overrides!(__overrides, "vehicle")
+  push!(__systems, @named vehicle = HL20Demo.HL20Vehicle(; __overrides = __sub_vehicle_overrides))
   # Subcomponent c_dbful of type BlockComponents.Sources.Constant
-  c_dbful_overrides = __pop_subcomponent_overrides!(__overrides, "c_dbful")
-  push!(__systems, @named c_dbful = BlockComponents.Sources.Constant(; k=-6.42, __overrides = c_dbful_overrides))
+  __sub_c_dbful_overrides = __pop_subcomponent_overrides!(__overrides, "c_dbful")
+  push!(__systems, @named c_dbful = BlockComponents.Sources.Constant(; k=-6.42, __overrides = __sub_c_dbful_overrides))
   # Subcomponent c_dbfur of type BlockComponents.Sources.Constant
-  c_dbfur_overrides = __pop_subcomponent_overrides!(__overrides, "c_dbfur")
-  push!(__systems, @named c_dbfur = BlockComponents.Sources.Constant(; k=-6.42, __overrides = c_dbfur_overrides))
+  __sub_c_dbfur_overrides = __pop_subcomponent_overrides!(__overrides, "c_dbfur")
+  push!(__systems, @named c_dbfur = BlockComponents.Sources.Constant(; k=-6.42, __overrides = __sub_c_dbfur_overrides))
   # Subcomponent c_dbfll of type BlockComponents.Sources.Constant
-  c_dbfll_overrides = __pop_subcomponent_overrides!(__overrides, "c_dbfll")
-  push!(__systems, @named c_dbfll = BlockComponents.Sources.Constant(; k=16.42, __overrides = c_dbfll_overrides))
+  __sub_c_dbfll_overrides = __pop_subcomponent_overrides!(__overrides, "c_dbfll")
+  push!(__systems, @named c_dbfll = BlockComponents.Sources.Constant(; k=16.42, __overrides = __sub_c_dbfll_overrides))
   # Subcomponent c_dbflr of type BlockComponents.Sources.Constant
-  c_dbflr_overrides = __pop_subcomponent_overrides!(__overrides, "c_dbflr")
-  push!(__systems, @named c_dbflr = BlockComponents.Sources.Constant(; k=16.42, __overrides = c_dbflr_overrides))
+  __sub_c_dbflr_overrides = __pop_subcomponent_overrides!(__overrides, "c_dbflr")
+  push!(__systems, @named c_dbflr = BlockComponents.Sources.Constant(; k=16.42, __overrides = __sub_c_dbflr_overrides))
   # Subcomponent c_dwfl of type BlockComponents.Sources.Constant
-  c_dwfl_overrides = __pop_subcomponent_overrides!(__overrides, "c_dwfl")
-  push!(__systems, @named c_dwfl = BlockComponents.Sources.Constant(; k=5.5, __overrides = c_dwfl_overrides))
+  __sub_c_dwfl_overrides = __pop_subcomponent_overrides!(__overrides, "c_dwfl")
+  push!(__systems, @named c_dwfl = BlockComponents.Sources.Constant(; k=5.5, __overrides = __sub_c_dwfl_overrides))
   # Subcomponent c_dwfr of type BlockComponents.Sources.Constant
-  c_dwfr_overrides = __pop_subcomponent_overrides!(__overrides, "c_dwfr")
-  push!(__systems, @named c_dwfr = BlockComponents.Sources.Constant(; k=5.5, __overrides = c_dwfr_overrides))
+  __sub_c_dwfr_overrides = __pop_subcomponent_overrides!(__overrides, "c_dwfr")
+  push!(__systems, @named c_dwfr = BlockComponents.Sources.Constant(; k=5.5, __overrides = __sub_c_dwfr_overrides))
   # Subcomponent c_drud of type BlockComponents.Sources.Constant
-  c_drud_overrides = __pop_subcomponent_overrides!(__overrides, "c_drud")
-  push!(__systems, @named c_drud = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = c_drud_overrides))
+  __sub_c_drud_overrides = __pop_subcomponent_overrides!(__overrides, "c_drud")
+  push!(__systems, @named c_drud = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = __sub_c_drud_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

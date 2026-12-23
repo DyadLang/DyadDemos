@@ -54,62 +54,62 @@ The four SAS controllers standalone on constant inputs (spec scenario 4).
 
   ### Components
   # Subcomponent pitch_ctrl of type HL20Demo.PitchControl
-  pitch_ctrl_overrides = __pop_subcomponent_overrides!(__overrides, "pitch_ctrl")
-  push!(__systems, @named pitch_ctrl = HL20Demo.PitchControl(; DETRIM0=5.5, __overrides = pitch_ctrl_overrides))
+  __sub_pitch_ctrl_overrides = __pop_subcomponent_overrides!(__overrides, "pitch_ctrl")
+  push!(__systems, @named pitch_ctrl = HL20Demo.PitchControl(; DETRIM0=5.5, __overrides = __sub_pitch_ctrl_overrides))
   # Subcomponent roll_ctrl of type HL20Demo.RollControl
-  roll_ctrl_overrides = __pop_subcomponent_overrides!(__overrides, "roll_ctrl")
-  push!(__systems, @named roll_ctrl = HL20Demo.RollControl(; __overrides = roll_ctrl_overrides))
+  __sub_roll_ctrl_overrides = __pop_subcomponent_overrides!(__overrides, "roll_ctrl")
+  push!(__systems, @named roll_ctrl = HL20Demo.RollControl(; __overrides = __sub_roll_ctrl_overrides))
   # Subcomponent yaw_ctrl of type HL20Demo.YawControl
-  yaw_ctrl_overrides = __pop_subcomponent_overrides!(__overrides, "yaw_ctrl")
-  push!(__systems, @named yaw_ctrl = HL20Demo.YawControl(; __overrides = yaw_ctrl_overrides))
+  __sub_yaw_ctrl_overrides = __pop_subcomponent_overrides!(__overrides, "yaw_ctrl")
+  push!(__systems, @named yaw_ctrl = HL20Demo.YawControl(; __overrides = __sub_yaw_ctrl_overrides))
   # Subcomponent speed_ctrl of type HL20Demo.SpeedControl
-  speed_ctrl_overrides = __pop_subcomponent_overrides!(__overrides, "speed_ctrl")
-  push!(__systems, @named speed_ctrl = HL20Demo.SpeedControl(; __overrides = speed_ctrl_overrides))
+  __sub_speed_ctrl_overrides = __pop_subcomponent_overrides!(__overrides, "speed_ctrl")
+  push!(__systems, @named speed_ctrl = HL20Demo.SpeedControl(; __overrides = __sub_speed_ctrl_overrides))
   # Subcomponent c_dcpilot of type BlockComponents.Sources.Constant
-  c_dcpilot_overrides = __pop_subcomponent_overrides!(__overrides, "c_dcpilot")
-  push!(__systems, @named c_dcpilot = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = c_dcpilot_overrides))
+  __sub_c_dcpilot_overrides = __pop_subcomponent_overrides!(__overrides, "c_dcpilot")
+  push!(__systems, @named c_dcpilot = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = __sub_c_dcpilot_overrides))
   # Subcomponent c_qdeg of type BlockComponents.Sources.Constant
-  c_qdeg_overrides = __pop_subcomponent_overrides!(__overrides, "c_qdeg")
-  push!(__systems, @named c_qdeg = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = c_qdeg_overrides))
+  __sub_c_qdeg_overrides = __pop_subcomponent_overrides!(__overrides, "c_qdeg")
+  push!(__systems, @named c_qdeg = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = __sub_c_qdeg_overrides))
   # Subcomponent c_rdeg of type BlockComponents.Sources.Constant
-  c_rdeg_overrides = __pop_subcomponent_overrides!(__overrides, "c_rdeg")
-  push!(__systems, @named c_rdeg = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = c_rdeg_overrides))
+  __sub_c_rdeg_overrides = __pop_subcomponent_overrides!(__overrides, "c_rdeg")
+  push!(__systems, @named c_rdeg = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = __sub_c_rdeg_overrides))
   # Subcomponent c_nz of type BlockComponents.Sources.Constant
-  c_nz_overrides = __pop_subcomponent_overrides!(__overrides, "c_nz")
-  push!(__systems, @named c_nz = BlockComponents.Sources.Constant(; k=Float64(1.0), __overrides = c_nz_overrides))
+  __sub_c_nz_overrides = __pop_subcomponent_overrides!(__overrides, "c_nz")
+  push!(__systems, @named c_nz = BlockComponents.Sources.Constant(; k=Float64(1.0), __overrides = __sub_c_nz_overrides))
   # Subcomponent c_sinphi of type BlockComponents.Sources.Constant
-  c_sinphi_overrides = __pop_subcomponent_overrides!(__overrides, "c_sinphi")
-  push!(__systems, @named c_sinphi = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = c_sinphi_overrides))
+  __sub_c_sinphi_overrides = __pop_subcomponent_overrides!(__overrides, "c_sinphi")
+  push!(__systems, @named c_sinphi = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = __sub_c_sinphi_overrides))
   # Subcomponent c_cosphi of type BlockComponents.Sources.Constant
-  c_cosphi_overrides = __pop_subcomponent_overrides!(__overrides, "c_cosphi")
-  push!(__systems, @named c_cosphi = BlockComponents.Sources.Constant(; k=Float64(1.0), __overrides = c_cosphi_overrides))
+  __sub_c_cosphi_overrides = __pop_subcomponent_overrides!(__overrides, "c_cosphi")
+  push!(__systems, @named c_cosphi = BlockComponents.Sources.Constant(; k=Float64(1.0), __overrides = __sub_c_cosphi_overrides))
   # Subcomponent c_costhe of type BlockComponents.Sources.Constant
-  c_costhe_overrides = __pop_subcomponent_overrides!(__overrides, "c_costhe")
-  push!(__systems, @named c_costhe = BlockComponents.Sources.Constant(; k=0.98, __overrides = c_costhe_overrides))
+  __sub_c_costhe_overrides = __pop_subcomponent_overrides!(__overrides, "c_costhe")
+  push!(__systems, @named c_costhe = BlockComponents.Sources.Constant(; k=0.98, __overrides = __sub_c_costhe_overrides))
   # Subcomponent c_dledeg of type BlockComponents.Sources.Constant
-  c_dledeg_overrides = __pop_subcomponent_overrides!(__overrides, "c_dledeg")
-  push!(__systems, @named c_dledeg = BlockComponents.Sources.Constant(; k=5.5, __overrides = c_dledeg_overrides))
+  __sub_c_dledeg_overrides = __pop_subcomponent_overrides!(__overrides, "c_dledeg")
+  push!(__systems, @named c_dledeg = BlockComponents.Sources.Constant(; k=5.5, __overrides = __sub_c_dledeg_overrides))
   # Subcomponent c_qbar of type BlockComponents.Sources.Constant
-  c_qbar_overrides = __pop_subcomponent_overrides!(__overrides, "c_qbar")
-  push!(__systems, @named c_qbar = BlockComponents.Sources.Constant(; k=Float64(300.0), __overrides = c_qbar_overrides))
+  __sub_c_qbar_overrides = __pop_subcomponent_overrides!(__overrides, "c_qbar")
+  push!(__systems, @named c_qbar = BlockComponents.Sources.Constant(; k=Float64(300.0), __overrides = __sub_c_qbar_overrides))
   # Subcomponent c_mach of type BlockComponents.Sources.Constant
-  c_mach_overrides = __pop_subcomponent_overrides!(__overrides, "c_mach")
-  push!(__systems, @named c_mach = BlockComponents.Sources.Constant(; k=0.54, __overrides = c_mach_overrides))
+  __sub_c_mach_overrides = __pop_subcomponent_overrides!(__overrides, "c_mach")
+  push!(__systems, @named c_mach = BlockComponents.Sources.Constant(; k=0.54, __overrides = __sub_c_mach_overrides))
   # Subcomponent c_vtotali of type BlockComponents.Sources.Constant
-  c_vtotali_overrides = __pop_subcomponent_overrides!(__overrides, "c_vtotali")
-  push!(__systems, @named c_vtotali = BlockComponents.Sources.Constant(; k=Float64(585.0), __overrides = c_vtotali_overrides))
+  __sub_c_vtotali_overrides = __pop_subcomponent_overrides!(__overrides, "c_vtotali")
+  push!(__systems, @named c_vtotali = BlockComponents.Sources.Constant(; k=Float64(585.0), __overrides = __sub_c_vtotali_overrides))
   # Subcomponent c_dwpilot of type BlockComponents.Sources.Constant
-  c_dwpilot_overrides = __pop_subcomponent_overrides!(__overrides, "c_dwpilot")
-  push!(__systems, @named c_dwpilot = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = c_dwpilot_overrides))
+  __sub_c_dwpilot_overrides = __pop_subcomponent_overrides!(__overrides, "c_dwpilot")
+  push!(__systems, @named c_dwpilot = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = __sub_c_dwpilot_overrides))
   # Subcomponent c_pdeg of type BlockComponents.Sources.Constant
-  c_pdeg_overrides = __pop_subcomponent_overrides!(__overrides, "c_pdeg")
-  push!(__systems, @named c_pdeg = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = c_pdeg_overrides))
+  __sub_c_pdeg_overrides = __pop_subcomponent_overrides!(__overrides, "c_pdeg")
+  push!(__systems, @named c_pdeg = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = __sub_c_pdeg_overrides))
   # Subcomponent c_dppilot of type BlockComponents.Sources.Constant
-  c_dppilot_overrides = __pop_subcomponent_overrides!(__overrides, "c_dppilot")
-  push!(__systems, @named c_dppilot = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = c_dppilot_overrides))
+  __sub_c_dppilot_overrides = __pop_subcomponent_overrides!(__overrides, "c_dppilot")
+  push!(__systems, @named c_dppilot = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = __sub_c_dppilot_overrides))
   # Subcomponent c_dlsbcom of type BlockComponents.Sources.Constant
-  c_dlsbcom_overrides = __pop_subcomponent_overrides!(__overrides, "c_dlsbcom")
-  push!(__systems, @named c_dlsbcom = BlockComponents.Sources.Constant(; k=20.9, __overrides = c_dlsbcom_overrides))
+  __sub_c_dlsbcom_overrides = __pop_subcomponent_overrides!(__overrides, "c_dlsbcom")
+  push!(__systems, @named c_dlsbcom = BlockComponents.Sources.Constant(; k=20.9, __overrides = __sub_c_dlsbcom_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

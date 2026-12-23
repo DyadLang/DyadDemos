@@ -39,6 +39,6 @@ validates each piece in Julia before moving on.
 4. Paste the contents of `scripts/prompt_pitchpulsesim.md` to simulate and plot.
 
 
-## Dyad 3.5 validation
+## Dyad 3.6 validation
 
-See the [upgrade validation report](docs/upgrade-3.5-validation.md) for toolchain pins, executed checks and numerical comparisons.
+See the [upgrade validation report](docs/upgrade-3.6-validation.md) for toolchain pins and executed checks ([3.5 record](docs/upgrade-3.5-validation.md)).

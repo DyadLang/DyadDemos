@@ -54,26 +54,26 @@ RigidBody6DOF alone in gravity-only freefall (spec scenario 1).
 
   ### Components
   # Subcomponent body of type HL20Demo.RigidBody6DOF
-  body_overrides = __pop_subcomponent_overrides!(__overrides, "body")
-  push!(__systems, @named body = HL20Demo.RigidBody6DOF(; mass=Float64(1000.0), Jxx=Float64(100.0), Jyy=Float64(200.0), Jzz=Float64(300.0), g=9.81, p3_0=-1000.0, v1_0=Float64(100.0), __overrides = body_overrides))
+  __sub_body_overrides = __pop_subcomponent_overrides!(__overrides, "body")
+  push!(__systems, @named body = HL20Demo.RigidBody6DOF(; mass=Float64(1000.0), Jxx=Float64(100.0), Jyy=Float64(200.0), Jzz=Float64(300.0), g=9.81, p3_0=-1000.0, v1_0=Float64(100.0), __overrides = __sub_body_overrides))
   # Subcomponent z1 of type BlockComponents.Sources.Constant
-  z1_overrides = __pop_subcomponent_overrides!(__overrides, "z1")
-  push!(__systems, @named z1 = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = z1_overrides))
+  __sub_z1_overrides = __pop_subcomponent_overrides!(__overrides, "z1")
+  push!(__systems, @named z1 = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = __sub_z1_overrides))
   # Subcomponent z2 of type BlockComponents.Sources.Constant
-  z2_overrides = __pop_subcomponent_overrides!(__overrides, "z2")
-  push!(__systems, @named z2 = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = z2_overrides))
+  __sub_z2_overrides = __pop_subcomponent_overrides!(__overrides, "z2")
+  push!(__systems, @named z2 = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = __sub_z2_overrides))
   # Subcomponent z3 of type BlockComponents.Sources.Constant
-  z3_overrides = __pop_subcomponent_overrides!(__overrides, "z3")
-  push!(__systems, @named z3 = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = z3_overrides))
+  __sub_z3_overrides = __pop_subcomponent_overrides!(__overrides, "z3")
+  push!(__systems, @named z3 = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = __sub_z3_overrides))
   # Subcomponent z4 of type BlockComponents.Sources.Constant
-  z4_overrides = __pop_subcomponent_overrides!(__overrides, "z4")
-  push!(__systems, @named z4 = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = z4_overrides))
+  __sub_z4_overrides = __pop_subcomponent_overrides!(__overrides, "z4")
+  push!(__systems, @named z4 = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = __sub_z4_overrides))
   # Subcomponent z5 of type BlockComponents.Sources.Constant
-  z5_overrides = __pop_subcomponent_overrides!(__overrides, "z5")
-  push!(__systems, @named z5 = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = z5_overrides))
+  __sub_z5_overrides = __pop_subcomponent_overrides!(__overrides, "z5")
+  push!(__systems, @named z5 = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = __sub_z5_overrides))
   # Subcomponent z6 of type BlockComponents.Sources.Constant
-  z6_overrides = __pop_subcomponent_overrides!(__overrides, "z6")
-  push!(__systems, @named z6 = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = z6_overrides))
+  __sub_z6_overrides = __pop_subcomponent_overrides!(__overrides, "z6")
+  push!(__systems, @named z6 = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = __sub_z6_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

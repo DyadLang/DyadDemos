@@ -381,7 +381,8 @@ metadata {
 end
 
 analysis TestHL20SubsonicSim
-  extends TransientAnalysis(stop = 10.0)
+  # Dyad 3.6 defaults to AutoImplicit(); Auto() is more accurate and ~1.4x faster here (the two differ by 3.5e-2 relative).
+  extends TransientAnalysis(stop = 10.0, alg = ODEAlg.Auto())
   model = TestHL20Subsonic()
 relations
 end
@@ -441,7 +442,8 @@ metadata {
 end
 
 analysis TestControllersSim
-  extends TransientAnalysis(stop = 15.0)
+  # Dyad 3.6 defaults to AutoImplicit(); Auto() is ~4x more accurate here (the two differ by 1.0e-4 relative).
+  extends TransientAnalysis(stop = 15.0, alg = ODEAlg.Auto())
   model = TestControllers()
 relations
 end
@@ -522,7 +524,8 @@ metadata {
 end
 
 analysis TestHL20FullSystemSim
-  extends TransientAnalysis(stop = 10.0)
+  # Dyad 3.6 defaults to AutoImplicit(); Auto() is as accurate and ~1.2x faster here (the two differ by 4.3e-4 relative).
+  extends TransientAnalysis(stop = 10.0, alg = ODEAlg.Auto())
   model = TestHL20FullSystem()
 relations
 end

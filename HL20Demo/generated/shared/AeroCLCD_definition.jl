@@ -94,11 +94,11 @@ the shared input fanout is only two pins deep.
 
   ### Components
   # Subcomponent cl of type HL20Demo.shared.HL20CL
-  cl_overrides = __pop_subcomponent_overrides!(__overrides, "cl")
-  push!(__systems, @named cl = HL20Demo.shared.HL20CL(; DLG=DLG, __overrides = cl_overrides))
+  __sub_cl_overrides = __pop_subcomponent_overrides!(__overrides, "cl")
+  push!(__systems, @named cl = HL20Demo.shared.HL20CL(; DLG=DLG, __overrides = __sub_cl_overrides))
   # Subcomponent cd of type HL20Demo.shared.HL20CD
-  cd_overrides = __pop_subcomponent_overrides!(__overrides, "cd")
-  push!(__systems, @named cd = HL20Demo.shared.HL20CD(; DLG=DLG, __overrides = cd_overrides))
+  __sub_cd_overrides = __pop_subcomponent_overrides!(__overrides, "cd")
+  push!(__systems, @named cd = HL20Demo.shared.HL20CD(; DLG=DLG, __overrides = __sub_cd_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

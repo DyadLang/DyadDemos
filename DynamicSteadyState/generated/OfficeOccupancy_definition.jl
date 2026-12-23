@@ -7,6 +7,7 @@
 @doc Markdown.doc"""
    OfficeOccupancy(; name, __overrides)
 
+
 Occupancy fraction for a representative weekday office, 0 (empty) to 1 (full).
 
 ## Connectors

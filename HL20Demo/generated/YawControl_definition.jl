@@ -100,35 +100,35 @@ interconnect (TM-107580 section 4.1).
 
   ### Components
   # Subcomponent drdir of type BlockComponents.Math.Gain
-  drdir_overrides = __pop_subcomponent_overrides!(__overrides, "drdir")
-  push!(__systems, @named drdir = BlockComponents.Math.Gain(; k=GDRDP, __overrides = drdir_overrides))
+  __sub_drdir_overrides = __pop_subcomponent_overrides!(__overrides, "drdir")
+  push!(__systems, @named drdir = BlockComponents.Math.Gain(; k=GDRDP, __overrides = __sub_drdir_overrides))
   # Subcomponent wash of type BlockComponents.Continuous.FirstOrder
-  wash_overrides = __pop_subcomponent_overrides!(__overrides, "wash")
-  push!(__systems, @named wash = BlockComponents.Continuous.FirstOrder(; T=TAU_WASH, k=Float64(1.0), __overrides = wash_overrides))
+  __sub_wash_overrides = __pop_subcomponent_overrides!(__overrides, "wash")
+  push!(__systems, @named wash = BlockComponents.Continuous.FirstOrder(; T=TAU_WASH, k=Float64(1.0), __overrides = __sub_wash_overrides))
   # Subcomponent g_const of type BlockComponents.Sources.Constant
-  g_const_overrides = __pop_subcomponent_overrides!(__overrides, "g_const")
-  push!(__systems, @named g_const = BlockComponents.Sources.Constant(; k=GDRDA, __overrides = g_const_overrides))
+  __sub_g_const_overrides = __pop_subcomponent_overrides!(__overrides, "g_const")
+  push!(__systems, @named g_const = BlockComponents.Sources.Constant(; k=GDRDA, __overrides = __sub_g_const_overrides))
   # Subcomponent z_const of type BlockComponents.Sources.Constant
-  z_const_overrides = __pop_subcomponent_overrides!(__overrides, "z_const")
-  push!(__systems, @named z_const = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = z_const_overrides))
+  __sub_z_const_overrides = __pop_subcomponent_overrides!(__overrides, "z_const")
+  push!(__systems, @named z_const = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = __sub_z_const_overrides))
   # Subcomponent gsel of type HL20Demo.Switch
-  gsel_overrides = __pop_subcomponent_overrides!(__overrides, "gsel")
-  push!(__systems, @named gsel = HL20Demo.Switch(; threshold=0.9, __overrides = gsel_overrides))
+  __sub_gsel_overrides = __pop_subcomponent_overrides!(__overrides, "gsel")
+  push!(__systems, @named gsel = HL20Demo.Switch(; threshold=0.9, __overrides = __sub_gsel_overrides))
   # Subcomponent wash_err of type BlockComponents.Math.Add
-  wash_err_overrides = __pop_subcomponent_overrides!(__overrides, "wash_err")
-  push!(__systems, @named wash_err = BlockComponents.Math.Add(; k2=-1.0, __overrides = wash_err_overrides))
+  __sub_wash_err_overrides = __pop_subcomponent_overrides!(__overrides, "wash_err")
+  push!(__systems, @named wash_err = BlockComponents.Math.Add(; k2=-1.0, __overrides = __sub_wash_err_overrides))
   # Subcomponent g_wash of type BlockComponents.Math.Gain
-  g_wash_overrides = __pop_subcomponent_overrides!(__overrides, "g_wash")
-  push!(__systems, @named g_wash = BlockComponents.Math.Gain(; k=GRSAS * 0.01745, __overrides = g_wash_overrides))
+  __sub_g_wash_overrides = __pop_subcomponent_overrides!(__overrides, "g_wash")
+  push!(__systems, @named g_wash = BlockComponents.Math.Gain(; k=GRSAS * 0.01745, __overrides = __sub_g_wash_overrides))
   # Subcomponent ari of type BlockComponents.Math.Product
-  ari_overrides = __pop_subcomponent_overrides!(__overrides, "ari")
-  push!(__systems, @named ari = BlockComponents.Math.Product(; __overrides = ari_overrides))
+  __sub_ari_overrides = __pop_subcomponent_overrides!(__overrides, "ari")
+  push!(__systems, @named ari = BlockComponents.Math.Product(; __overrides = __sub_ari_overrides))
   # Subcomponent drsas of type BlockComponents.Math.Add
-  drsas_overrides = __pop_subcomponent_overrides!(__overrides, "drsas")
-  push!(__systems, @named drsas = BlockComponents.Math.Add(; __overrides = drsas_overrides))
+  __sub_drsas_overrides = __pop_subcomponent_overrides!(__overrides, "drsas")
+  push!(__systems, @named drsas = BlockComponents.Math.Add(; __overrides = __sub_drsas_overrides))
   # Subcomponent drcmd of type BlockComponents.Math.Add
-  drcmd_overrides = __pop_subcomponent_overrides!(__overrides, "drcmd")
-  push!(__systems, @named drcmd = BlockComponents.Math.Add(; __overrides = drcmd_overrides))
+  __sub_drcmd_overrides = __pop_subcomponent_overrides!(__overrides, "drcmd")
+  push!(__systems, @named drcmd = BlockComponents.Math.Add(; __overrides = __sub_drcmd_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

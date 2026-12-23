@@ -124,38 +124,38 @@ NED frame: der(v) = F/m with gravity added internally on the down axis
 
   ### Components
   # Subcomponent a1 of type BlockComponents.Math.Gain
-  a1_overrides = __pop_subcomponent_overrides!(__overrides, "a1")
-  push!(__systems, @named a1 = BlockComponents.Math.Gain(; k=1.0 / mass, __overrides = a1_overrides))
+  __sub_a1_overrides = __pop_subcomponent_overrides!(__overrides, "a1")
+  push!(__systems, @named a1 = BlockComponents.Math.Gain(; k=1.0 / mass, __overrides = __sub_a1_overrides))
   # Subcomponent a2 of type BlockComponents.Math.Gain
-  a2_overrides = __pop_subcomponent_overrides!(__overrides, "a2")
-  push!(__systems, @named a2 = BlockComponents.Math.Gain(; k=1.0 / mass, __overrides = a2_overrides))
+  __sub_a2_overrides = __pop_subcomponent_overrides!(__overrides, "a2")
+  push!(__systems, @named a2 = BlockComponents.Math.Gain(; k=1.0 / mass, __overrides = __sub_a2_overrides))
   # Subcomponent a3 of type BlockComponents.Math.Gain
-  a3_overrides = __pop_subcomponent_overrides!(__overrides, "a3")
-  push!(__systems, @named a3 = BlockComponents.Math.Gain(; k=1.0 / mass, __overrides = a3_overrides))
+  __sub_a3_overrides = __pop_subcomponent_overrides!(__overrides, "a3")
+  push!(__systems, @named a3 = BlockComponents.Math.Gain(; k=1.0 / mass, __overrides = __sub_a3_overrides))
   # Subcomponent grav of type BlockComponents.Sources.Constant
-  grav_overrides = __pop_subcomponent_overrides!(__overrides, "grav")
-  push!(__systems, @named grav = BlockComponents.Sources.Constant(; k=g, __overrides = grav_overrides))
+  __sub_grav_overrides = __pop_subcomponent_overrides!(__overrides, "grav")
+  push!(__systems, @named grav = BlockComponents.Sources.Constant(; k=g, __overrides = __sub_grav_overrides))
   # Subcomponent acc3 of type BlockComponents.Math.Add
-  acc3_overrides = __pop_subcomponent_overrides!(__overrides, "acc3")
-  push!(__systems, @named acc3 = BlockComponents.Math.Add(; __overrides = acc3_overrides))
+  __sub_acc3_overrides = __pop_subcomponent_overrides!(__overrides, "acc3")
+  push!(__systems, @named acc3 = BlockComponents.Math.Add(; __overrides = __sub_acc3_overrides))
   # Subcomponent int_v1 of type BlockComponents.Continuous.Integrator
-  int_v1_overrides = __pop_subcomponent_overrides!(__overrides, "int_v1")
-  push!(__systems, @named int_v1 = BlockComponents.Continuous.Integrator(; x0=v1_0, __overrides = int_v1_overrides))
+  __sub_int_v1_overrides = __pop_subcomponent_overrides!(__overrides, "int_v1")
+  push!(__systems, @named int_v1 = BlockComponents.Continuous.Integrator(; x0=v1_0, __overrides = __sub_int_v1_overrides))
   # Subcomponent int_v2 of type BlockComponents.Continuous.Integrator
-  int_v2_overrides = __pop_subcomponent_overrides!(__overrides, "int_v2")
-  push!(__systems, @named int_v2 = BlockComponents.Continuous.Integrator(; x0=v2_0, __overrides = int_v2_overrides))
+  __sub_int_v2_overrides = __pop_subcomponent_overrides!(__overrides, "int_v2")
+  push!(__systems, @named int_v2 = BlockComponents.Continuous.Integrator(; x0=v2_0, __overrides = __sub_int_v2_overrides))
   # Subcomponent int_v3 of type BlockComponents.Continuous.Integrator
-  int_v3_overrides = __pop_subcomponent_overrides!(__overrides, "int_v3")
-  push!(__systems, @named int_v3 = BlockComponents.Continuous.Integrator(; x0=v3_0, __overrides = int_v3_overrides))
+  __sub_int_v3_overrides = __pop_subcomponent_overrides!(__overrides, "int_v3")
+  push!(__systems, @named int_v3 = BlockComponents.Continuous.Integrator(; x0=v3_0, __overrides = __sub_int_v3_overrides))
   # Subcomponent int_p1 of type BlockComponents.Continuous.Integrator
-  int_p1_overrides = __pop_subcomponent_overrides!(__overrides, "int_p1")
-  push!(__systems, @named int_p1 = BlockComponents.Continuous.Integrator(; x0=p1_0, __overrides = int_p1_overrides))
+  __sub_int_p1_overrides = __pop_subcomponent_overrides!(__overrides, "int_p1")
+  push!(__systems, @named int_p1 = BlockComponents.Continuous.Integrator(; x0=p1_0, __overrides = __sub_int_p1_overrides))
   # Subcomponent int_p2 of type BlockComponents.Continuous.Integrator
-  int_p2_overrides = __pop_subcomponent_overrides!(__overrides, "int_p2")
-  push!(__systems, @named int_p2 = BlockComponents.Continuous.Integrator(; x0=p2_0, __overrides = int_p2_overrides))
+  __sub_int_p2_overrides = __pop_subcomponent_overrides!(__overrides, "int_p2")
+  push!(__systems, @named int_p2 = BlockComponents.Continuous.Integrator(; x0=p2_0, __overrides = __sub_int_p2_overrides))
   # Subcomponent int_p3 of type BlockComponents.Continuous.Integrator
-  int_p3_overrides = __pop_subcomponent_overrides!(__overrides, "int_p3")
-  push!(__systems, @named int_p3 = BlockComponents.Continuous.Integrator(; x0=p3_0, __overrides = int_p3_overrides))
+  __sub_int_p3_overrides = __pop_subcomponent_overrides!(__overrides, "int_p3")
+  push!(__systems, @named int_p3 = BlockComponents.Continuous.Integrator(; x0=p3_0, __overrides = __sub_int_p3_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

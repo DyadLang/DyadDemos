@@ -6,7 +6,7 @@
 
 using DyadInterface
 using DyadInterface: AbstractSteadyStateAnalysisSpec, SteadyStateAnalysisSpec
-@component function ColdNightSizing__System(; name = nothing, var"alg"=NonlinearSolveAlg.Auto(), var"abstol"=1e-8, var"reltol"=1e-8, var"automatic_discontinuity_detection"=false, var"respecialize"=false, var"specialization"=SpecializationLevel.Despecialize(), __overrides = Dict{String, Any}())
+@component function ColdNightSizing__System(; name = nothing, var"alg"=NonlinearSolveAlg.Auto(), var"abstol"=1e-8, var"reltol"=1e-8, var"automatic_discontinuity_detection"=false, var"respecialize"=false, var"specialization"=SpecializationLevel.Despecialize(), var"maxiters"=0, var"inline_linear_sccs"=true, __overrides = Dict{String, Any}())
   isnothing(name) && throw(ArgumentError("""
     The `name` keyword must be provided. Please consider using the `@named` macro,
     like so:
@@ -31,6 +31,8 @@ using DyadInterface: AbstractSteadyStateAnalysisSpec, SteadyStateAnalysisSpec
   haskey(__overrides, "automatic_discontinuity_detection") && (automatic_discontinuity_detection = pop!(__overrides, "automatic_discontinuity_detection"))
   haskey(__overrides, "respecialize") && (respecialize = pop!(__overrides, "respecialize"))
   haskey(__overrides, "specialization") && (specialization = pop!(__overrides, "specialization"))
+  haskey(__overrides, "maxiters") && (maxiters = pop!(__overrides, "maxiters"))
+  haskey(__overrides, "inline_linear_sccs") && (inline_linear_sccs = pop!(__overrides, "inline_linear_sccs"))
 
   ### Structural Parameters (functions)
 
@@ -46,23 +48,29 @@ using DyadInterface: AbstractSteadyStateAnalysisSpec, SteadyStateAnalysisSpec
 
   ### Symbolic Parameters
   __local__alg = alg
-  append!(__params, @parameters (alg::NonlinearSolveAlg.Type))
+  append!(__params, @parameters (alg::NonlinearSolveAlg.Type), [description = "Nonlinear solver used to find the steady state."])
   __dyad_seed_parameter!(__initial_conditions, __bindings, alg, __local__alg)
   __local__abstol = abstol
-  append!(__params, @parameters (abstol::Float64))
+  append!(__params, @parameters (abstol::Float64), [description = "Absolute tolerance of the nonlinear solve."])
   __dyad_seed_parameter!(__initial_conditions, __bindings, abstol, __local__abstol)
   __local__reltol = reltol
-  append!(__params, @parameters (reltol::Float64))
+  append!(__params, @parameters (reltol::Float64), [description = "Relative tolerance of the nonlinear solve."])
   __dyad_seed_parameter!(__initial_conditions, __bindings, reltol, __local__reltol)
   __local__automatic_discontinuity_detection = automatic_discontinuity_detection
-  append!(__params, @parameters (automatic_discontinuity_detection::Bool))
+  append!(__params, @parameters (automatic_discontinuity_detection::Bool), [description = "Turn the conditions in `if` expressions into discrete variables during compilation, as for a transient analysis."])
   __dyad_seed_parameter!(__initial_conditions, __bindings, automatic_discontinuity_detection, __local__automatic_discontinuity_detection)
   __local__respecialize = respecialize
-  append!(__params, @parameters (respecialize::Bool))
+  append!(__params, @parameters (respecialize::Bool), [description = "Give the model's non-numeric parameters, such as functions or lookup tables, the concrete type of their default values, so the generated code specializes on them. Their values can then only be changed to values of the same type."])
   __dyad_seed_parameter!(__initial_conditions, __bindings, respecialize, __local__respecialize)
   __local__specialization = specialization
-  append!(__params, @parameters (specialization::SpecializationLevel.Type))
+  append!(__params, @parameters (specialization::SpecializationLevel.Type), [description = "How much the generated problem specializes on the model, trading compilation time against run time."])
   __dyad_seed_parameter!(__initial_conditions, __bindings, specialization, __local__specialization)
+  __local__maxiters = maxiters
+  append!(__params, @parameters (maxiters::Int), [description = "Maximum number of nonlinear solver iterations, or of ODE steps with `DynamicSS`. The default, `0`, keeps the solver's own limit (1000 iterations for each method of a polyalgorithm, 1000000 steps with `DynamicSS`) and is the right choice for most models."])
+  __dyad_seed_parameter!(__initial_conditions, __bindings, maxiters, __local__maxiters)
+  __local__inline_linear_sccs = inline_linear_sccs
+  append!(__params, @parameters (inline_linear_sccs::Bool), [description = "Solve the model's linear algebraic loops inline during compilation. Turn this off if compilation fails because the equations have a cycle."])
+  __dyad_seed_parameter!(__initial_conditions, __bindings, inline_linear_sccs, __local__inline_linear_sccs)
 
   ### Final Parameters (assignments)
 
@@ -77,8 +85,8 @@ using DyadInterface: AbstractSteadyStateAnalysisSpec, SteadyStateAnalysisSpec
 
   ### Components
   # Subcomponent model of type DynamicSteadyState.TestColdNightSizing
-  model_overrides = __pop_subcomponent_overrides!(__overrides, "model")
-  push!(__systems, @named model = DynamicSteadyState.TestColdNightSizing(; __overrides = model_overrides))
+  __sub_model_overrides = __pop_subcomponent_overrides!(__overrides, "model")
+  push!(__systems, @named model = DynamicSteadyState.TestColdNightSizing(; __overrides = __sub_model_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))
@@ -100,14 +108,24 @@ export ColdNightSizing__System
 @kwdef struct ColdNightSizing__Spec <: AbstractSteadyStateAnalysisSpec
   name::Symbol = :ColdNightSizing
   __overrides::Dict{SymbolicT, SymbolicT} = Dict{SymbolicT, SymbolicT}()
+  # Nonlinear solver used to find the steady state.
   var"alg"::NonlinearSolveAlg.Type = NonlinearSolveAlg.Auto()
+  # Absolute tolerance of the nonlinear solve.
   var"abstol"::Float64 = 1e-8
+  # Relative tolerance of the nonlinear solve.
   var"reltol"::Float64 = 1e-8
+  # Turn the conditions in `if` expressions into discrete variables during compilation, as for a transient analysis.
   var"automatic_discontinuity_detection"::Bool = false
+  # Give the model's non-numeric parameters, such as functions or lookup tables, the concrete type of their default values, so the generated code specializes on them. Their values can then only be changed to values of the same type.
   var"respecialize"::Bool = false
+  # How much the generated problem specializes on the model, trading compilation time against run time.
   var"specialization"::SpecializationLevel.Type = SpecializationLevel.Despecialize()
+  # Maximum number of nonlinear solver iterations, or of ODE steps with `DynamicSS`. The default, `0`, keeps the solver's own limit (1000 iterations for each method of a polyalgorithm, 1000000 steps with `DynamicSS`) and is the right choice for most models.
+  var"maxiters"::Int = 0
+  # Solve the model's linear algebraic loops inline during compilation. Turn this off if compilation fails because the equations have a cycle.
+  var"inline_linear_sccs"::Bool = true
   var"model"::Union{Nothing, System} = DynamicSteadyState.TestColdNightSizing(; name=:TestColdNightSizing)
-  __system::System = ColdNightSizing__System(; name, var"alg"=var"alg", var"abstol"=var"abstol", var"reltol"=var"reltol", var"automatic_discontinuity_detection"=var"automatic_discontinuity_detection", var"respecialize"=var"respecialize", var"specialization"=var"specialization")
+  __system::System = ColdNightSizing__System(; name, var"alg"=var"alg", var"abstol"=var"abstol", var"reltol"=var"reltol", var"automatic_discontinuity_detection"=var"automatic_discontinuity_detection", var"respecialize"=var"respecialize", var"specialization"=var"specialization", var"maxiters"=var"maxiters", var"inline_linear_sccs"=var"inline_linear_sccs")
 end
 
 function __dyad_base_analysis_spec(spec::ColdNightSizing__Spec)
@@ -116,7 +134,7 @@ function __dyad_base_analysis_spec(spec::ColdNightSizing__Spec)
   
   merge!(overrides, spec.__overrides)
   SteadyStateAnalysisSpec(;
-    name=spec.name, overrides, __system=spec.__system, var"alg"=spec.var"alg", var"abstol"=spec.var"abstol", var"reltol"=spec.var"reltol", var"automatic_discontinuity_detection"=spec.var"automatic_discontinuity_detection", var"respecialize"=spec.var"respecialize", var"specialization"=spec.var"specialization", var"model"=spec.var"model"
+    name=spec.name, overrides, __system=spec.__system, var"alg"=spec.var"alg", var"abstol"=spec.var"abstol", var"reltol"=spec.var"reltol", var"automatic_discontinuity_detection"=spec.var"automatic_discontinuity_detection", var"respecialize"=spec.var"respecialize", var"specialization"=spec.var"specialization", var"maxiters"=spec.var"maxiters", var"inline_linear_sccs"=spec.var"inline_linear_sccs", var"model"=spec.var"model"
   )
 end
 

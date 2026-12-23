@@ -208,23 +208,23 @@ AirData and VehicleOutputs.
 
   ### Components
   # Subcomponent body of type HL20Demo.RigidBody6DOF
-  body_overrides = __pop_subcomponent_overrides!(__overrides, "body")
-  push!(__systems, @named body = HL20Demo.RigidBody6DOF(; mass=mass, g=g, p1_0=p1_0, p2_0=p2_0, p3_0=p3_0, v1_0=v1_0, v2_0=v2_0, v3_0=v3_0, q0_0=q0_0, q1_0=q1_0, q2_0=q2_0, q3_0=q3_0, w1_0=w1_0, w2_0=w2_0, w3_0=w3_0, __overrides = body_overrides))
+  __sub_body_overrides = __pop_subcomponent_overrides!(__overrides, "body")
+  push!(__systems, @named body = HL20Demo.RigidBody6DOF(; mass=mass, g=g, p1_0=p1_0, p2_0=p2_0, p3_0=p3_0, v1_0=v1_0, v2_0=v2_0, v3_0=v3_0, q0_0=q0_0, q1_0=q1_0, q2_0=q2_0, q3_0=q3_0, w1_0=w1_0, w2_0=w2_0, w3_0=w3_0, __overrides = __sub_body_overrides))
   # Subcomponent airdata of type HL20Demo.AirData
-  airdata_overrides = __pop_subcomponent_overrides!(__overrides, "airdata")
-  push!(__systems, @named airdata = HL20Demo.AirData(; ft_per_m=ft_per_m, BSPAN=BSPAN, rho_sl=rho_sl, knots_per_fps=knots_per_fps, __overrides = airdata_overrides))
+  __sub_airdata_overrides = __pop_subcomponent_overrides!(__overrides, "airdata")
+  push!(__systems, @named airdata = HL20Demo.AirData(; ft_per_m=ft_per_m, BSPAN=BSPAN, rho_sl=rho_sl, knots_per_fps=knots_per_fps, __overrides = __sub_airdata_overrides))
   # Subcomponent flight of type HL20Demo.FlightState
-  flight_overrides = __pop_subcomponent_overrides!(__overrides, "flight")
-  push!(__systems, @named flight = HL20Demo.FlightState(; __overrides = flight_overrides))
+  __sub_flight_overrides = __pop_subcomponent_overrides!(__overrides, "flight")
+  push!(__systems, @named flight = HL20Demo.FlightState(; __overrides = __sub_flight_overrides))
   # Subcomponent aero of type HL20Demo.shared.HL20Aero
-  aero_overrides = __pop_subcomponent_overrides!(__overrides, "aero")
-  push!(__systems, @named aero = HL20Demo.shared.HL20Aero(; __overrides = aero_overrides))
+  __sub_aero_overrides = __pop_subcomponent_overrides!(__overrides, "aero")
+  push!(__systems, @named aero = HL20Demo.shared.HL20Aero(; __overrides = __sub_aero_overrides))
   # Subcomponent forces of type HL20Demo.AeroForceBuilder
-  forces_overrides = __pop_subcomponent_overrides!(__overrides, "forces")
-  push!(__systems, @named forces = HL20Demo.AeroForceBuilder(; __overrides = forces_overrides))
+  __sub_forces_overrides = __pop_subcomponent_overrides!(__overrides, "forces")
+  push!(__systems, @named forces = HL20Demo.AeroForceBuilder(; __overrides = __sub_forces_overrides))
   # Subcomponent vout of type HL20Demo.VehicleOutputs
-  vout_overrides = __pop_subcomponent_overrides!(__overrides, "vout")
-  push!(__systems, @named vout = HL20Demo.VehicleOutputs(; mass=mass, g=g, __overrides = vout_overrides))
+  __sub_vout_overrides = __pop_subcomponent_overrides!(__overrides, "vout")
+  push!(__systems, @named vout = HL20Demo.VehicleOutputs(; mass=mass, g=g, __overrides = __sub_vout_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

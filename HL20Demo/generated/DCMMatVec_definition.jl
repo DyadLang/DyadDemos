@@ -90,41 +90,41 @@ the vector u enters on the bottom edge and y exits on the right.
 
   ### Components
   # Subcomponent p11 of type BlockComponents.Math.Product
-  p11_overrides = __pop_subcomponent_overrides!(__overrides, "p11")
-  push!(__systems, @named p11 = BlockComponents.Math.Product(; __overrides = p11_overrides))
+  __sub_p11_overrides = __pop_subcomponent_overrides!(__overrides, "p11")
+  push!(__systems, @named p11 = BlockComponents.Math.Product(; __overrides = __sub_p11_overrides))
   # Subcomponent p12 of type BlockComponents.Math.Product
-  p12_overrides = __pop_subcomponent_overrides!(__overrides, "p12")
-  push!(__systems, @named p12 = BlockComponents.Math.Product(; __overrides = p12_overrides))
+  __sub_p12_overrides = __pop_subcomponent_overrides!(__overrides, "p12")
+  push!(__systems, @named p12 = BlockComponents.Math.Product(; __overrides = __sub_p12_overrides))
   # Subcomponent p13 of type BlockComponents.Math.Product
-  p13_overrides = __pop_subcomponent_overrides!(__overrides, "p13")
-  push!(__systems, @named p13 = BlockComponents.Math.Product(; __overrides = p13_overrides))
+  __sub_p13_overrides = __pop_subcomponent_overrides!(__overrides, "p13")
+  push!(__systems, @named p13 = BlockComponents.Math.Product(; __overrides = __sub_p13_overrides))
   # Subcomponent s1 of type BlockComponents.Math.Add3
-  s1_overrides = __pop_subcomponent_overrides!(__overrides, "s1")
-  push!(__systems, @named s1 = BlockComponents.Math.Add3(; __overrides = s1_overrides))
+  __sub_s1_overrides = __pop_subcomponent_overrides!(__overrides, "s1")
+  push!(__systems, @named s1 = BlockComponents.Math.Add3(; __overrides = __sub_s1_overrides))
   # Subcomponent p21 of type BlockComponents.Math.Product
-  p21_overrides = __pop_subcomponent_overrides!(__overrides, "p21")
-  push!(__systems, @named p21 = BlockComponents.Math.Product(; __overrides = p21_overrides))
+  __sub_p21_overrides = __pop_subcomponent_overrides!(__overrides, "p21")
+  push!(__systems, @named p21 = BlockComponents.Math.Product(; __overrides = __sub_p21_overrides))
   # Subcomponent p22 of type BlockComponents.Math.Product
-  p22_overrides = __pop_subcomponent_overrides!(__overrides, "p22")
-  push!(__systems, @named p22 = BlockComponents.Math.Product(; __overrides = p22_overrides))
+  __sub_p22_overrides = __pop_subcomponent_overrides!(__overrides, "p22")
+  push!(__systems, @named p22 = BlockComponents.Math.Product(; __overrides = __sub_p22_overrides))
   # Subcomponent p23 of type BlockComponents.Math.Product
-  p23_overrides = __pop_subcomponent_overrides!(__overrides, "p23")
-  push!(__systems, @named p23 = BlockComponents.Math.Product(; __overrides = p23_overrides))
+  __sub_p23_overrides = __pop_subcomponent_overrides!(__overrides, "p23")
+  push!(__systems, @named p23 = BlockComponents.Math.Product(; __overrides = __sub_p23_overrides))
   # Subcomponent s2 of type BlockComponents.Math.Add3
-  s2_overrides = __pop_subcomponent_overrides!(__overrides, "s2")
-  push!(__systems, @named s2 = BlockComponents.Math.Add3(; __overrides = s2_overrides))
+  __sub_s2_overrides = __pop_subcomponent_overrides!(__overrides, "s2")
+  push!(__systems, @named s2 = BlockComponents.Math.Add3(; __overrides = __sub_s2_overrides))
   # Subcomponent p31 of type BlockComponents.Math.Product
-  p31_overrides = __pop_subcomponent_overrides!(__overrides, "p31")
-  push!(__systems, @named p31 = BlockComponents.Math.Product(; __overrides = p31_overrides))
+  __sub_p31_overrides = __pop_subcomponent_overrides!(__overrides, "p31")
+  push!(__systems, @named p31 = BlockComponents.Math.Product(; __overrides = __sub_p31_overrides))
   # Subcomponent p32 of type BlockComponents.Math.Product
-  p32_overrides = __pop_subcomponent_overrides!(__overrides, "p32")
-  push!(__systems, @named p32 = BlockComponents.Math.Product(; __overrides = p32_overrides))
+  __sub_p32_overrides = __pop_subcomponent_overrides!(__overrides, "p32")
+  push!(__systems, @named p32 = BlockComponents.Math.Product(; __overrides = __sub_p32_overrides))
   # Subcomponent p33 of type BlockComponents.Math.Product
-  p33_overrides = __pop_subcomponent_overrides!(__overrides, "p33")
-  push!(__systems, @named p33 = BlockComponents.Math.Product(; __overrides = p33_overrides))
+  __sub_p33_overrides = __pop_subcomponent_overrides!(__overrides, "p33")
+  push!(__systems, @named p33 = BlockComponents.Math.Product(; __overrides = __sub_p33_overrides))
   # Subcomponent s3 of type BlockComponents.Math.Add3
-  s3_overrides = __pop_subcomponent_overrides!(__overrides, "s3")
-  push!(__systems, @named s3 = BlockComponents.Math.Add3(; __overrides = s3_overrides))
+  __sub_s3_overrides = __pop_subcomponent_overrides!(__overrides, "s3")
+  push!(__systems, @named s3 = BlockComponents.Math.Add3(; __overrides = __sub_s3_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

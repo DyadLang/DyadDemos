@@ -7,6 +7,7 @@
 @doc Markdown.doc"""
    SVDThermalNetworkROM(; name, C1, C2, C3, C4, G12, G23, G34, Gc, __overrides)
 
+
 4-zone thermal network ROM discovered via SVD mode clustering.
 
 Zone assignments (data-driven, energy-weighted k-means on SVD mode shapes):

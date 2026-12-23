@@ -100,65 +100,65 @@ quaternion q = [q0, q1, q2, q3]. Every operation is a wired block.
 
   ### Components
   # Subcomponent q1w1 of type BlockComponents.Math.Product
-  q1w1_overrides = __pop_subcomponent_overrides!(__overrides, "q1w1")
-  push!(__systems, @named q1w1 = BlockComponents.Math.Product(; __overrides = q1w1_overrides))
+  __sub_q1w1_overrides = __pop_subcomponent_overrides!(__overrides, "q1w1")
+  push!(__systems, @named q1w1 = BlockComponents.Math.Product(; __overrides = __sub_q1w1_overrides))
   # Subcomponent q2w2 of type BlockComponents.Math.Product
-  q2w2_overrides = __pop_subcomponent_overrides!(__overrides, "q2w2")
-  push!(__systems, @named q2w2 = BlockComponents.Math.Product(; __overrides = q2w2_overrides))
+  __sub_q2w2_overrides = __pop_subcomponent_overrides!(__overrides, "q2w2")
+  push!(__systems, @named q2w2 = BlockComponents.Math.Product(; __overrides = __sub_q2w2_overrides))
   # Subcomponent q3w3 of type BlockComponents.Math.Product
-  q3w3_overrides = __pop_subcomponent_overrides!(__overrides, "q3w3")
-  push!(__systems, @named q3w3 = BlockComponents.Math.Product(; __overrides = q3w3_overrides))
+  __sub_q3w3_overrides = __pop_subcomponent_overrides!(__overrides, "q3w3")
+  push!(__systems, @named q3w3 = BlockComponents.Math.Product(; __overrides = __sub_q3w3_overrides))
   # Subcomponent dq0 of type BlockComponents.Math.Add3
-  dq0_overrides = __pop_subcomponent_overrides!(__overrides, "dq0")
-  push!(__systems, @named dq0 = BlockComponents.Math.Add3(; k1=-0.5, k2=-0.5, k3=-0.5, __overrides = dq0_overrides))
+  __sub_dq0_overrides = __pop_subcomponent_overrides!(__overrides, "dq0")
+  push!(__systems, @named dq0 = BlockComponents.Math.Add3(; k1=-0.5, k2=-0.5, k3=-0.5, __overrides = __sub_dq0_overrides))
   # Subcomponent int_q0 of type BlockComponents.Continuous.Integrator
-  int_q0_overrides = __pop_subcomponent_overrides!(__overrides, "int_q0")
-  push!(__systems, @named int_q0 = BlockComponents.Continuous.Integrator(; x0=q0_0, __overrides = int_q0_overrides))
+  __sub_int_q0_overrides = __pop_subcomponent_overrides!(__overrides, "int_q0")
+  push!(__systems, @named int_q0 = BlockComponents.Continuous.Integrator(; x0=q0_0, __overrides = __sub_int_q0_overrides))
   # Subcomponent q0w1 of type BlockComponents.Math.Product
-  q0w1_overrides = __pop_subcomponent_overrides!(__overrides, "q0w1")
-  push!(__systems, @named q0w1 = BlockComponents.Math.Product(; __overrides = q0w1_overrides))
+  __sub_q0w1_overrides = __pop_subcomponent_overrides!(__overrides, "q0w1")
+  push!(__systems, @named q0w1 = BlockComponents.Math.Product(; __overrides = __sub_q0w1_overrides))
   # Subcomponent q2w3 of type BlockComponents.Math.Product
-  q2w3_overrides = __pop_subcomponent_overrides!(__overrides, "q2w3")
-  push!(__systems, @named q2w3 = BlockComponents.Math.Product(; __overrides = q2w3_overrides))
+  __sub_q2w3_overrides = __pop_subcomponent_overrides!(__overrides, "q2w3")
+  push!(__systems, @named q2w3 = BlockComponents.Math.Product(; __overrides = __sub_q2w3_overrides))
   # Subcomponent q3w2 of type BlockComponents.Math.Product
-  q3w2_overrides = __pop_subcomponent_overrides!(__overrides, "q3w2")
-  push!(__systems, @named q3w2 = BlockComponents.Math.Product(; __overrides = q3w2_overrides))
+  __sub_q3w2_overrides = __pop_subcomponent_overrides!(__overrides, "q3w2")
+  push!(__systems, @named q3w2 = BlockComponents.Math.Product(; __overrides = __sub_q3w2_overrides))
   # Subcomponent dq1 of type BlockComponents.Math.Add3
-  dq1_overrides = __pop_subcomponent_overrides!(__overrides, "dq1")
-  push!(__systems, @named dq1 = BlockComponents.Math.Add3(; k1=0.5, k2=0.5, k3=-0.5, __overrides = dq1_overrides))
+  __sub_dq1_overrides = __pop_subcomponent_overrides!(__overrides, "dq1")
+  push!(__systems, @named dq1 = BlockComponents.Math.Add3(; k1=0.5, k2=0.5, k3=-0.5, __overrides = __sub_dq1_overrides))
   # Subcomponent int_q1 of type BlockComponents.Continuous.Integrator
-  int_q1_overrides = __pop_subcomponent_overrides!(__overrides, "int_q1")
-  push!(__systems, @named int_q1 = BlockComponents.Continuous.Integrator(; x0=q1_0, __overrides = int_q1_overrides))
+  __sub_int_q1_overrides = __pop_subcomponent_overrides!(__overrides, "int_q1")
+  push!(__systems, @named int_q1 = BlockComponents.Continuous.Integrator(; x0=q1_0, __overrides = __sub_int_q1_overrides))
   # Subcomponent q0w2 of type BlockComponents.Math.Product
-  q0w2_overrides = __pop_subcomponent_overrides!(__overrides, "q0w2")
-  push!(__systems, @named q0w2 = BlockComponents.Math.Product(; __overrides = q0w2_overrides))
+  __sub_q0w2_overrides = __pop_subcomponent_overrides!(__overrides, "q0w2")
+  push!(__systems, @named q0w2 = BlockComponents.Math.Product(; __overrides = __sub_q0w2_overrides))
   # Subcomponent q1w3 of type BlockComponents.Math.Product
-  q1w3_overrides = __pop_subcomponent_overrides!(__overrides, "q1w3")
-  push!(__systems, @named q1w3 = BlockComponents.Math.Product(; __overrides = q1w3_overrides))
+  __sub_q1w3_overrides = __pop_subcomponent_overrides!(__overrides, "q1w3")
+  push!(__systems, @named q1w3 = BlockComponents.Math.Product(; __overrides = __sub_q1w3_overrides))
   # Subcomponent q3w1 of type BlockComponents.Math.Product
-  q3w1_overrides = __pop_subcomponent_overrides!(__overrides, "q3w1")
-  push!(__systems, @named q3w1 = BlockComponents.Math.Product(; __overrides = q3w1_overrides))
+  __sub_q3w1_overrides = __pop_subcomponent_overrides!(__overrides, "q3w1")
+  push!(__systems, @named q3w1 = BlockComponents.Math.Product(; __overrides = __sub_q3w1_overrides))
   # Subcomponent dq2 of type BlockComponents.Math.Add3
-  dq2_overrides = __pop_subcomponent_overrides!(__overrides, "dq2")
-  push!(__systems, @named dq2 = BlockComponents.Math.Add3(; k1=0.5, k2=-0.5, k3=0.5, __overrides = dq2_overrides))
+  __sub_dq2_overrides = __pop_subcomponent_overrides!(__overrides, "dq2")
+  push!(__systems, @named dq2 = BlockComponents.Math.Add3(; k1=0.5, k2=-0.5, k3=0.5, __overrides = __sub_dq2_overrides))
   # Subcomponent int_q2 of type BlockComponents.Continuous.Integrator
-  int_q2_overrides = __pop_subcomponent_overrides!(__overrides, "int_q2")
-  push!(__systems, @named int_q2 = BlockComponents.Continuous.Integrator(; x0=q2_0, __overrides = int_q2_overrides))
+  __sub_int_q2_overrides = __pop_subcomponent_overrides!(__overrides, "int_q2")
+  push!(__systems, @named int_q2 = BlockComponents.Continuous.Integrator(; x0=q2_0, __overrides = __sub_int_q2_overrides))
   # Subcomponent q0w3 of type BlockComponents.Math.Product
-  q0w3_overrides = __pop_subcomponent_overrides!(__overrides, "q0w3")
-  push!(__systems, @named q0w3 = BlockComponents.Math.Product(; __overrides = q0w3_overrides))
+  __sub_q0w3_overrides = __pop_subcomponent_overrides!(__overrides, "q0w3")
+  push!(__systems, @named q0w3 = BlockComponents.Math.Product(; __overrides = __sub_q0w3_overrides))
   # Subcomponent q1w2 of type BlockComponents.Math.Product
-  q1w2_overrides = __pop_subcomponent_overrides!(__overrides, "q1w2")
-  push!(__systems, @named q1w2 = BlockComponents.Math.Product(; __overrides = q1w2_overrides))
+  __sub_q1w2_overrides = __pop_subcomponent_overrides!(__overrides, "q1w2")
+  push!(__systems, @named q1w2 = BlockComponents.Math.Product(; __overrides = __sub_q1w2_overrides))
   # Subcomponent q2w1 of type BlockComponents.Math.Product
-  q2w1_overrides = __pop_subcomponent_overrides!(__overrides, "q2w1")
-  push!(__systems, @named q2w1 = BlockComponents.Math.Product(; __overrides = q2w1_overrides))
+  __sub_q2w1_overrides = __pop_subcomponent_overrides!(__overrides, "q2w1")
+  push!(__systems, @named q2w1 = BlockComponents.Math.Product(; __overrides = __sub_q2w1_overrides))
   # Subcomponent dq3 of type BlockComponents.Math.Add3
-  dq3_overrides = __pop_subcomponent_overrides!(__overrides, "dq3")
-  push!(__systems, @named dq3 = BlockComponents.Math.Add3(; k1=0.5, k2=0.5, k3=-0.5, __overrides = dq3_overrides))
+  __sub_dq3_overrides = __pop_subcomponent_overrides!(__overrides, "dq3")
+  push!(__systems, @named dq3 = BlockComponents.Math.Add3(; k1=0.5, k2=0.5, k3=-0.5, __overrides = __sub_dq3_overrides))
   # Subcomponent int_q3 of type BlockComponents.Continuous.Integrator
-  int_q3_overrides = __pop_subcomponent_overrides!(__overrides, "int_q3")
-  push!(__systems, @named int_q3 = BlockComponents.Continuous.Integrator(; x0=q3_0, __overrides = int_q3_overrides))
+  __sub_int_q3_overrides = __pop_subcomponent_overrides!(__overrides, "int_q3")
+  push!(__systems, @named int_q3 = BlockComponents.Continuous.Integrator(; x0=q3_0, __overrides = __sub_int_q3_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

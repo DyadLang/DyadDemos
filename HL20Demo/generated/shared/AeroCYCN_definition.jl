@@ -142,11 +142,11 @@ so the shared input fanout is only two pins deep.
 
   ### Components
   # Subcomponent cy of type HL20Demo.shared.HL20CY
-  cy_overrides = __pop_subcomponent_overrides!(__overrides, "cy")
-  push!(__systems, @named cy = HL20Demo.shared.HL20CY(; DLG=DLG, __overrides = cy_overrides))
+  __sub_cy_overrides = __pop_subcomponent_overrides!(__overrides, "cy")
+  push!(__systems, @named cy = HL20Demo.shared.HL20CY(; DLG=DLG, __overrides = __sub_cy_overrides))
   # Subcomponent cn of type HL20Demo.shared.HL20CN
-  cn_overrides = __pop_subcomponent_overrides!(__overrides, "cn")
-  push!(__systems, @named cn = HL20Demo.shared.HL20CN(; DLG=DLG, CNP0=CNP0, CNP1=CNP1, CNP2=CNP2, CNP3=CNP3, CNR0=CNR0, CNR1=CNR1, CNR2=CNR2, CNR3=CNR3, __overrides = cn_overrides))
+  __sub_cn_overrides = __pop_subcomponent_overrides!(__overrides, "cn")
+  push!(__systems, @named cn = HL20Demo.shared.HL20CN(; DLG=DLG, CNP0=CNP0, CNP1=CNP1, CNP2=CNP2, CNP3=CNP3, CNR0=CNR0, CNR1=CNR1, CNR2=CNR2, CNR3=CNR3, __overrides = __sub_cn_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

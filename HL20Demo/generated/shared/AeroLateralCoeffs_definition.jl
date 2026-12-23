@@ -185,11 +185,11 @@ pb, rb and the span damping factor b/(2V).
 
   ### Components
   # Subcomponent pair of type HL20Demo.shared.AeroCYCN
-  pair_overrides = __pop_subcomponent_overrides!(__overrides, "pair")
-  push!(__systems, @named pair = HL20Demo.shared.AeroCYCN(; DLG=DLG, CNP0=CNP0, CNP1=CNP1, CNP2=CNP2, CNP3=CNP3, CNR0=CNR0, CNR1=CNR1, CNR2=CNR2, CNR3=CNR3, __overrides = pair_overrides))
+  __sub_pair_overrides = __pop_subcomponent_overrides!(__overrides, "pair")
+  push!(__systems, @named pair = HL20Demo.shared.AeroCYCN(; DLG=DLG, CNP0=CNP0, CNP1=CNP1, CNP2=CNP2, CNP3=CNP3, CNR0=CNR0, CNR1=CNR1, CNR2=CNR2, CNR3=CNR3, __overrides = __sub_pair_overrides))
   # Subcomponent cr of type HL20Demo.shared.HL20CR
-  cr_overrides = __pop_subcomponent_overrides!(__overrides, "cr")
-  push!(__systems, @named cr = HL20Demo.shared.HL20CR(; DLG=DLG, CLP0=CLP0, CLP1=CLP1, CLP2=CLP2, CLP3=CLP3, CLR0=CLR0, CLR1=CLR1, CLR2=CLR2, CLR3=CLR3, __overrides = cr_overrides))
+  __sub_cr_overrides = __pop_subcomponent_overrides!(__overrides, "cr")
+  push!(__systems, @named cr = HL20Demo.shared.HL20CR(; DLG=DLG, CLP0=CLP0, CLP1=CLP1, CLP2=CLP2, CLP3=CLP3, CLR0=CLR0, CLR1=CLR1, CLR2=CLR2, CLR3=CLR3, __overrides = __sub_cr_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

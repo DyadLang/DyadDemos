@@ -66,53 +66,53 @@ R^T and would have produced (0,-1,0) and (+1,0,0).
 
   ### Components
   # Subcomponent rot_a of type HL20Demo.QuatToInertial
-  rot_a_overrides = __pop_subcomponent_overrides!(__overrides, "rot_a")
-  push!(__systems, @named rot_a = HL20Demo.QuatToInertial(; __overrides = rot_a_overrides))
+  __sub_rot_a_overrides = __pop_subcomponent_overrides!(__overrides, "rot_a")
+  push!(__systems, @named rot_a = HL20Demo.QuatToInertial(; __overrides = __sub_rot_a_overrides))
   # Subcomponent rot_b of type HL20Demo.QuatToInertial
-  rot_b_overrides = __pop_subcomponent_overrides!(__overrides, "rot_b")
-  push!(__systems, @named rot_b = HL20Demo.QuatToInertial(; __overrides = rot_b_overrides))
+  __sub_rot_b_overrides = __pop_subcomponent_overrides!(__overrides, "rot_b")
+  push!(__systems, @named rot_b = HL20Demo.QuatToInertial(; __overrides = __sub_rot_b_overrides))
   # Subcomponent a_qw of type BlockComponents.Sources.Constant
-  a_qw_overrides = __pop_subcomponent_overrides!(__overrides, "a_qw")
-  push!(__systems, @named a_qw = BlockComponents.Sources.Constant(; k=0.7071067811865476, __overrides = a_qw_overrides))
+  __sub_a_qw_overrides = __pop_subcomponent_overrides!(__overrides, "a_qw")
+  push!(__systems, @named a_qw = BlockComponents.Sources.Constant(; k=0.7071067811865476, __overrides = __sub_a_qw_overrides))
   # Subcomponent a_qx of type BlockComponents.Sources.Constant
-  a_qx_overrides = __pop_subcomponent_overrides!(__overrides, "a_qx")
-  push!(__systems, @named a_qx = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = a_qx_overrides))
+  __sub_a_qx_overrides = __pop_subcomponent_overrides!(__overrides, "a_qx")
+  push!(__systems, @named a_qx = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = __sub_a_qx_overrides))
   # Subcomponent a_qy of type BlockComponents.Sources.Constant
-  a_qy_overrides = __pop_subcomponent_overrides!(__overrides, "a_qy")
-  push!(__systems, @named a_qy = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = a_qy_overrides))
+  __sub_a_qy_overrides = __pop_subcomponent_overrides!(__overrides, "a_qy")
+  push!(__systems, @named a_qy = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = __sub_a_qy_overrides))
   # Subcomponent a_qz of type BlockComponents.Sources.Constant
-  a_qz_overrides = __pop_subcomponent_overrides!(__overrides, "a_qz")
-  push!(__systems, @named a_qz = BlockComponents.Sources.Constant(; k=0.7071067811865476, __overrides = a_qz_overrides))
+  __sub_a_qz_overrides = __pop_subcomponent_overrides!(__overrides, "a_qz")
+  push!(__systems, @named a_qz = BlockComponents.Sources.Constant(; k=0.7071067811865476, __overrides = __sub_a_qz_overrides))
   # Subcomponent a_b1 of type BlockComponents.Sources.Constant
-  a_b1_overrides = __pop_subcomponent_overrides!(__overrides, "a_b1")
-  push!(__systems, @named a_b1 = BlockComponents.Sources.Constant(; k=Float64(1.0), __overrides = a_b1_overrides))
+  __sub_a_b1_overrides = __pop_subcomponent_overrides!(__overrides, "a_b1")
+  push!(__systems, @named a_b1 = BlockComponents.Sources.Constant(; k=Float64(1.0), __overrides = __sub_a_b1_overrides))
   # Subcomponent a_b2 of type BlockComponents.Sources.Constant
-  a_b2_overrides = __pop_subcomponent_overrides!(__overrides, "a_b2")
-  push!(__systems, @named a_b2 = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = a_b2_overrides))
+  __sub_a_b2_overrides = __pop_subcomponent_overrides!(__overrides, "a_b2")
+  push!(__systems, @named a_b2 = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = __sub_a_b2_overrides))
   # Subcomponent a_b3 of type BlockComponents.Sources.Constant
-  a_b3_overrides = __pop_subcomponent_overrides!(__overrides, "a_b3")
-  push!(__systems, @named a_b3 = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = a_b3_overrides))
+  __sub_a_b3_overrides = __pop_subcomponent_overrides!(__overrides, "a_b3")
+  push!(__systems, @named a_b3 = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = __sub_a_b3_overrides))
   # Subcomponent b_qw of type BlockComponents.Sources.Constant
-  b_qw_overrides = __pop_subcomponent_overrides!(__overrides, "b_qw")
-  push!(__systems, @named b_qw = BlockComponents.Sources.Constant(; k=0.7071067811865476, __overrides = b_qw_overrides))
+  __sub_b_qw_overrides = __pop_subcomponent_overrides!(__overrides, "b_qw")
+  push!(__systems, @named b_qw = BlockComponents.Sources.Constant(; k=0.7071067811865476, __overrides = __sub_b_qw_overrides))
   # Subcomponent b_qx of type BlockComponents.Sources.Constant
-  b_qx_overrides = __pop_subcomponent_overrides!(__overrides, "b_qx")
-  push!(__systems, @named b_qx = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = b_qx_overrides))
+  __sub_b_qx_overrides = __pop_subcomponent_overrides!(__overrides, "b_qx")
+  push!(__systems, @named b_qx = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = __sub_b_qx_overrides))
   # Subcomponent b_qy of type BlockComponents.Sources.Constant
-  b_qy_overrides = __pop_subcomponent_overrides!(__overrides, "b_qy")
-  push!(__systems, @named b_qy = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = b_qy_overrides))
+  __sub_b_qy_overrides = __pop_subcomponent_overrides!(__overrides, "b_qy")
+  push!(__systems, @named b_qy = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = __sub_b_qy_overrides))
   # Subcomponent b_qz of type BlockComponents.Sources.Constant
-  b_qz_overrides = __pop_subcomponent_overrides!(__overrides, "b_qz")
-  push!(__systems, @named b_qz = BlockComponents.Sources.Constant(; k=0.7071067811865476, __overrides = b_qz_overrides))
+  __sub_b_qz_overrides = __pop_subcomponent_overrides!(__overrides, "b_qz")
+  push!(__systems, @named b_qz = BlockComponents.Sources.Constant(; k=0.7071067811865476, __overrides = __sub_b_qz_overrides))
   # Subcomponent b_b1 of type BlockComponents.Sources.Constant
-  b_b1_overrides = __pop_subcomponent_overrides!(__overrides, "b_b1")
-  push!(__systems, @named b_b1 = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = b_b1_overrides))
+  __sub_b_b1_overrides = __pop_subcomponent_overrides!(__overrides, "b_b1")
+  push!(__systems, @named b_b1 = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = __sub_b_b1_overrides))
   # Subcomponent b_b2 of type BlockComponents.Sources.Constant
-  b_b2_overrides = __pop_subcomponent_overrides!(__overrides, "b_b2")
-  push!(__systems, @named b_b2 = BlockComponents.Sources.Constant(; k=Float64(1.0), __overrides = b_b2_overrides))
+  __sub_b_b2_overrides = __pop_subcomponent_overrides!(__overrides, "b_b2")
+  push!(__systems, @named b_b2 = BlockComponents.Sources.Constant(; k=Float64(1.0), __overrides = __sub_b_b2_overrides))
   # Subcomponent b_b3 of type BlockComponents.Sources.Constant
-  b_b3_overrides = __pop_subcomponent_overrides!(__overrides, "b_b3")
-  push!(__systems, @named b_b3 = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = b_b3_overrides))
+  __sub_b_b3_overrides = __pop_subcomponent_overrides!(__overrides, "b_b3")
+  push!(__systems, @named b_b3 = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = __sub_b_b3_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

@@ -54,20 +54,20 @@ short TestFIRFilter component description
 
   ### Components
   # Subcomponent firfilter of type FIRFilterComponents.FIRFilter
-  firfilter_overrides = __pop_subcomponent_overrides!(__overrides, "firfilter")
-  push!(__systems, @named firfilter = FIRFilterComponents.FIRFilter(; __overrides = firfilter_overrides))
+  __sub_firfilter_overrides = __pop_subcomponent_overrides!(__overrides, "firfilter")
+  push!(__systems, @named firfilter = FIRFilterComponents.FIRFilter(; __overrides = __sub_firfilter_overrides))
   # Subcomponent sine of type BlockComponents.Sources.Sine
-  sine_overrides = __pop_subcomponent_overrides!(__overrides, "sine")
-  push!(__systems, @named sine = BlockComponents.Sources.Sine(; amplitude=Float64(1.0), frequency=Float64(1), __overrides = sine_overrides))
+  __sub_sine_overrides = __pop_subcomponent_overrides!(__overrides, "sine")
+  push!(__systems, @named sine = BlockComponents.Sources.Sine(; amplitude=Float64(1.0), frequency=Float64(1), __overrides = __sub_sine_overrides))
   # Subcomponent integrator of type BlockComponents.Continuous.Integrator
-  integrator_overrides = __pop_subcomponent_overrides!(__overrides, "integrator")
-  push!(__systems, @named integrator = BlockComponents.Continuous.Integrator(; __overrides = integrator_overrides))
+  __sub_integrator_overrides = __pop_subcomponent_overrides!(__overrides, "integrator")
+  push!(__systems, @named integrator = BlockComponents.Continuous.Integrator(; __overrides = __sub_integrator_overrides))
   # Subcomponent periodicclock of type DiscreteComponents.PeriodicClock
-  periodicclock_overrides = __pop_subcomponent_overrides!(__overrides, "periodicclock")
-  push!(__systems, @named periodicclock = DiscreteComponents.PeriodicClock(; dt=0.25, __symbol_overrides(periodicclock_overrides)...))
+  __sub_periodicclock_overrides = __pop_subcomponent_overrides!(__overrides, "periodicclock")
+  push!(__systems, @named periodicclock = DiscreteComponents.PeriodicClock(; dt=0.25, __symbol_overrides(__sub_periodicclock_overrides)...))
   # Subcomponent sampler of type DiscreteComponents.Sampler
-  sampler_overrides = __pop_subcomponent_overrides!(__overrides, "sampler")
-  push!(__systems, @named sampler = DiscreteComponents.Sampler(; __overrides = sampler_overrides))
+  __sub_sampler_overrides = __pop_subcomponent_overrides!(__overrides, "sampler")
+  push!(__systems, @named sampler = DiscreteComponents.Sampler(; __overrides = __sub_sampler_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

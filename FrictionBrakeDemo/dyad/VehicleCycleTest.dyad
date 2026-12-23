@@ -181,6 +181,7 @@ end
 
 # Analysis to run transient simulation
 analysis VehicleCycleAnalysis
-  extends TransientAnalysis(stop = 1000.0)
+  # Dyad 3.6 defaults to AutoImplicit(); Auto() is as accurate and 2.4x faster here.
+  extends TransientAnalysis(stop = 1000.0, alg = ODEAlg.Auto())
   model = VehicleCycleTest()
 end

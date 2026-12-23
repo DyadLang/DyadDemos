@@ -92,56 +92,56 @@ BlockComponents blocks; the DAVE-ML table lookups are HL20Table* blocks.
 
   ### Components
   # Subcomponent t0a of type HL20Demo.shared.HL20Table1D
-  t0a_overrides = __pop_subcomponent_overrides!(__overrides, "t0a")
-  push!(__systems, @named t0a = HL20Demo.shared.HL20Table1D(; group=HL20Demo.idx1d("CL0A"), __overrides = t0a_overrides))
+  __sub_t0a_overrides = __pop_subcomponent_overrides!(__overrides, "t0a")
+  push!(__systems, @named t0a = HL20Demo.shared.HL20Table1D(; group=HL20Demo.idx1d("CL0A"), __overrides = __sub_t0a_overrides))
   # Subcomponent tge of type HL20Demo.shared.HL20Table1D
-  tge_overrides = __pop_subcomponent_overrides!(__overrides, "tge")
-  push!(__systems, @named tge = HL20Demo.shared.HL20Table1D(; group=HL20Demo.idx1d("CLGE"), __overrides = tge_overrides))
+  __sub_tge_overrides = __pop_subcomponent_overrides!(__overrides, "tge")
+  push!(__systems, @named tge = HL20Demo.shared.HL20Table1D(; group=HL20Demo.idx1d("CLGE"), __overrides = __sub_tge_overrides))
   # Subcomponent dlg_const of type BlockComponents.Sources.Constant
-  dlg_const_overrides = __pop_subcomponent_overrides!(__overrides, "dlg_const")
-  push!(__systems, @named dlg_const = BlockComponents.Sources.Constant(; k=DLG, __overrides = dlg_const_overrides))
+  __sub_dlg_const_overrides = __pop_subcomponent_overrides!(__overrides, "dlg_const")
+  push!(__systems, @named dlg_const = BlockComponents.Sources.Constant(; k=DLG, __overrides = __sub_dlg_const_overrides))
   # Subcomponent tlg of type HL20Demo.shared.HL20Table1D
-  tlg_overrides = __pop_subcomponent_overrides!(__overrides, "tlg")
-  push!(__systems, @named tlg = HL20Demo.shared.HL20Table1D(; group=HL20Demo.idx1d("CLLG"), __overrides = tlg_overrides))
+  __sub_tlg_overrides = __pop_subcomponent_overrides!(__overrides, "tlg")
+  push!(__systems, @named tlg = HL20Demo.shared.HL20Table1D(; group=HL20Demo.idx1d("CLLG"), __overrides = __sub_tlg_overrides))
   # Subcomponent tbfll of type HL20Demo.shared.HL20Table2DR
-  tbfll_overrides = __pop_subcomponent_overrides!(__overrides, "tbfll")
-  push!(__systems, @named tbfll = HL20Demo.shared.HL20Table2DR(; group=HL20Demo.grp2dr("CLBFLL"), __overrides = tbfll_overrides))
+  __sub_tbfll_overrides = __pop_subcomponent_overrides!(__overrides, "tbfll")
+  push!(__systems, @named tbfll = HL20Demo.shared.HL20Table2DR(; group=HL20Demo.grp2dr("CLBFLL"), __overrides = __sub_tbfll_overrides))
   # Subcomponent tbflr of type HL20Demo.shared.HL20Table2DR
-  tbflr_overrides = __pop_subcomponent_overrides!(__overrides, "tbflr")
-  push!(__systems, @named tbflr = HL20Demo.shared.HL20Table2DR(; group=HL20Demo.grp2dr("CLBFLR"), __overrides = tbflr_overrides))
+  __sub_tbflr_overrides = __pop_subcomponent_overrides!(__overrides, "tbflr")
+  push!(__systems, @named tbflr = HL20Demo.shared.HL20Table2DR(; group=HL20Demo.grp2dr("CLBFLR"), __overrides = __sub_tbflr_overrides))
   # Subcomponent tbful of type HL20Demo.shared.HL20Table2DR
-  tbful_overrides = __pop_subcomponent_overrides!(__overrides, "tbful")
-  push!(__systems, @named tbful = HL20Demo.shared.HL20Table2DR(; group=HL20Demo.grp2dr("CLBFUL"), __overrides = tbful_overrides))
+  __sub_tbful_overrides = __pop_subcomponent_overrides!(__overrides, "tbful")
+  push!(__systems, @named tbful = HL20Demo.shared.HL20Table2DR(; group=HL20Demo.grp2dr("CLBFUL"), __overrides = __sub_tbful_overrides))
   # Subcomponent tbfur of type HL20Demo.shared.HL20Table2DR
-  tbfur_overrides = __pop_subcomponent_overrides!(__overrides, "tbfur")
-  push!(__systems, @named tbfur = HL20Demo.shared.HL20Table2DR(; group=HL20Demo.grp2dr("CLBFUR"), __overrides = tbfur_overrides))
+  __sub_tbfur_overrides = __pop_subcomponent_overrides!(__overrides, "tbfur")
+  push!(__systems, @named tbfur = HL20Demo.shared.HL20Table2DR(; group=HL20Demo.grp2dr("CLBFUR"), __overrides = __sub_tbfur_overrides))
   # Subcomponent twfl of type HL20Demo.shared.HL20Table2DR
-  twfl_overrides = __pop_subcomponent_overrides!(__overrides, "twfl")
-  push!(__systems, @named twfl = HL20Demo.shared.HL20Table2DR(; group=HL20Demo.grp2dr("CLWFL"), __overrides = twfl_overrides))
+  __sub_twfl_overrides = __pop_subcomponent_overrides!(__overrides, "twfl")
+  push!(__systems, @named twfl = HL20Demo.shared.HL20Table2DR(; group=HL20Demo.grp2dr("CLWFL"), __overrides = __sub_twfl_overrides))
   # Subcomponent twfr of type HL20Demo.shared.HL20Table2DR
-  twfr_overrides = __pop_subcomponent_overrides!(__overrides, "twfr")
-  push!(__systems, @named twfr = HL20Demo.shared.HL20Table2DR(; group=HL20Demo.grp2dr("CLWFR"), __overrides = twfr_overrides))
+  __sub_twfr_overrides = __pop_subcomponent_overrides!(__overrides, "twfr")
+  push!(__systems, @named twfr = HL20Demo.shared.HL20Table2DR(; group=HL20Demo.grp2dr("CLWFR"), __overrides = __sub_twfr_overrides))
   # Subcomponent trud of type HL20Demo.shared.HL20Table2DE
-  trud_overrides = __pop_subcomponent_overrides!(__overrides, "trud")
-  push!(__systems, @named trud = HL20Demo.shared.HL20Table2DE(; group=HL20Demo.grp2de("CLRUD"), __overrides = trud_overrides))
+  __sub_trud_overrides = __pop_subcomponent_overrides!(__overrides, "trud")
+  push!(__systems, @named trud = HL20Demo.shared.HL20Table2DE(; group=HL20Demo.grp2de("CLRUD"), __overrides = __sub_trud_overrides))
   # Subcomponent base of type BlockComponents.Math.Add3
-  base_overrides = __pop_subcomponent_overrides!(__overrides, "base")
-  push!(__systems, @named base = BlockComponents.Math.Add3(; __overrides = base_overrides))
+  __sub_base_overrides = __pop_subcomponent_overrides!(__overrides, "base")
+  push!(__systems, @named base = BlockComponents.Math.Add3(; __overrides = __sub_base_overrides))
   # Subcomponent bfl of type BlockComponents.Math.Add
-  bfl_overrides = __pop_subcomponent_overrides!(__overrides, "bfl")
-  push!(__systems, @named bfl = BlockComponents.Math.Add(; __overrides = bfl_overrides))
+  __sub_bfl_overrides = __pop_subcomponent_overrides!(__overrides, "bfl")
+  push!(__systems, @named bfl = BlockComponents.Math.Add(; __overrides = __sub_bfl_overrides))
   # Subcomponent bfu of type BlockComponents.Math.Add
-  bfu_overrides = __pop_subcomponent_overrides!(__overrides, "bfu")
-  push!(__systems, @named bfu = BlockComponents.Math.Add(; __overrides = bfu_overrides))
+  __sub_bfu_overrides = __pop_subcomponent_overrides!(__overrides, "bfu")
+  push!(__systems, @named bfu = BlockComponents.Math.Add(; __overrides = __sub_bfu_overrides))
   # Subcomponent wf of type BlockComponents.Math.Add
-  wf_overrides = __pop_subcomponent_overrides!(__overrides, "wf")
-  push!(__systems, @named wf = BlockComponents.Math.Add(; __overrides = wf_overrides))
+  __sub_wf_overrides = __pop_subcomponent_overrides!(__overrides, "wf")
+  push!(__systems, @named wf = BlockComponents.Math.Add(; __overrides = __sub_wf_overrides))
   # Subcomponent sum1 of type BlockComponents.Math.Add3
-  sum1_overrides = __pop_subcomponent_overrides!(__overrides, "sum1")
-  push!(__systems, @named sum1 = BlockComponents.Math.Add3(; __overrides = sum1_overrides))
+  __sub_sum1_overrides = __pop_subcomponent_overrides!(__overrides, "sum1")
+  push!(__systems, @named sum1 = BlockComponents.Math.Add3(; __overrides = __sub_sum1_overrides))
   # Subcomponent sum2 of type BlockComponents.Math.Add3
-  sum2_overrides = __pop_subcomponent_overrides!(__overrides, "sum2")
-  push!(__systems, @named sum2 = BlockComponents.Math.Add3(; __overrides = sum2_overrides))
+  __sub_sum2_overrides = __pop_subcomponent_overrides!(__overrides, "sum2")
+  push!(__systems, @named sum2 = BlockComponents.Math.Add3(; __overrides = __sub_sum2_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

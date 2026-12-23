@@ -55,20 +55,20 @@ trim case 0 maneuver 1): a 1-unit aft pitch-stick pulse from t=1 to t=2.
 
   ### Components
   # Subcomponent sys of type HL20Demo.HL20FullSystem
-  sys_overrides = __pop_subcomponent_overrides!(__overrides, "sys")
-  push!(__systems, @named sys = HL20Demo.HL20FullSystem(; DETRIM0=5.5, __overrides = sys_overrides))
+  __sub_sys_overrides = __pop_subcomponent_overrides!(__overrides, "sys")
+  push!(__systems, @named sys = HL20Demo.HL20FullSystem(; DETRIM0=5.5, __overrides = __sub_sys_overrides))
   # Subcomponent pulse_add of type BlockComponents.Sources.Pulse
-  pulse_add_overrides = __pop_subcomponent_overrides!(__overrides, "pulse_add")
-  push!(__systems, @named pulse_add = BlockComponents.Sources.Pulse(; amplitude=Float64(1.0), offset=Float64(0.0), start_time=Float64(1.0), duty_cycle=Float64(1.0), period=Float64(1.0), __overrides = pulse_add_overrides))
+  __sub_pulse_add_overrides = __pop_subcomponent_overrides!(__overrides, "pulse_add")
+  push!(__systems, @named pulse_add = BlockComponents.Sources.Pulse(; amplitude=Float64(1.0), offset=Float64(0.0), start_time=Float64(1.0), duty_cycle=Float64(1.0), period=Float64(1.0), __overrides = __sub_pulse_add_overrides))
   # Subcomponent c_dwpilot of type BlockComponents.Sources.Constant
-  c_dwpilot_overrides = __pop_subcomponent_overrides!(__overrides, "c_dwpilot")
-  push!(__systems, @named c_dwpilot = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = c_dwpilot_overrides))
+  __sub_c_dwpilot_overrides = __pop_subcomponent_overrides!(__overrides, "c_dwpilot")
+  push!(__systems, @named c_dwpilot = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = __sub_c_dwpilot_overrides))
   # Subcomponent c_dppilot of type BlockComponents.Sources.Constant
-  c_dppilot_overrides = __pop_subcomponent_overrides!(__overrides, "c_dppilot")
-  push!(__systems, @named c_dppilot = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = c_dppilot_overrides))
+  __sub_c_dppilot_overrides = __pop_subcomponent_overrides!(__overrides, "c_dppilot")
+  push!(__systems, @named c_dppilot = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = __sub_c_dppilot_overrides))
   # Subcomponent c_dlsbcom of type BlockComponents.Sources.Constant
-  c_dlsbcom_overrides = __pop_subcomponent_overrides!(__overrides, "c_dlsbcom")
-  push!(__systems, @named c_dlsbcom = BlockComponents.Sources.Constant(; k=20.925, __overrides = c_dlsbcom_overrides))
+  __sub_c_dlsbcom_overrides = __pop_subcomponent_overrides!(__overrides, "c_dlsbcom")
+  push!(__systems, @named c_dlsbcom = BlockComponents.Sources.Constant(; k=20.925, __overrides = __sub_c_dlsbcom_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

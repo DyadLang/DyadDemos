@@ -196,14 +196,14 @@ operation is a wired BlockComponents block.
 
   ### Components
   # Subcomponent trans of type HL20Demo.TransDynamics
-  trans_overrides = __pop_subcomponent_overrides!(__overrides, "trans")
-  push!(__systems, @named trans = HL20Demo.TransDynamics(; mass=mass, g=g, v1_0=v1_0, v2_0=v2_0, v3_0=v3_0, p1_0=p1_0, p2_0=p2_0, p3_0=p3_0, __overrides = trans_overrides))
+  __sub_trans_overrides = __pop_subcomponent_overrides!(__overrides, "trans")
+  push!(__systems, @named trans = HL20Demo.TransDynamics(; mass=mass, g=g, v1_0=v1_0, v2_0=v2_0, v3_0=v3_0, p1_0=p1_0, p2_0=p2_0, p3_0=p3_0, __overrides = __sub_trans_overrides))
   # Subcomponent rot of type HL20Demo.RotDynamics
-  rot_overrides = __pop_subcomponent_overrides!(__overrides, "rot")
-  push!(__systems, @named rot = HL20Demo.RotDynamics(; Jxx=Jxx, Jyy=Jyy, Jzz=Jzz, w1_0=w1_0, w2_0=w2_0, w3_0=w3_0, __overrides = rot_overrides))
+  __sub_rot_overrides = __pop_subcomponent_overrides!(__overrides, "rot")
+  push!(__systems, @named rot = HL20Demo.RotDynamics(; Jxx=Jxx, Jyy=Jyy, Jzz=Jzz, w1_0=w1_0, w2_0=w2_0, w3_0=w3_0, __overrides = __sub_rot_overrides))
   # Subcomponent qkin of type HL20Demo.QuatKinematics
-  qkin_overrides = __pop_subcomponent_overrides!(__overrides, "qkin")
-  push!(__systems, @named qkin = HL20Demo.QuatKinematics(; q0_0=q0_0, q1_0=q1_0, q2_0=q2_0, q3_0=q3_0, __overrides = qkin_overrides))
+  __sub_qkin_overrides = __pop_subcomponent_overrides!(__overrides, "qkin")
+  push!(__systems, @named qkin = HL20Demo.QuatKinematics(; q0_0=q0_0, q1_0=q1_0, q2_0=q2_0, q3_0=q3_0, __overrides = __sub_qkin_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

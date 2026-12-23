@@ -125,38 +125,38 @@ the stability-axis to body-axis rotation (sin/cos of alpha) producing CX, CZ.
 
   ### Components
   # Subcomponent deg2rad of type BlockComponents.Math.Gain
-  deg2rad_overrides = __pop_subcomponent_overrides!(__overrides, "deg2rad")
-  push!(__systems, @named deg2rad = BlockComponents.Math.Gain(; k=0.017453292519943295, __overrides = deg2rad_overrides))
+  __sub_deg2rad_overrides = __pop_subcomponent_overrides!(__overrides, "deg2rad")
+  push!(__systems, @named deg2rad = BlockComponents.Math.Gain(; k=0.017453292519943295, __overrides = __sub_deg2rad_overrides))
   # Subcomponent sin_a of type BlockComponents.Math.Sin
-  sin_a_overrides = __pop_subcomponent_overrides!(__overrides, "sin_a")
-  push!(__systems, @named sin_a = BlockComponents.Math.Sin(; __overrides = sin_a_overrides))
+  __sub_sin_a_overrides = __pop_subcomponent_overrides!(__overrides, "sin_a")
+  push!(__systems, @named sin_a = BlockComponents.Math.Sin(; __overrides = __sub_sin_a_overrides))
   # Subcomponent cos_a of type BlockComponents.Math.Cos
-  cos_a_overrides = __pop_subcomponent_overrides!(__overrides, "cos_a")
-  push!(__systems, @named cos_a = BlockComponents.Math.Cos(; __overrides = cos_a_overrides))
+  __sub_cos_a_overrides = __pop_subcomponent_overrides!(__overrides, "cos_a")
+  push!(__systems, @named cos_a = BlockComponents.Math.Cos(; __overrides = __sub_cos_a_overrides))
   # Subcomponent pair of type HL20Demo.shared.AeroCLCD
-  pair_overrides = __pop_subcomponent_overrides!(__overrides, "pair")
-  push!(__systems, @named pair = HL20Demo.shared.AeroCLCD(; DLG=DLG, __overrides = pair_overrides))
+  __sub_pair_overrides = __pop_subcomponent_overrides!(__overrides, "pair")
+  push!(__systems, @named pair = HL20Demo.shared.AeroCLCD(; DLG=DLG, __overrides = __sub_pair_overrides))
   # Subcomponent cm of type HL20Demo.shared.HL20CM
-  cm_overrides = __pop_subcomponent_overrides!(__overrides, "cm")
-  push!(__systems, @named cm = HL20Demo.shared.HL20CM(; DLG=DLG, Cm_bias=Cm_bias, CMQ0=CMQ0, CMQ1=CMQ1, CMQ2=CMQ2, CMQ3=CMQ3, __overrides = cm_overrides))
+  __sub_cm_overrides = __pop_subcomponent_overrides!(__overrides, "cm")
+  push!(__systems, @named cm = HL20Demo.shared.HL20CM(; DLG=DLG, Cm_bias=Cm_bias, CMQ0=CMQ0, CMQ1=CMQ1, CMQ2=CMQ2, CMQ3=CMQ3, __overrides = __sub_cm_overrides))
   # Subcomponent cl_sin of type BlockComponents.Math.Product
-  cl_sin_overrides = __pop_subcomponent_overrides!(__overrides, "cl_sin")
-  push!(__systems, @named cl_sin = BlockComponents.Math.Product(; __overrides = cl_sin_overrides))
+  __sub_cl_sin_overrides = __pop_subcomponent_overrides!(__overrides, "cl_sin")
+  push!(__systems, @named cl_sin = BlockComponents.Math.Product(; __overrides = __sub_cl_sin_overrides))
   # Subcomponent cl_cos of type BlockComponents.Math.Product
-  cl_cos_overrides = __pop_subcomponent_overrides!(__overrides, "cl_cos")
-  push!(__systems, @named cl_cos = BlockComponents.Math.Product(; __overrides = cl_cos_overrides))
+  __sub_cl_cos_overrides = __pop_subcomponent_overrides!(__overrides, "cl_cos")
+  push!(__systems, @named cl_cos = BlockComponents.Math.Product(; __overrides = __sub_cl_cos_overrides))
   # Subcomponent cd_cos of type BlockComponents.Math.Product
-  cd_cos_overrides = __pop_subcomponent_overrides!(__overrides, "cd_cos")
-  push!(__systems, @named cd_cos = BlockComponents.Math.Product(; __overrides = cd_cos_overrides))
+  __sub_cd_cos_overrides = __pop_subcomponent_overrides!(__overrides, "cd_cos")
+  push!(__systems, @named cd_cos = BlockComponents.Math.Product(; __overrides = __sub_cd_cos_overrides))
   # Subcomponent cd_sin of type BlockComponents.Math.Product
-  cd_sin_overrides = __pop_subcomponent_overrides!(__overrides, "cd_sin")
-  push!(__systems, @named cd_sin = BlockComponents.Math.Product(; __overrides = cd_sin_overrides))
+  __sub_cd_sin_overrides = __pop_subcomponent_overrides!(__overrides, "cd_sin")
+  push!(__systems, @named cd_sin = BlockComponents.Math.Product(; __overrides = __sub_cd_sin_overrides))
   # Subcomponent cx_sum of type BlockComponents.Math.Add
-  cx_sum_overrides = __pop_subcomponent_overrides!(__overrides, "cx_sum")
-  push!(__systems, @named cx_sum = BlockComponents.Math.Add(; k2=-1.0, __overrides = cx_sum_overrides))
+  __sub_cx_sum_overrides = __pop_subcomponent_overrides!(__overrides, "cx_sum")
+  push!(__systems, @named cx_sum = BlockComponents.Math.Add(; k2=-1.0, __overrides = __sub_cx_sum_overrides))
   # Subcomponent cz_sum of type BlockComponents.Math.Add
-  cz_sum_overrides = __pop_subcomponent_overrides!(__overrides, "cz_sum")
-  push!(__systems, @named cz_sum = BlockComponents.Math.Add(; k1=-1.0, k2=-1.0, __overrides = cz_sum_overrides))
+  __sub_cz_sum_overrides = __pop_subcomponent_overrides!(__overrides, "cz_sum")
+  push!(__systems, @named cz_sum = BlockComponents.Math.Add(; k1=-1.0, k2=-1.0, __overrides = __sub_cz_sum_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

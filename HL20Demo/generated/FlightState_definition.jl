@@ -103,14 +103,14 @@ wired BlockComponents block.
 
   ### Components
   # Subcomponent rot of type HL20Demo.QuatToBody
-  rot_overrides = __pop_subcomponent_overrides!(__overrides, "rot")
-  push!(__systems, @named rot = HL20Demo.QuatToBody(; __overrides = rot_overrides))
+  __sub_rot_overrides = __pop_subcomponent_overrides!(__overrides, "rot")
+  push!(__systems, @named rot = HL20Demo.QuatToBody(; __overrides = __sub_rot_overrides))
   # Subcomponent aero of type HL20Demo.AeroAngles
-  aero_overrides = __pop_subcomponent_overrides!(__overrides, "aero")
-  push!(__systems, @named aero = HL20Demo.AeroAngles(; __overrides = aero_overrides))
+  __sub_aero_overrides = __pop_subcomponent_overrides!(__overrides, "aero")
+  push!(__systems, @named aero = HL20Demo.AeroAngles(; __overrides = __sub_aero_overrides))
   # Subcomponent euler of type HL20Demo.EulerAngles
-  euler_overrides = __pop_subcomponent_overrides!(__overrides, "euler")
-  push!(__systems, @named euler = HL20Demo.EulerAngles(; __overrides = euler_overrides))
+  __sub_euler_overrides = __pop_subcomponent_overrides!(__overrides, "euler")
+  push!(__systems, @named euler = HL20Demo.EulerAngles(; __overrides = __sub_euler_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

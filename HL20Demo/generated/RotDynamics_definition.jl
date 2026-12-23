@@ -108,50 +108,50 @@ inertia. Every operation is a wired block.
 
   ### Components
   # Subcomponent w2w3 of type BlockComponents.Math.Product
-  w2w3_overrides = __pop_subcomponent_overrides!(__overrides, "w2w3")
-  push!(__systems, @named w2w3 = BlockComponents.Math.Product(; __overrides = w2w3_overrides))
+  __sub_w2w3_overrides = __pop_subcomponent_overrides!(__overrides, "w2w3")
+  push!(__systems, @named w2w3 = BlockComponents.Math.Product(; __overrides = __sub_w2w3_overrides))
   # Subcomponent gyro1 of type BlockComponents.Math.Gain
-  gyro1_overrides = __pop_subcomponent_overrides!(__overrides, "gyro1")
-  push!(__systems, @named gyro1 = BlockComponents.Math.Gain(; k=Jyy - Jzz, __overrides = gyro1_overrides))
+  __sub_gyro1_overrides = __pop_subcomponent_overrides!(__overrides, "gyro1")
+  push!(__systems, @named gyro1 = BlockComponents.Math.Gain(; k=Jyy - Jzz, __overrides = __sub_gyro1_overrides))
   # Subcomponent sum_t1 of type BlockComponents.Math.Add
-  sum_t1_overrides = __pop_subcomponent_overrides!(__overrides, "sum_t1")
-  push!(__systems, @named sum_t1 = BlockComponents.Math.Add(; __overrides = sum_t1_overrides))
+  __sub_sum_t1_overrides = __pop_subcomponent_overrides!(__overrides, "sum_t1")
+  push!(__systems, @named sum_t1 = BlockComponents.Math.Add(; __overrides = __sub_sum_t1_overrides))
   # Subcomponent accw1 of type BlockComponents.Math.Gain
-  accw1_overrides = __pop_subcomponent_overrides!(__overrides, "accw1")
-  push!(__systems, @named accw1 = BlockComponents.Math.Gain(; k=1.0 / Jxx, __overrides = accw1_overrides))
+  __sub_accw1_overrides = __pop_subcomponent_overrides!(__overrides, "accw1")
+  push!(__systems, @named accw1 = BlockComponents.Math.Gain(; k=1.0 / Jxx, __overrides = __sub_accw1_overrides))
   # Subcomponent int_w1 of type BlockComponents.Continuous.Integrator
-  int_w1_overrides = __pop_subcomponent_overrides!(__overrides, "int_w1")
-  push!(__systems, @named int_w1 = BlockComponents.Continuous.Integrator(; x0=w1_0, __overrides = int_w1_overrides))
+  __sub_int_w1_overrides = __pop_subcomponent_overrides!(__overrides, "int_w1")
+  push!(__systems, @named int_w1 = BlockComponents.Continuous.Integrator(; x0=w1_0, __overrides = __sub_int_w1_overrides))
   # Subcomponent w3w1 of type BlockComponents.Math.Product
-  w3w1_overrides = __pop_subcomponent_overrides!(__overrides, "w3w1")
-  push!(__systems, @named w3w1 = BlockComponents.Math.Product(; __overrides = w3w1_overrides))
+  __sub_w3w1_overrides = __pop_subcomponent_overrides!(__overrides, "w3w1")
+  push!(__systems, @named w3w1 = BlockComponents.Math.Product(; __overrides = __sub_w3w1_overrides))
   # Subcomponent gyro2 of type BlockComponents.Math.Gain
-  gyro2_overrides = __pop_subcomponent_overrides!(__overrides, "gyro2")
-  push!(__systems, @named gyro2 = BlockComponents.Math.Gain(; k=Jzz - Jxx, __overrides = gyro2_overrides))
+  __sub_gyro2_overrides = __pop_subcomponent_overrides!(__overrides, "gyro2")
+  push!(__systems, @named gyro2 = BlockComponents.Math.Gain(; k=Jzz - Jxx, __overrides = __sub_gyro2_overrides))
   # Subcomponent sum_t2 of type BlockComponents.Math.Add
-  sum_t2_overrides = __pop_subcomponent_overrides!(__overrides, "sum_t2")
-  push!(__systems, @named sum_t2 = BlockComponents.Math.Add(; __overrides = sum_t2_overrides))
+  __sub_sum_t2_overrides = __pop_subcomponent_overrides!(__overrides, "sum_t2")
+  push!(__systems, @named sum_t2 = BlockComponents.Math.Add(; __overrides = __sub_sum_t2_overrides))
   # Subcomponent accw2 of type BlockComponents.Math.Gain
-  accw2_overrides = __pop_subcomponent_overrides!(__overrides, "accw2")
-  push!(__systems, @named accw2 = BlockComponents.Math.Gain(; k=1.0 / Jyy, __overrides = accw2_overrides))
+  __sub_accw2_overrides = __pop_subcomponent_overrides!(__overrides, "accw2")
+  push!(__systems, @named accw2 = BlockComponents.Math.Gain(; k=1.0 / Jyy, __overrides = __sub_accw2_overrides))
   # Subcomponent int_w2 of type BlockComponents.Continuous.Integrator
-  int_w2_overrides = __pop_subcomponent_overrides!(__overrides, "int_w2")
-  push!(__systems, @named int_w2 = BlockComponents.Continuous.Integrator(; x0=w2_0, __overrides = int_w2_overrides))
+  __sub_int_w2_overrides = __pop_subcomponent_overrides!(__overrides, "int_w2")
+  push!(__systems, @named int_w2 = BlockComponents.Continuous.Integrator(; x0=w2_0, __overrides = __sub_int_w2_overrides))
   # Subcomponent w1w2 of type BlockComponents.Math.Product
-  w1w2_overrides = __pop_subcomponent_overrides!(__overrides, "w1w2")
-  push!(__systems, @named w1w2 = BlockComponents.Math.Product(; __overrides = w1w2_overrides))
+  __sub_w1w2_overrides = __pop_subcomponent_overrides!(__overrides, "w1w2")
+  push!(__systems, @named w1w2 = BlockComponents.Math.Product(; __overrides = __sub_w1w2_overrides))
   # Subcomponent gyro3 of type BlockComponents.Math.Gain
-  gyro3_overrides = __pop_subcomponent_overrides!(__overrides, "gyro3")
-  push!(__systems, @named gyro3 = BlockComponents.Math.Gain(; k=Jxx - Jyy, __overrides = gyro3_overrides))
+  __sub_gyro3_overrides = __pop_subcomponent_overrides!(__overrides, "gyro3")
+  push!(__systems, @named gyro3 = BlockComponents.Math.Gain(; k=Jxx - Jyy, __overrides = __sub_gyro3_overrides))
   # Subcomponent sum_t3 of type BlockComponents.Math.Add
-  sum_t3_overrides = __pop_subcomponent_overrides!(__overrides, "sum_t3")
-  push!(__systems, @named sum_t3 = BlockComponents.Math.Add(; __overrides = sum_t3_overrides))
+  __sub_sum_t3_overrides = __pop_subcomponent_overrides!(__overrides, "sum_t3")
+  push!(__systems, @named sum_t3 = BlockComponents.Math.Add(; __overrides = __sub_sum_t3_overrides))
   # Subcomponent accw3 of type BlockComponents.Math.Gain
-  accw3_overrides = __pop_subcomponent_overrides!(__overrides, "accw3")
-  push!(__systems, @named accw3 = BlockComponents.Math.Gain(; k=1.0 / Jzz, __overrides = accw3_overrides))
+  __sub_accw3_overrides = __pop_subcomponent_overrides!(__overrides, "accw3")
+  push!(__systems, @named accw3 = BlockComponents.Math.Gain(; k=1.0 / Jzz, __overrides = __sub_accw3_overrides))
   # Subcomponent int_w3 of type BlockComponents.Continuous.Integrator
-  int_w3_overrides = __pop_subcomponent_overrides!(__overrides, "int_w3")
-  push!(__systems, @named int_w3 = BlockComponents.Continuous.Integrator(; x0=w3_0, __overrides = int_w3_overrides))
+  __sub_int_w3_overrides = __pop_subcomponent_overrides!(__overrides, "int_w3")
+  push!(__systems, @named int_w3 = BlockComponents.Continuous.Integrator(; x0=w3_0, __overrides = __sub_int_w3_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))
