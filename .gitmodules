@@ -55,3 +55,6 @@
 [submodule "thermal-fluids/CoffeeMugDemo"]
 	path = thermal-fluids/CoffeeMugDemo
 	url = https://github.com/DyadLang/CoffeeMugDemo.git
+[submodule "aerospace/RL10AGolden"]
+	path = aerospace/RL10AGolden
+	url = https://github.com/DyadLang/RL10AGolden.git
