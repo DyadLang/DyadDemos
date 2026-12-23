@@ -208,14 +208,14 @@ AirData and VehicleOutputs.
 
   ### Components
   # Subcomponent vd of type HL20Demo.VehicleDynamics
-  vd_overrides = __pop_subcomponent_overrides!(__overrides, "vd")
-  push!(__systems, @named vd = HL20Demo.VehicleDynamics(; ft_per_m=ft_per_m, BSPAN=BSPAN, mass=mass, g=g, rho_sl=rho_sl, knots_per_fps=knots_per_fps, p1_0=p1_0, p2_0=p2_0, p3_0=p3_0, v1_0=v1_0, v2_0=v2_0, v3_0=v3_0, q0_0=q0_0, q1_0=q1_0, q2_0=q2_0, q3_0=q3_0, w1_0=w1_0, w2_0=w2_0, w3_0=w3_0, __overrides = vd_overrides))
+  __sub_vd_overrides = __pop_subcomponent_overrides!(__overrides, "vd")
+  push!(__systems, @named vd = HL20Demo.VehicleDynamics(; ft_per_m=ft_per_m, BSPAN=BSPAN, mass=mass, g=g, rho_sl=rho_sl, knots_per_fps=knots_per_fps, p1_0=p1_0, p2_0=p2_0, p3_0=p3_0, v1_0=v1_0, v2_0=v2_0, v3_0=v3_0, q0_0=q0_0, q1_0=q1_0, q2_0=q2_0, q3_0=q3_0, w1_0=w1_0, w2_0=w2_0, w3_0=w3_0, __overrides = __sub_vd_overrides))
   # Subcomponent aero of type HL20Demo.shared.HL20Aero
-  aero_overrides = __pop_subcomponent_overrides!(__overrides, "aero")
-  push!(__systems, @named aero = HL20Demo.shared.HL20Aero(; __overrides = aero_overrides))
+  __sub_aero_overrides = __pop_subcomponent_overrides!(__overrides, "aero")
+  push!(__systems, @named aero = HL20Demo.shared.HL20Aero(; __overrides = __sub_aero_overrides))
   # Subcomponent vout of type HL20Demo.VehicleOutputs
-  vout_overrides = __pop_subcomponent_overrides!(__overrides, "vout")
-  push!(__systems, @named vout = HL20Demo.VehicleOutputs(; mass=mass, g=g, __overrides = vout_overrides))
+  __sub_vout_overrides = __pop_subcomponent_overrides!(__overrides, "vout")
+  push!(__systems, @named vout = HL20Demo.VehicleOutputs(; mass=mass, g=g, __overrides = __sub_vout_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

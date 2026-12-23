@@ -100,29 +100,29 @@ quaternion q = [q0, q1, q2, q3]. Every operation is a wired block.
 
   ### Components
   # Subcomponent r0 of type HL20Demo.QuatDerRow
-  r0_overrides = __pop_subcomponent_overrides!(__overrides, "r0")
-  push!(__systems, @named r0 = HL20Demo.QuatDerRow(; k1=-0.5, k2=-0.5, k3=-0.5, __overrides = r0_overrides))
+  __sub_r0_overrides = __pop_subcomponent_overrides!(__overrides, "r0")
+  push!(__systems, @named r0 = HL20Demo.QuatDerRow(; k1=-0.5, k2=-0.5, k3=-0.5, __overrides = __sub_r0_overrides))
   # Subcomponent r1 of type HL20Demo.QuatDerRow
-  r1_overrides = __pop_subcomponent_overrides!(__overrides, "r1")
-  push!(__systems, @named r1 = HL20Demo.QuatDerRow(; k1=0.5, k2=0.5, k3=-0.5, __overrides = r1_overrides))
+  __sub_r1_overrides = __pop_subcomponent_overrides!(__overrides, "r1")
+  push!(__systems, @named r1 = HL20Demo.QuatDerRow(; k1=0.5, k2=0.5, k3=-0.5, __overrides = __sub_r1_overrides))
   # Subcomponent r2 of type HL20Demo.QuatDerRow
-  r2_overrides = __pop_subcomponent_overrides!(__overrides, "r2")
-  push!(__systems, @named r2 = HL20Demo.QuatDerRow(; k1=0.5, k2=-0.5, k3=0.5, __overrides = r2_overrides))
+  __sub_r2_overrides = __pop_subcomponent_overrides!(__overrides, "r2")
+  push!(__systems, @named r2 = HL20Demo.QuatDerRow(; k1=0.5, k2=-0.5, k3=0.5, __overrides = __sub_r2_overrides))
   # Subcomponent r3 of type HL20Demo.QuatDerRow
-  r3_overrides = __pop_subcomponent_overrides!(__overrides, "r3")
-  push!(__systems, @named r3 = HL20Demo.QuatDerRow(; k1=0.5, k2=0.5, k3=-0.5, __overrides = r3_overrides))
+  __sub_r3_overrides = __pop_subcomponent_overrides!(__overrides, "r3")
+  push!(__systems, @named r3 = HL20Demo.QuatDerRow(; k1=0.5, k2=0.5, k3=-0.5, __overrides = __sub_r3_overrides))
   # Subcomponent int_q0 of type BlockComponents.Continuous.Integrator
-  int_q0_overrides = __pop_subcomponent_overrides!(__overrides, "int_q0")
-  push!(__systems, @named int_q0 = BlockComponents.Continuous.Integrator(; x0=q0_0, __overrides = int_q0_overrides))
+  __sub_int_q0_overrides = __pop_subcomponent_overrides!(__overrides, "int_q0")
+  push!(__systems, @named int_q0 = BlockComponents.Continuous.Integrator(; x0=q0_0, __overrides = __sub_int_q0_overrides))
   # Subcomponent int_q1 of type BlockComponents.Continuous.Integrator
-  int_q1_overrides = __pop_subcomponent_overrides!(__overrides, "int_q1")
-  push!(__systems, @named int_q1 = BlockComponents.Continuous.Integrator(; x0=q1_0, __overrides = int_q1_overrides))
+  __sub_int_q1_overrides = __pop_subcomponent_overrides!(__overrides, "int_q1")
+  push!(__systems, @named int_q1 = BlockComponents.Continuous.Integrator(; x0=q1_0, __overrides = __sub_int_q1_overrides))
   # Subcomponent int_q2 of type BlockComponents.Continuous.Integrator
-  int_q2_overrides = __pop_subcomponent_overrides!(__overrides, "int_q2")
-  push!(__systems, @named int_q2 = BlockComponents.Continuous.Integrator(; x0=q2_0, __overrides = int_q2_overrides))
+  __sub_int_q2_overrides = __pop_subcomponent_overrides!(__overrides, "int_q2")
+  push!(__systems, @named int_q2 = BlockComponents.Continuous.Integrator(; x0=q2_0, __overrides = __sub_int_q2_overrides))
   # Subcomponent int_q3 of type BlockComponents.Continuous.Integrator
-  int_q3_overrides = __pop_subcomponent_overrides!(__overrides, "int_q3")
-  push!(__systems, @named int_q3 = BlockComponents.Continuous.Integrator(; x0=q3_0, __overrides = int_q3_overrides))
+  __sub_int_q3_overrides = __pop_subcomponent_overrides!(__overrides, "int_q3")
+  push!(__systems, @named int_q3 = BlockComponents.Continuous.Integrator(; x0=q3_0, __overrides = __sub_int_q3_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

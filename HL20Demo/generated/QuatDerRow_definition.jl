@@ -94,17 +94,17 @@ a single row of der(q) = 0.5 * q * omega. Every operation is a wired block.
 
   ### Components
   # Subcomponent p1 of type BlockComponents.Math.Product
-  p1_overrides = __pop_subcomponent_overrides!(__overrides, "p1")
-  push!(__systems, @named p1 = BlockComponents.Math.Product(; __overrides = p1_overrides))
+  __sub_p1_overrides = __pop_subcomponent_overrides!(__overrides, "p1")
+  push!(__systems, @named p1 = BlockComponents.Math.Product(; __overrides = __sub_p1_overrides))
   # Subcomponent p2 of type BlockComponents.Math.Product
-  p2_overrides = __pop_subcomponent_overrides!(__overrides, "p2")
-  push!(__systems, @named p2 = BlockComponents.Math.Product(; __overrides = p2_overrides))
+  __sub_p2_overrides = __pop_subcomponent_overrides!(__overrides, "p2")
+  push!(__systems, @named p2 = BlockComponents.Math.Product(; __overrides = __sub_p2_overrides))
   # Subcomponent p3 of type BlockComponents.Math.Product
-  p3_overrides = __pop_subcomponent_overrides!(__overrides, "p3")
-  push!(__systems, @named p3 = BlockComponents.Math.Product(; __overrides = p3_overrides))
+  __sub_p3_overrides = __pop_subcomponent_overrides!(__overrides, "p3")
+  push!(__systems, @named p3 = BlockComponents.Math.Product(; __overrides = __sub_p3_overrides))
   # Subcomponent s of type BlockComponents.Math.Add3
-  s_overrides = __pop_subcomponent_overrides!(__overrides, "s")
-  push!(__systems, @named s = BlockComponents.Math.Add3(; k1=k1, k2=k2, k3=k3, __overrides = s_overrides))
+  __sub_s_overrides = __pop_subcomponent_overrides!(__overrides, "s")
+  push!(__systems, @named s = BlockComponents.Math.Add3(; k1=k1, k2=k2, k3=k3, __overrides = __sub_s_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))
