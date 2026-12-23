@@ -7,3 +7,6 @@
 [submodule "capabilities/CLibraryIntegration"]
 	path = capabilities/CLibraryIntegration
 	url = https://github.com/DyadLang/CLibraryIntegration.git
+[submodule "capabilities/MakieWebinar"]
+	path = capabilities/MakieWebinar
+	url = https://github.com/DyadLang/MakieWebinar.git

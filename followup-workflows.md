@@ -123,7 +123,7 @@ The outstanding MakieWebinar artifact download was retried after the task's
 `github.com` access grant. `document-MakieWebinar-access-retry` still exited
 **1** after **13.352420 s**, with the same HTTP 403 CONNECT-tunnel rejection of
 the DyadDAQP_jll 0.10.3 release URL. Generation/HTML coverage was still
-blocked at that point; the later release-assets retry below supersedes it. The [project report](MakieWebinar/docs/followup-validation.md#artifact-access-retry)
+blocked at that point; the later release-assets retry below supersedes it. The [project report](https://github.com/DyadLang/MakieWebinar/blob/main/docs/followup-validation.md#artifact-access-retry)
 records the exact command, logs and limits. No source/model/dependency workaround
 was applied and no numerical result changed.
 
@@ -164,7 +164,7 @@ the emitted component blocks in separate modules. All exact argv, cwd, process
 limits, per-block outcomes, and wall times remain under `.task/workflows/` in
 the named job files, matching `.log` files, and `results.jsonl`. No generated
 source, artifact payload, manifest, or HTML is committed. See the updated
-[MakieWebinar report](MakieWebinar/docs/followup-validation.md#release-assets-access-retry).
+[MakieWebinar report](https://github.com/DyadLang/MakieWebinar/blob/main/docs/followup-validation.md#release-assets-access-retry).
 
 ## Review follow-up: notebook gates
 
