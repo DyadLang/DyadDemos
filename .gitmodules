@@ -46,3 +46,6 @@
 [submodule "electrification/LinearActuatorSystem"]
 	path = electrification/LinearActuatorSystem
 	url = https://github.com/DyadLang/LinearActuatorSystem.git
+[submodule "thermal-fluids/CFDReducedOrderModeling"]
+	path = thermal-fluids/CFDReducedOrderModeling
+	url = https://github.com/DyadLang/CFDReducedOrderModeling.git

@@ -104,7 +104,7 @@ also occurs on 3.5.0 (QuarterTruckSciML, see below).
 | [FIRFilterComponents](https://github.com/DyadLang/FIRFilterComponents/blob/main/docs/upgrade-3.6-validation.md) | 2 | Both pass; 7/7 tests; clocked FIR exact against the recurrence (26 ticks); `World` on `Auto()` bit-identical to 3.5. |
 | [CLibraryIntegration](https://github.com/DyadLang/CLibraryIntegration/blob/main/docs/upgrade-3.6-validation.md) | 2 | Both Success; 36/36 tests on both using a Windows-adapted runner; tire force 4.0e-5 N (default solver, more accurate); stateful ≤ 9e-13. |
 | [MultibodyDemo](https://github.com/DyadLang/MultibodyDemo/blob/main/docs/upgrade-3.6-validation.md) | 4 | All Success; 31/31 tests; **TwoTrack car displacement 2.0 → 9.6 m** (MultibodyComponents 0.3.1 wheel-slip change, not the solver). Pendulum/SpringDamper on `Auto()` ≤ 9e-10; DyadBalans2D 2.4e-4. |
-| [CFDReducedOrderModeling](CFDReducedOrderModeling/docs/upgrade-3.6-validation.md) | 5 | All Success; 119/119 tests; 3 ROMs on `Auto()` identical to 3.5; largest change 0.0114 K (training truth, default solver); dashboard RMS identical. |
+| [CFDReducedOrderModeling](https://github.com/DyadLang/CFDReducedOrderModeling/blob/main/docs/upgrade-3.6-validation.md) | 5 | All Success; 119/119 tests; 3 ROMs on `Auto()` identical to 3.5; largest change 0.0114 K (training truth, default solver); dashboard RMS identical. |
 
 The full 5000/200 QuarterTruck training, MotorTemperature's standalone long-training
 scripts, documentation builds, GUIs and dashboards, and animation export were not run.
