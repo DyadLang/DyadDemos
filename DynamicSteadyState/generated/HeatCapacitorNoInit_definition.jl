@@ -7,6 +7,7 @@
 @doc Markdown.doc"""
    HeatCapacitorNoInit(; name, C, __overrides)
 
+
 Three-Zone Commercial Office Building — Single Source of Truth
 
 This file defines ONE building model (ThreeZoneBuilding) and applies

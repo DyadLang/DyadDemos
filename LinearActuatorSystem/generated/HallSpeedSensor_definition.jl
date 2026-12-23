@@ -7,6 +7,7 @@
 @doc Markdown.doc"""
    HallSpeedSensor(; name, T_w, __overrides)
 
+
 Averaged Hall-effect speed sensor.
 
 A Hall-effect encoder produces discrete edges as the magnet ring passes the Hall ICs; the

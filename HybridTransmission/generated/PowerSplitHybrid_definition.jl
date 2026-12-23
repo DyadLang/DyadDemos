@@ -7,6 +7,7 @@
 @doc Markdown.doc"""
    PowerSplitHybrid(; name, __overrides)
 
+
 Power-Split Hybrid Electric Vehicle Model
 
 This model implements a power-split architecture with planetary gear coupling.
@@ -67,29 +68,29 @@ Reference:
 
   ### Components
   # Subcomponent drive_cycle of type HybridTransmission.HighwayDriveCycle
-  drive_cycle_overrides = __pop_subcomponent_overrides!(__overrides, "drive_cycle")
-  push!(__systems, @named drive_cycle = HybridTransmission.HighwayDriveCycle(; __overrides = drive_cycle_overrides))
+  __sub_drive_cycle_overrides = __pop_subcomponent_overrides!(__overrides, "drive_cycle")
+  push!(__systems, @named drive_cycle = HybridTransmission.HighwayDriveCycle(; __overrides = __sub_drive_cycle_overrides))
   # Subcomponent controller of type HybridTransmission.ECMSController
-  controller_overrides = __pop_subcomponent_overrides!(__overrides, "controller")
-  push!(__systems, @named controller = HybridTransmission.ECMSController(; __overrides = controller_overrides))
+  __sub_controller_overrides = __pop_subcomponent_overrides!(__overrides, "controller")
+  push!(__systems, @named controller = HybridTransmission.ECMSController(; __overrides = __sub_controller_overrides))
   # Subcomponent engine of type HybridTransmission.HybridEngine
-  engine_overrides = __pop_subcomponent_overrides!(__overrides, "engine")
-  push!(__systems, @named engine = HybridTransmission.HybridEngine(; __overrides = engine_overrides))
+  __sub_engine_overrides = __pop_subcomponent_overrides!(__overrides, "engine")
+  push!(__systems, @named engine = HybridTransmission.HybridEngine(; __overrides = __sub_engine_overrides))
   # Subcomponent mg1 of type HybridTransmission.HybridMG
-  mg1_overrides = __pop_subcomponent_overrides!(__overrides, "mg1")
-  push!(__systems, @named mg1 = HybridTransmission.HybridMG(; Kt=Float64(1.0), max_torque=Float64(130.0), __overrides = mg1_overrides))
+  __sub_mg1_overrides = __pop_subcomponent_overrides!(__overrides, "mg1")
+  push!(__systems, @named mg1 = HybridTransmission.HybridMG(; Kt=Float64(1.0), max_torque=Float64(130.0), __overrides = __sub_mg1_overrides))
   # Subcomponent mg2 of type HybridTransmission.HybridMG
-  mg2_overrides = __pop_subcomponent_overrides!(__overrides, "mg2")
-  push!(__systems, @named mg2 = HybridTransmission.HybridMG(; Kt=Float64(1.0), max_torque=Float64(330.0), __overrides = mg2_overrides))
+  __sub_mg2_overrides = __pop_subcomponent_overrides!(__overrides, "mg2")
+  push!(__systems, @named mg2 = HybridTransmission.HybridMG(; Kt=Float64(1.0), max_torque=Float64(330.0), __overrides = __sub_mg2_overrides))
   # Subcomponent transmission of type HybridTransmission.HybridPlanetaryGear
-  transmission_overrides = __pop_subcomponent_overrides!(__overrides, "transmission")
-  push!(__systems, @named transmission = HybridTransmission.HybridPlanetaryGear(; __overrides = transmission_overrides))
+  __sub_transmission_overrides = __pop_subcomponent_overrides!(__overrides, "transmission")
+  push!(__systems, @named transmission = HybridTransmission.HybridPlanetaryGear(; __overrides = __sub_transmission_overrides))
   # Subcomponent vehicle of type HybridTransmission.HybridVehicle
-  vehicle_overrides = __pop_subcomponent_overrides!(__overrides, "vehicle")
-  push!(__systems, @named vehicle = HybridTransmission.HybridVehicle(; __overrides = vehicle_overrides))
+  __sub_vehicle_overrides = __pop_subcomponent_overrides!(__overrides, "vehicle")
+  push!(__systems, @named vehicle = HybridTransmission.HybridVehicle(; __overrides = __sub_vehicle_overrides))
   # Subcomponent battery of type HybridTransmission.HybridBattery
-  battery_overrides = __pop_subcomponent_overrides!(__overrides, "battery")
-  push!(__systems, @named battery = HybridTransmission.HybridBattery(; __overrides = battery_overrides))
+  __sub_battery_overrides = __pop_subcomponent_overrides!(__overrides, "battery")
+  push!(__systems, @named battery = HybridTransmission.HybridBattery(; __overrides = __sub_battery_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

@@ -78,16 +78,19 @@ relations
 end
 
 analysis UnderdampedAnalysis
-  extends TransientAnalysis(stop=0.001)
+  # Dyad 3.6 defaults to AutoImplicit(); Auto() is ~550x more accurate and 3.3x faster here.
+  extends TransientAnalysis(stop=0.001, alg=ODEAlg.Auto())
   model = TestUnderdamped()
 end
 
 analysis CriticallyDampedAnalysis
-  extends TransientAnalysis(stop=0.001)
+  # Dyad 3.6 defaults to AutoImplicit(); Auto() is ~370x more accurate and 1.8x faster here.
+  extends TransientAnalysis(stop=0.001, alg=ODEAlg.Auto())
   model = TestCriticallyDamped()
 end
 
 analysis OverdampedAnalysis
-  extends TransientAnalysis(stop=0.001)
+  # Dyad 3.6 defaults to AutoImplicit(); Auto() is ~6x more accurate here, at about the same speed.
+  extends TransientAnalysis(stop=0.001, alg=ODEAlg.Auto())
   model = TestOverdamped()
 end

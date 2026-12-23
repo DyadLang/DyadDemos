@@ -113,59 +113,59 @@ Mach, dynamic pressure, h/b, equivalent airspeed and beta-dot.
 
   ### Components
   # Subcomponent alt_gain of type BlockComponents.Math.Gain
-  alt_gain_overrides = __pop_subcomponent_overrides!(__overrides, "alt_gain")
-  push!(__systems, @named alt_gain = BlockComponents.Math.Gain(; k=-ft_per_m, __overrides = alt_gain_overrides))
+  __sub_alt_gain_overrides = __pop_subcomponent_overrides!(__overrides, "alt_gain")
+  push!(__systems, @named alt_gain = BlockComponents.Math.Gain(; k=-ft_per_m, __overrides = __sub_alt_gain_overrides))
   # Subcomponent atmos of type HL20Demo.Atmosphere1976
-  atmos_overrides = __pop_subcomponent_overrides!(__overrides, "atmos")
-  push!(__systems, @named atmos = HL20Demo.Atmosphere1976(; __overrides = atmos_overrides))
+  __sub_atmos_overrides = __pop_subcomponent_overrides!(__overrides, "atmos")
+  push!(__systems, @named atmos = HL20Demo.Atmosphere1976(; __overrides = __sub_atmos_overrides))
   # Subcomponent hob_div of type BlockComponents.Math.Division
-  hob_div_overrides = __pop_subcomponent_overrides!(__overrides, "hob_div")
-  push!(__systems, @named hob_div = BlockComponents.Math.Division(; __overrides = hob_div_overrides))
+  __sub_hob_div_overrides = __pop_subcomponent_overrides!(__overrides, "hob_div")
+  push!(__systems, @named hob_div = BlockComponents.Math.Division(; __overrides = __sub_hob_div_overrides))
   # Subcomponent bspan_eps of type BlockComponents.Sources.Constant
-  bspan_eps_overrides = __pop_subcomponent_overrides!(__overrides, "bspan_eps")
-  push!(__systems, @named bspan_eps = BlockComponents.Sources.Constant(; k=BSPAN + 0.01, __overrides = bspan_eps_overrides))
+  __sub_bspan_eps_overrides = __pop_subcomponent_overrides!(__overrides, "bspan_eps")
+  push!(__systems, @named bspan_eps = BlockComponents.Sources.Constant(; k=BSPAN + 0.01, __overrides = __sub_bspan_eps_overrides))
   # Subcomponent vrw_gain of type BlockComponents.Math.Gain
-  vrw_gain_overrides = __pop_subcomponent_overrides!(__overrides, "vrw_gain")
-  push!(__systems, @named vrw_gain = BlockComponents.Math.Gain(; k=ft_per_m, __overrides = vrw_gain_overrides))
+  __sub_vrw_gain_overrides = __pop_subcomponent_overrides!(__overrides, "vrw_gain")
+  push!(__systems, @named vrw_gain = BlockComponents.Math.Gain(; k=ft_per_m, __overrides = __sub_vrw_gain_overrides))
   # Subcomponent vrw2 of type BlockComponents.Math.Product
-  vrw2_overrides = __pop_subcomponent_overrides!(__overrides, "vrw2")
-  push!(__systems, @named vrw2 = BlockComponents.Math.Product(; __overrides = vrw2_overrides))
+  __sub_vrw2_overrides = __pop_subcomponent_overrides!(__overrides, "vrw2")
+  push!(__systems, @named vrw2 = BlockComponents.Math.Product(; __overrides = __sub_vrw2_overrides))
   # Subcomponent qbar_pre of type BlockComponents.Math.Gain
-  qbar_pre_overrides = __pop_subcomponent_overrides!(__overrides, "qbar_pre")
-  push!(__systems, @named qbar_pre = BlockComponents.Math.Gain(; k=0.5 * rho_sl, __overrides = qbar_pre_overrides))
+  __sub_qbar_pre_overrides = __pop_subcomponent_overrides!(__overrides, "qbar_pre")
+  push!(__systems, @named qbar_pre = BlockComponents.Math.Gain(; k=0.5 * rho_sl, __overrides = __sub_qbar_pre_overrides))
   # Subcomponent qbar_prod of type BlockComponents.Math.Product
-  qbar_prod_overrides = __pop_subcomponent_overrides!(__overrides, "qbar_prod")
-  push!(__systems, @named qbar_prod = BlockComponents.Math.Product(; __overrides = qbar_prod_overrides))
+  __sub_qbar_prod_overrides = __pop_subcomponent_overrides!(__overrides, "qbar_prod")
+  push!(__systems, @named qbar_prod = BlockComponents.Math.Product(; __overrides = __sub_qbar_prod_overrides))
   # Subcomponent mach_div of type BlockComponents.Math.Division
-  mach_div_overrides = __pop_subcomponent_overrides!(__overrides, "mach_div")
-  push!(__systems, @named mach_div = BlockComponents.Math.Division(; __overrides = mach_div_overrides))
+  __sub_mach_div_overrides = __pop_subcomponent_overrides!(__overrides, "mach_div")
+  push!(__systems, @named mach_div = BlockComponents.Math.Division(; __overrides = __sub_mach_div_overrides))
   # Subcomponent sos_sum of type BlockComponents.Math.Add
-  sos_sum_overrides = __pop_subcomponent_overrides!(__overrides, "sos_sum")
-  push!(__systems, @named sos_sum = BlockComponents.Math.Add(; __overrides = sos_sum_overrides))
+  __sub_sos_sum_overrides = __pop_subcomponent_overrides!(__overrides, "sos_sum")
+  push!(__systems, @named sos_sum = BlockComponents.Math.Add(; __overrides = __sub_sos_sum_overrides))
   # Subcomponent sos_eps of type BlockComponents.Sources.Constant
-  sos_eps_overrides = __pop_subcomponent_overrides!(__overrides, "sos_eps")
-  push!(__systems, @named sos_eps = BlockComponents.Sources.Constant(; k=0.01, __overrides = sos_eps_overrides))
+  __sub_sos_eps_overrides = __pop_subcomponent_overrides!(__overrides, "sos_eps")
+  push!(__systems, @named sos_eps = BlockComponents.Sources.Constant(; k=0.01, __overrides = __sub_sos_eps_overrides))
   # Subcomponent sqrt_sig of type BlockComponents.Math.Sqrt
-  sqrt_sig_overrides = __pop_subcomponent_overrides!(__overrides, "sqrt_sig")
-  push!(__systems, @named sqrt_sig = BlockComponents.Math.Sqrt(; __overrides = sqrt_sig_overrides))
+  __sub_sqrt_sig_overrides = __pop_subcomponent_overrides!(__overrides, "sqrt_sig")
+  push!(__systems, @named sqrt_sig = BlockComponents.Math.Sqrt(; __overrides = __sub_sqrt_sig_overrides))
   # Subcomponent eas_prod of type BlockComponents.Math.Product
-  eas_prod_overrides = __pop_subcomponent_overrides!(__overrides, "eas_prod")
-  push!(__systems, @named eas_prod = BlockComponents.Math.Product(; __overrides = eas_prod_overrides))
+  __sub_eas_prod_overrides = __pop_subcomponent_overrides!(__overrides, "eas_prod")
+  push!(__systems, @named eas_prod = BlockComponents.Math.Product(; __overrides = __sub_eas_prod_overrides))
   # Subcomponent eas of type BlockComponents.Math.Gain
-  eas_overrides = __pop_subcomponent_overrides!(__overrides, "eas")
-  push!(__systems, @named eas = BlockComponents.Math.Gain(; k=knots_per_fps, __overrides = eas_overrides))
+  __sub_eas_overrides = __pop_subcomponent_overrides!(__overrides, "eas")
+  push!(__systems, @named eas = BlockComponents.Math.Gain(; k=knots_per_fps, __overrides = __sub_eas_overrides))
   # Subcomponent p_sin of type BlockComponents.Math.Product
-  p_sin_overrides = __pop_subcomponent_overrides!(__overrides, "p_sin")
-  push!(__systems, @named p_sin = BlockComponents.Math.Product(; __overrides = p_sin_overrides))
+  __sub_p_sin_overrides = __pop_subcomponent_overrides!(__overrides, "p_sin")
+  push!(__systems, @named p_sin = BlockComponents.Math.Product(; __overrides = __sub_p_sin_overrides))
   # Subcomponent r_cos of type BlockComponents.Math.Product
-  r_cos_overrides = __pop_subcomponent_overrides!(__overrides, "r_cos")
-  push!(__systems, @named r_cos = BlockComponents.Math.Product(; __overrides = r_cos_overrides))
+  __sub_r_cos_overrides = __pop_subcomponent_overrides!(__overrides, "r_cos")
+  push!(__systems, @named r_cos = BlockComponents.Math.Product(; __overrides = __sub_r_cos_overrides))
   # Subcomponent betadot_d of type BlockComponents.Math.Add
-  betadot_d_overrides = __pop_subcomponent_overrides!(__overrides, "betadot_d")
-  push!(__systems, @named betadot_d = BlockComponents.Math.Add(; k2=-1.0, __overrides = betadot_d_overrides))
+  __sub_betadot_d_overrides = __pop_subcomponent_overrides!(__overrides, "betadot_d")
+  push!(__systems, @named betadot_d = BlockComponents.Math.Add(; k2=-1.0, __overrides = __sub_betadot_d_overrides))
   # Subcomponent betadot of type BlockComponents.Math.Gain
-  betadot_overrides = __pop_subcomponent_overrides!(__overrides, "betadot")
-  push!(__systems, @named betadot = BlockComponents.Math.Gain(; k=57.29577951308232, __overrides = betadot_overrides))
+  __sub_betadot_overrides = __pop_subcomponent_overrides!(__overrides, "betadot")
+  push!(__systems, @named betadot = BlockComponents.Math.Gain(; k=57.29577951308232, __overrides = __sub_betadot_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

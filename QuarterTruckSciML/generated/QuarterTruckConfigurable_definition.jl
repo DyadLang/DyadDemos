@@ -111,48 +111,48 @@ Quarter truck: tire, body, seat, and driver masses stacked on springs and damper
 
   ### Components
   # Subcomponent tire of type TranslationalComponents.Components.Mass
-  tire_overrides = __pop_subcomponent_overrides!(__overrides, "tire")
-  push!(__systems, @named tire = TranslationalComponents.Components.Mass(; m=Float64(40.0), L=Float64(0.0), g=9.81, theta=1.5708, __overrides = tire_overrides))
+  __sub_tire_overrides = __pop_subcomponent_overrides!(__overrides, "tire")
+  push!(__systems, @named tire = TranslationalComponents.Components.Mass(; m=Float64(40.0), L=Float64(0.0), g=9.81, theta=1.5708, __overrides = __sub_tire_overrides))
   # Subcomponent body of type TranslationalComponents.Components.Mass
-  body_overrides = __pop_subcomponent_overrides!(__overrides, "body")
-  push!(__systems, @named body = TranslationalComponents.Components.Mass(; m=body_m, L=Float64(0.0), g=9.81, theta=1.5708, __overrides = body_overrides))
+  __sub_body_overrides = __pop_subcomponent_overrides!(__overrides, "body")
+  push!(__systems, @named body = TranslationalComponents.Components.Mass(; m=body_m, L=Float64(0.0), g=9.81, theta=1.5708, __overrides = __sub_body_overrides))
   __dyad_bind_final!(__bindings, body, Symbol[], :m, body_m)
   # Subcomponent seat of type TranslationalComponents.Components.Mass
-  seat_overrides = __pop_subcomponent_overrides!(__overrides, "seat")
-  push!(__systems, @named seat = TranslationalComponents.Components.Mass(; m=Float64(15.0), L=Float64(0.0), g=9.81, theta=1.5708, __overrides = seat_overrides))
+  __sub_seat_overrides = __pop_subcomponent_overrides!(__overrides, "seat")
+  push!(__systems, @named seat = TranslationalComponents.Components.Mass(; m=Float64(15.0), L=Float64(0.0), g=9.81, theta=1.5708, __overrides = __sub_seat_overrides))
   # Subcomponent driver of type TranslationalComponents.Components.Mass
-  driver_overrides = __pop_subcomponent_overrides!(__overrides, "driver")
-  push!(__systems, @named driver = TranslationalComponents.Components.Mass(; m=Float64(75.0), L=Float64(0.0), g=9.81, theta=1.5708, __overrides = driver_overrides))
+  __sub_driver_overrides = __pop_subcomponent_overrides!(__overrides, "driver")
+  push!(__systems, @named driver = TranslationalComponents.Components.Mass(; m=Float64(75.0), L=Float64(0.0), g=9.81, theta=1.5708, __overrides = __sub_driver_overrides))
   # Subcomponent tire_to_road of type QuarterTruckSciML.ConfigurableTireSpringDamper
-  tire_to_road_overrides = __pop_subcomponent_overrides!(__overrides, "tire_to_road")
-  push!(__systems, @named tire_to_road = QuarterTruckSciML.ConfigurableTireSpringDamper(; k1=Float64(200000.0), k3=tire_k3, d=Float64(50.0), s_rel0=0.2, compression_only=tire_compression_only, __overrides = tire_to_road_overrides))
+  __sub_tire_to_road_overrides = __pop_subcomponent_overrides!(__overrides, "tire_to_road")
+  push!(__systems, @named tire_to_road = QuarterTruckSciML.ConfigurableTireSpringDamper(; k1=Float64(200000.0), k3=tire_k3, d=Float64(50.0), s_rel0=0.2, compression_only=tire_compression_only, __overrides = __sub_tire_to_road_overrides))
   __dyad_bind_final!(__bindings, tire_to_road, Symbol[], :k3, tire_k3)
   __dyad_bind_final!(__bindings, tire_to_road, Symbol[], :compression_only, tire_compression_only)
   # Subcomponent tire_to_body of type TranslationalComponents.Components.SpringDamper
-  tire_to_body_overrides = __pop_subcomponent_overrides!(__overrides, "tire_to_body")
-  push!(__systems, @named tire_to_body = TranslationalComponents.Components.SpringDamper(; c=tire_to_body_c, d=tire_to_body_d, s_rel0=Float64(1.0), __overrides = tire_to_body_overrides))
+  __sub_tire_to_body_overrides = __pop_subcomponent_overrides!(__overrides, "tire_to_body")
+  push!(__systems, @named tire_to_body = TranslationalComponents.Components.SpringDamper(; c=tire_to_body_c, d=tire_to_body_d, s_rel0=Float64(1.0), __overrides = __sub_tire_to_body_overrides))
   __dyad_bind_final!(__bindings, tire_to_body, Symbol[], :c, tire_to_body_c)
   __dyad_bind_final!(__bindings, tire_to_body, Symbol[], :d, tire_to_body_d)
   # Subcomponent body_to_seat of type TranslationalComponents.Components.SpringDamper
-  body_to_seat_overrides = __pop_subcomponent_overrides!(__overrides, "body_to_seat")
-  push!(__systems, @named body_to_seat = TranslationalComponents.Components.SpringDamper(; c=Float64(15000.0), d=Float64(800.0), s_rel0=0.2, __overrides = body_to_seat_overrides))
+  __sub_body_to_seat_overrides = __pop_subcomponent_overrides!(__overrides, "body_to_seat")
+  push!(__systems, @named body_to_seat = TranslationalComponents.Components.SpringDamper(; c=Float64(15000.0), d=Float64(800.0), s_rel0=0.2, __overrides = __sub_body_to_seat_overrides))
   # Subcomponent seat_to_driver of type QuarterTruckSciML.ViscoelasticSpringDamper
-  seat_to_driver_overrides = __pop_subcomponent_overrides!(__overrides, "seat_to_driver")
-  push!(__systems, @named seat_to_driver = QuarterTruckSciML.ViscoelasticSpringDamper(; k=seat_driver_k, d=seat_driver_d, s_rel0=0.1, n=seat_driver_n, __overrides = seat_to_driver_overrides))
+  __sub_seat_to_driver_overrides = __pop_subcomponent_overrides!(__overrides, "seat_to_driver")
+  push!(__systems, @named seat_to_driver = QuarterTruckSciML.ViscoelasticSpringDamper(; k=seat_driver_k, d=seat_driver_d, s_rel0=0.1, n=seat_driver_n, __overrides = __sub_seat_to_driver_overrides))
   __dyad_bind_final!(__bindings, seat_to_driver, Symbol[], :k, seat_driver_k)
   __dyad_bind_final!(__bindings, seat_to_driver, Symbol[], :d, seat_driver_d)
   __dyad_bind_final!(__bindings, seat_to_driver, Symbol[], :n, seat_driver_n)
   # Subcomponent friction_tb of type QuarterTruckSciML.CoulombFriction
-  friction_tb_overrides = __pop_subcomponent_overrides!(__overrides, "friction_tb")
-  push!(__systems, @named friction_tb = QuarterTruckSciML.CoulombFriction(; F_c=friction_Fc, v0=friction_v0, __overrides = friction_tb_overrides))
+  __sub_friction_tb_overrides = __pop_subcomponent_overrides!(__overrides, "friction_tb")
+  push!(__systems, @named friction_tb = QuarterTruckSciML.CoulombFriction(; F_c=friction_Fc, v0=friction_v0, __overrides = __sub_friction_tb_overrides))
   __dyad_bind_final!(__bindings, friction_tb, Symbol[], :F_c, friction_Fc)
   __dyad_bind_final!(__bindings, friction_tb, Symbol[], :v0, friction_v0)
   # Subcomponent road of type TranslationalComponents.Sources.Position
-  road_overrides = __pop_subcomponent_overrides!(__overrides, "road")
-  push!(__systems, @named road = TranslationalComponents.Sources.Position(; ref_type=TranslationalComponents.Sources.ReferenceType.Filtered(; f_crit=Float64(100.0)), __overrides = road_overrides))
+  __sub_road_overrides = __pop_subcomponent_overrides!(__overrides, "road")
+  push!(__systems, @named road = TranslationalComponents.Sources.Position(; ref_type=TranslationalComponents.Sources.ReferenceType.Filtered(; f_crit=Float64(100.0)), __overrides = __sub_road_overrides))
   # Subcomponent fixed of type TranslationalComponents.Components.Fixed
-  fixed_overrides = __pop_subcomponent_overrides!(__overrides, "fixed")
-  push!(__systems, @named fixed = TranslationalComponents.Components.Fixed(; __overrides = fixed_overrides))
+  __sub_fixed_overrides = __pop_subcomponent_overrides!(__overrides, "fixed")
+  push!(__systems, @named fixed = TranslationalComponents.Components.Fixed(; __overrides = __sub_fixed_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

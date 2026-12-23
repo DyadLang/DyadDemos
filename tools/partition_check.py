@@ -56,6 +56,7 @@ import os, re, sys, functools, shutil, subprocess, tempfile
 from collections import Counter
 
 COMPSTART = re.compile(r'\n((?:(?:abstract|test)\s+)?(?:component|model|connector|record|block)\s+)(\w+)')
+# The default refers to a commit on a PR branch; pass --ref if it is not available locally.
 DEFAULT_REF = '2e80df8'
 HERE = os.path.dirname(os.path.abspath(__file__))
 

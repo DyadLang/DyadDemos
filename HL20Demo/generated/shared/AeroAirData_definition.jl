@@ -85,26 +85,26 @@ with division safety (V + 0.1 floor).
 
   ### Components
   # Subcomponent abs_d of type BlockComponents.Math.Abs
-  abs_d_overrides = __pop_subcomponent_overrides!(__overrides, "abs_d")
-  push!(__systems, @named abs_d = BlockComponents.Math.Abs(; __overrides = abs_d_overrides))
+  __sub_abs_d_overrides = __pop_subcomponent_overrides!(__overrides, "abs_d")
+  push!(__systems, @named abs_d = BlockComponents.Math.Abs(; __overrides = __sub_abs_d_overrides))
   # Subcomponent v_eps of type BlockComponents.Sources.Constant
-  v_eps_overrides = __pop_subcomponent_overrides!(__overrides, "v_eps")
-  push!(__systems, @named v_eps = BlockComponents.Sources.Constant(; k=0.1, __overrides = v_eps_overrides))
+  __sub_v_eps_overrides = __pop_subcomponent_overrides!(__overrides, "v_eps")
+  push!(__systems, @named v_eps = BlockComponents.Sources.Constant(; k=0.1, __overrides = __sub_v_eps_overrides))
   # Subcomponent vrw_denom of type BlockComponents.Math.Add
-  vrw_denom_overrides = __pop_subcomponent_overrides!(__overrides, "vrw_denom")
-  push!(__systems, @named vrw_denom = BlockComponents.Math.Add(; __overrides = vrw_denom_overrides))
+  __sub_vrw_denom_overrides = __pop_subcomponent_overrides!(__overrides, "vrw_denom")
+  push!(__systems, @named vrw_denom = BlockComponents.Math.Add(; __overrides = __sub_vrw_denom_overrides))
   # Subcomponent bspan_2 of type BlockComponents.Sources.Constant
-  bspan_2_overrides = __pop_subcomponent_overrides!(__overrides, "bspan_2")
-  push!(__systems, @named bspan_2 = BlockComponents.Sources.Constant(; k=BSPAN_ft / 2.0, __overrides = bspan_2_overrides))
+  __sub_bspan_2_overrides = __pop_subcomponent_overrides!(__overrides, "bspan_2")
+  push!(__systems, @named bspan_2 = BlockComponents.Sources.Constant(; k=BSPAN_ft / 2.0, __overrides = __sub_bspan_2_overrides))
   # Subcomponent cbar_2 of type BlockComponents.Sources.Constant
-  cbar_2_overrides = __pop_subcomponent_overrides!(__overrides, "cbar_2")
-  push!(__systems, @named cbar_2 = BlockComponents.Sources.Constant(; k=CBAR_ft / 2.0, __overrides = cbar_2_overrides))
+  __sub_cbar_2_overrides = __pop_subcomponent_overrides!(__overrides, "cbar_2")
+  push!(__systems, @named cbar_2 = BlockComponents.Sources.Constant(; k=CBAR_ft / 2.0, __overrides = __sub_cbar_2_overrides))
   # Subcomponent damp_b of type BlockComponents.Math.Division
-  damp_b_overrides = __pop_subcomponent_overrides!(__overrides, "damp_b")
-  push!(__systems, @named damp_b = BlockComponents.Math.Division(; __overrides = damp_b_overrides))
+  __sub_damp_b_overrides = __pop_subcomponent_overrides!(__overrides, "damp_b")
+  push!(__systems, @named damp_b = BlockComponents.Math.Division(; __overrides = __sub_damp_b_overrides))
   # Subcomponent damp_c of type BlockComponents.Math.Division
-  damp_c_overrides = __pop_subcomponent_overrides!(__overrides, "damp_c")
-  push!(__systems, @named damp_c = BlockComponents.Math.Division(; __overrides = damp_c_overrides))
+  __sub_damp_c_overrides = __pop_subcomponent_overrides!(__overrides, "damp_c")
+  push!(__systems, @named damp_c = BlockComponents.Math.Division(; __overrides = __sub_damp_c_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

@@ -7,6 +7,7 @@
 @doc Markdown.doc"""
    TunableRLCResonance(; name, R, L, C, V_init, __overrides)
 
+
 RLC resonant circuit with variable damping.
 Shows underdamped, critically damped, and overdamped responses.
 
@@ -82,17 +83,17 @@ Shows underdamped, critically damped, and overdamped responses.
 
   ### Components
   # Subcomponent resistor of type ElectricalComponents.Analog.Basic.Resistor
-  resistor_overrides = __pop_subcomponent_overrides!(__overrides, "resistor")
-  push!(__systems, @named resistor = ElectricalComponents.Analog.Basic.Resistor(; R=R, __overrides = resistor_overrides))
+  __sub_resistor_overrides = __pop_subcomponent_overrides!(__overrides, "resistor")
+  push!(__systems, @named resistor = ElectricalComponents.Analog.Basic.Resistor(; R=R, __overrides = __sub_resistor_overrides))
   # Subcomponent inductor of type ElectricalComponents.Analog.Basic.Inductor
-  inductor_overrides = __pop_subcomponent_overrides!(__overrides, "inductor")
-  push!(__systems, @named inductor = ElectricalComponents.Analog.Basic.Inductor(; L=L, __overrides = inductor_overrides))
+  __sub_inductor_overrides = __pop_subcomponent_overrides!(__overrides, "inductor")
+  push!(__systems, @named inductor = ElectricalComponents.Analog.Basic.Inductor(; L=L, __overrides = __sub_inductor_overrides))
   # Subcomponent capacitor of type ElectricalComponents.Analog.Basic.Capacitor
-  capacitor_overrides = __pop_subcomponent_overrides!(__overrides, "capacitor")
-  push!(__systems, @named capacitor = ElectricalComponents.Analog.Basic.Capacitor(; C=C, __overrides = capacitor_overrides))
+  __sub_capacitor_overrides = __pop_subcomponent_overrides!(__overrides, "capacitor")
+  push!(__systems, @named capacitor = ElectricalComponents.Analog.Basic.Capacitor(; C=C, __overrides = __sub_capacitor_overrides))
   # Subcomponent ground of type ElectricalComponents.Analog.Basic.Ground
-  ground_overrides = __pop_subcomponent_overrides!(__overrides, "ground")
-  push!(__systems, @named ground = ElectricalComponents.Analog.Basic.Ground(; __overrides = ground_overrides))
+  __sub_ground_overrides = __pop_subcomponent_overrides!(__overrides, "ground")
+  push!(__systems, @named ground = ElectricalComponents.Analog.Basic.Ground(; __overrides = __sub_ground_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

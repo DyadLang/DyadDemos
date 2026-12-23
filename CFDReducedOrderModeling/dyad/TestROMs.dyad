@@ -25,16 +25,19 @@ relations
 end
 
 analysis SVDThermalNetworkROMTransient
-  extends TransientAnalysis(stop = 200.0)
+  # Dyad 3.6 defaults to AutoImplicit(); Auto() is about as accurate and ~25x faster here.
+  extends TransientAnalysis(stop = 200.0, alg = ODEAlg.Auto())
   model = TestSVDThermalNetworkROM()
 end
 
 analysis NeuralODEThermalNetworkROMTransient
-  extends TransientAnalysis(stop = 200.0)
+  # Dyad 3.6 defaults to AutoImplicit(); Auto() is about as accurate and ~30x faster here.
+  extends TransientAnalysis(stop = 200.0, alg = ODEAlg.Auto())
   model = TestNeuralODEThermalNetworkROM()
 end
 
 analysis PODDMDcROMTransient
-  extends TransientAnalysis(stop = 200.0)
+  # Dyad 3.6 defaults to AutoImplicit(); Auto() is ~5x more accurate and ~20x faster here.
+  extends TransientAnalysis(stop = 200.0, alg = ODEAlg.Auto())
   model = TestPODDMDcROM()
 end

@@ -56,41 +56,23 @@ REPL command), then activate this project:
 export JULIAUP_SERVER="https://juliahub.com/juliabin"
 export JULIAUP_DEPOT_PATH="$HOME/.julia/juliaup-depots/juliahub.com"
 cd QuarterTruckSciML
-julia +dyad-3.5.0 --project -e 'using Pkg; Pkg.instantiate()'
+julia +dyad-3.6.0 --project -e 'using Pkg; Pkg.instantiate()'
 ```
 
 ### Recompiling with Dyad Studio or CLI
 
-**Every Dyad Studio recompile, including compile on save, requires rerunning
-`scripts/fix_analysis_codegen.jl` before loading the project again.** The same
-applies after every CLI compile:
-
-```bash
-dyad compile .  # use the 3.5.1 compiler
-julia +dyad-3.5.0 --project scripts/fix_analysis_codegen.jl
-```
-
-The RC2 compiler emitted `@parameters (data::DyadData.DyadTimeseries)`, whose
-`UnionAll` type causes a `MethodError` converting to `DataType` when constructing
-the calibration analysis and both NN training analyses. The script changes only
-that annotation to
-`typeof(__local__data)`, preserving compiler whitespace. See the matching
-[upstream compiler issue #1958](https://github.com/JuliaComputing/dyad-lang/issues/1958).
-Keep the workaround until regeneration and the analysis construction tests pass
-without it on a compiler containing an upstream fix.
-
-The workaround is retained pending validation with 3.5.1. The affected compiler was tag `v3.5.0-rc2`, commit
-`a24a2240667872d432a3b86c4db1240d77150e35`. A reproduction from this project
-directory, with a fresh Julia process and deliberately before applying the fix:
+Recompile with the Dyad 3.6 CLI; no post-processing is needed:
 
 ```bash
 dyad compile .
-julia +dyad-3.5.0 --project -e 'using QuarterTruckSciML; QuarterTruckSciML.QuarterTruckCalibrationAnalysis__Spec()'
 ```
 
-On RC2 this failed with `Cannot convert an object of type Type{DyadData.DyadTimeseries}
-to an object of type DataType`. Run the fix script before retrying. The tests
-construct every affected analysis without running calibration or training.
+Dyad 3.5 needed a `scripts/fix_analysis_codegen.jl` pass after every compile
+to correct a generated `@parameters (data::DyadData.DyadTimeseries)` annotation
+([dyad-lang#1958](https://github.com/JuliaComputing/dyad-lang/issues/1958)).
+The Dyad 3.6 compiler no longer emits a symbolic `data` parameter, so that
+script has been removed. The tests construct the calibration and both NN
+training analyses without running them.
 
 ### NN-augmented gray-box validation
 
@@ -99,8 +81,8 @@ The pre-trained LBFGS weights are checked in at
 so validation runs immediately:
 
 ```bash
-julia +dyad-3.5.0 --project scripts/validate.jl              # → assets/validation_iso_a.png
-julia +dyad-3.5.0 --project scripts/export_validation_csv.jl # → assets/validation_iso_a.csv
+julia +dyad-3.6.0 --project scripts/validate.jl              # → assets/validation_iso_a.png
+julia +dyad-3.6.0 --project scripts/export_validation_csv.jl # → assets/validation_iso_a.csv
 ```
 
 Expected output: 3-panel overlay (tire position, driver position, driver
@@ -111,7 +93,7 @@ To retrain from scratch at the declared 5000 Adam / 200 LBFGS budgets
 (runtime depends on the machine and backend; see the measured follow-up report):
 
 ```bash
-julia +dyad-3.5.0 --project scripts/train.jl /path/to/fresh-training-output  # Adam → LBFGS
+julia +dyad-3.6.0 --project scripts/train.jl /path/to/fresh-training-output  # Adam → LBFGS
 ```
 
 The training script preserves the committed dataset and pretrained weights. It
@@ -136,10 +118,10 @@ Historical task-local weights remain useful for diagnostic replay. To evaluate
 an explicitly selected exported file against the training samples and held-out road:
 
 ```bash
-julia +dyad-3.5.0 --project scripts/evaluate_training_fit.jl /path/to/fresh-training-output/lbfgs_weights.csv
+julia +dyad-3.6.0 --project scripts/evaluate_training_fit.jl /path/to/fresh-training-output/lbfgs_weights.csv
 QUARTERTRUCK_WEIGHTS=/path/to/fresh-training-output/lbfgs_weights.csv \
 QUARTERTRUCK_VALIDATION_OUTPUT=/path/to/validation-output \
-julia +dyad-3.5.0 --project scripts/validate.jl
+julia +dyad-3.6.0 --project scripts/validate.jl
 ```
 
 The validation output directory receives a PNG and
@@ -155,13 +137,17 @@ Run the calibrator against the committed synthetic measurements from the
 perturbed nonlinear truth (mass +5%, stiffness +10%, damping +20%, friction +50%):
 
 ```bash
-julia +dyad-3.5.0 --project scripts/run_calibration.jl
+julia +dyad-3.6.0 --project scripts/run_calibration.jl
 ```
 
-The calibration uses squared residuals and a strict optimizer tolerance to recover
-all four parameters within 0.1% of truth and return `Success` in 43 iterations on
-RC2. The weak damping/friction distinction makes a loose stopping tolerance
-inadequate. See [follow-up validation](docs/followup-validation.md) for residuals
+The calibration uses squared residuals, a strict optimizer tolerance and `1e-10`
+ODE tolerances. On Dyad 3.6.0 it recovers all four parameters within 0.1% of truth
+and returns `Success` in 64 iterations. With the earlier `1e-8` ODE tolerances it
+stalled at the 100-iteration limit (`MaxIters`) on the Dyad 3.5.0 and 3.6.0
+distributions, because integration error in the objective hid the last small
+improvements from the line search; see the
+[3.6 validation](docs/upgrade-3.6-validation.md). The weak damping/friction
+distinction makes a loose stopping tolerance inadequate. See [follow-up validation](docs/followup-validation.md) for residuals
 and limitations. To deliberately regenerate the synthetic measurements, use
 `scripts/generate_calibration_data.jl`; an optional output filename preserves
 the committed file. The generator checks integration success and uses explicit
@@ -180,7 +166,7 @@ The ground-truth parameters are:
 ### Smoke tests
 
 ```bash
-julia +dyad-3.5.0 --project -e 'using Pkg; Pkg.test()'
+julia +dyad-3.6.0 --project -e 'using Pkg; Pkg.test()'
 ```
 
 Verifies that:
@@ -196,11 +182,12 @@ Verifies that:
 The follow-up validation records measured test-set times, including the full
 physical-calibration regression.
 
-## Dyad 3.5 validation
+## Dyad 3.6 validation
 
-See [the upgrade validation report](docs/upgrade-3.5-validation.md) for the
-full analysis inventory, old/new numerical comparisons, and regeneration steps.
-See also [follow-up validation](docs/followup-validation.md) and
-[unfiled upstream issue drafts](docs/followup-upstream-issues.md).
-Follow the [recompile workflow](#recompiling-with-dyad-studio-or-cli) after
-every Studio or CLI compile to reapply the required annotation workaround.
+The project targets Dyad 3.6 (`dyad-3.6.0`, Julia 1.13.4). See
+[the 3.6 upgrade validation report](docs/upgrade-3.6-validation.md) for the
+analysis inventory, 3.5/3.6 numerical comparisons, and test results. The earlier
+[3.5 upgrade report](docs/upgrade-3.5-validation.md),
+[follow-up validation](docs/followup-validation.md) and
+[unfiled upstream issue drafts](docs/followup-upstream-issues.md) are retained
+as historical records.

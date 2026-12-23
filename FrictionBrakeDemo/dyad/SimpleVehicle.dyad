@@ -128,7 +128,8 @@ end
 
 # Analysis to run transient simulation
 analysis SimpleVehicleTestAnalysis_Constant
-  extends TransientAnalysis(stop = 100.0)
+  # Dyad 3.6 defaults to AutoImplicit(); Auto() is 630x more accurate and 3.7x faster here.
+  extends TransientAnalysis(stop = 100.0, alg = ODEAlg.Auto())
   model = SimpleVehicleTest_Constant()
 end
 
@@ -194,6 +195,7 @@ end
 
 # Analysis to run transient simulation
 analysis SimpleVehicleTestAnalysis_CoastDown
-  extends TransientAnalysis(stop = 100.0)
+  # Dyad 3.6 defaults to AutoImplicit(); Auto() is 730x more accurate and 2.7x faster here.
+  extends TransientAnalysis(stop = 100.0, alg = ODEAlg.Auto())
   model = SimpleVehicleTest_CoastDown()
 end

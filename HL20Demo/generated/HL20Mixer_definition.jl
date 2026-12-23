@@ -132,155 +132,155 @@ first-order actuator, slew-rate limiter and position limiter.
 
   ### Components
   # Subcomponent dec_l of type BlockComponents.Nonlinear.Limiter
-  dec_l_overrides = __pop_subcomponent_overrides!(__overrides, "dec_l")
-  push!(__systems, @named dec_l = BlockComponents.Nonlinear.Limiter(; y_min=-30.0, y_max=Float64(30.0), __overrides = dec_l_overrides))
+  __sub_dec_l_overrides = __pop_subcomponent_overrides!(__overrides, "dec_l")
+  push!(__systems, @named dec_l = BlockComponents.Nonlinear.Limiter(; y_min=-30.0, y_max=Float64(30.0), __overrides = __sub_dec_l_overrides))
   # Subcomponent dac_l of type BlockComponents.Nonlinear.Limiter
-  dac_l_overrides = __pop_subcomponent_overrides!(__overrides, "dac_l")
-  push!(__systems, @named dac_l = BlockComponents.Nonlinear.Limiter(; y_min=-30.0, y_max=Float64(30.0), __overrides = dac_l_overrides))
+  __sub_dac_l_overrides = __pop_subcomponent_overrides!(__overrides, "dac_l")
+  push!(__systems, @named dac_l = BlockComponents.Nonlinear.Limiter(; y_min=-30.0, y_max=Float64(30.0), __overrides = __sub_dac_l_overrides))
   # Subcomponent drc_l of type BlockComponents.Nonlinear.Limiter
-  drc_l_overrides = __pop_subcomponent_overrides!(__overrides, "drc_l")
-  push!(__systems, @named drc_l = BlockComponents.Nonlinear.Limiter(; y_min=-30.0, y_max=Float64(30.0), __overrides = drc_l_overrides))
+  __sub_drc_l_overrides = __pop_subcomponent_overrides!(__overrides, "drc_l")
+  push!(__systems, @named drc_l = BlockComponents.Nonlinear.Limiter(; y_min=-30.0, y_max=Float64(30.0), __overrides = __sub_drc_l_overrides))
   # Subcomponent dac_abs of type BlockComponents.Math.Abs
-  dac_abs_overrides = __pop_subcomponent_overrides!(__overrides, "dac_abs")
-  push!(__systems, @named dac_abs = BlockComponents.Math.Abs(; __overrides = dac_abs_overrides))
+  __sub_dac_abs_overrides = __pop_subcomponent_overrides!(__overrides, "dac_abs")
+  push!(__systems, @named dac_abs = BlockComponents.Math.Abs(; __overrides = __sub_dac_abs_overrides))
   # Subcomponent dbfmax of type BlockComponents.Sources.Constant
-  dbfmax_overrides = __pop_subcomponent_overrides!(__overrides, "dbfmax")
-  push!(__systems, @named dbfmax = BlockComponents.Sources.Constant(; k=DBFMAX, __overrides = dbfmax_overrides))
+  __sub_dbfmax_overrides = __pop_subcomponent_overrides!(__overrides, "dbfmax")
+  push!(__systems, @named dbfmax = BlockComponents.Sources.Constant(; k=DBFMAX, __overrides = __sub_dbfmax_overrides))
   # Subcomponent sbauth of type BlockComponents.Math.Add
-  sbauth_overrides = __pop_subcomponent_overrides!(__overrides, "sbauth")
-  push!(__systems, @named sbauth = BlockComponents.Math.Add(; k2=-1.0, __overrides = sbauth_overrides))
+  __sub_sbauth_overrides = __pop_subcomponent_overrides!(__overrides, "sbauth")
+  push!(__systems, @named sbauth = BlockComponents.Math.Add(; k2=-1.0, __overrides = __sub_sbauth_overrides))
   # Subcomponent dsb_l of type HL20Demo.AdjustableUpperLimit
-  dsb_l_overrides = __pop_subcomponent_overrides!(__overrides, "dsb_l")
-  push!(__systems, @named dsb_l = HL20Demo.AdjustableUpperLimit(; u_min=0.001, __overrides = dsb_l_overrides))
+  __sub_dsb_l_overrides = __pop_subcomponent_overrides!(__overrides, "dsb_l")
+  push!(__systems, @named dsb_l = HL20Demo.AdjustableUpperLimit(; u_min=0.001, __overrides = __sub_dsb_l_overrides))
   # Subcomponent sb_low of type BlockComponents.Math.Gain
-  sb_low_overrides = __pop_subcomponent_overrides!(__overrides, "sb_low")
-  push!(__systems, @named sb_low = BlockComponents.Math.Gain(; k=-0.333, __overrides = sb_low_overrides))
+  __sub_sb_low_overrides = __pop_subcomponent_overrides!(__overrides, "sb_low")
+  push!(__systems, @named sb_low = BlockComponents.Math.Gain(; k=-0.333, __overrides = __sub_sb_low_overrides))
   # Subcomponent sb_hi1 of type BlockComponents.Math.Gain
-  sb_hi1_overrides = __pop_subcomponent_overrides!(__overrides, "sb_hi1")
-  push!(__systems, @named sb_hi1 = BlockComponents.Math.Gain(; k=-1.0, __overrides = sb_hi1_overrides))
+  __sub_sb_hi1_overrides = __pop_subcomponent_overrides!(__overrides, "sb_hi1")
+  push!(__systems, @named sb_hi1 = BlockComponents.Math.Gain(; k=-1.0, __overrides = __sub_sb_hi1_overrides))
   # Subcomponent sb_hi2 of type BlockComponents.Sources.Constant
-  sb_hi2_overrides = __pop_subcomponent_overrides!(__overrides, "sb_hi2")
-  push!(__systems, @named sb_hi2 = BlockComponents.Sources.Constant(; k=Float64(10.0), __overrides = sb_hi2_overrides))
+  __sub_sb_hi2_overrides = __pop_subcomponent_overrides!(__overrides, "sb_hi2")
+  push!(__systems, @named sb_hi2 = BlockComponents.Sources.Constant(; k=Float64(10.0), __overrides = __sub_sb_hi2_overrides))
   # Subcomponent sb_hi of type BlockComponents.Math.Add
-  sb_hi_overrides = __pop_subcomponent_overrides!(__overrides, "sb_hi")
-  push!(__systems, @named sb_hi = BlockComponents.Math.Add(; __overrides = sb_hi_overrides))
+  __sub_sb_hi_overrides = __pop_subcomponent_overrides!(__overrides, "sb_hi")
+  push!(__systems, @named sb_hi = BlockComponents.Math.Add(; __overrides = __sub_sb_hi_overrides))
   # Subcomponent sb_sel of type HL20Demo.Switch
-  sb_sel_overrides = __pop_subcomponent_overrides!(__overrides, "sb_sel")
-  push!(__systems, @named sb_sel = HL20Demo.Switch(; threshold=Float64(15.0), __overrides = sb_sel_overrides))
+  __sub_sb_sel_overrides = __pop_subcomponent_overrides!(__overrides, "sb_sel")
+  push!(__systems, @named sb_sel = HL20Demo.Switch(; threshold=Float64(15.0), __overrides = __sub_sb_sel_overrides))
   # Subcomponent dul_lim of type BlockComponents.Nonlinear.Limiter
-  dul_lim_overrides = __pop_subcomponent_overrides!(__overrides, "dul_lim")
-  push!(__systems, @named dul_lim = BlockComponents.Nonlinear.Limiter(; y_min=-100.0, y_max=Float64(0.0), __overrides = dul_lim_overrides))
+  __sub_dul_lim_overrides = __pop_subcomponent_overrides!(__overrides, "dul_lim")
+  push!(__systems, @named dul_lim = BlockComponents.Nonlinear.Limiter(; y_min=-100.0, y_max=Float64(0.0), __overrides = __sub_dul_lim_overrides))
   # Subcomponent dll_lim of type BlockComponents.Nonlinear.Limiter
-  dll_lim_overrides = __pop_subcomponent_overrides!(__overrides, "dll_lim")
-  push!(__systems, @named dll_lim = BlockComponents.Nonlinear.Limiter(; y_min=Float64(0.0), y_max=Float64(100.0), __overrides = dll_lim_overrides))
+  __sub_dll_lim_overrides = __pop_subcomponent_overrides!(__overrides, "dll_lim")
+  push!(__systems, @named dll_lim = BlockComponents.Nonlinear.Limiter(; y_min=Float64(0.0), y_max=Float64(100.0), __overrides = __sub_dll_lim_overrides))
   # Subcomponent dur_neg of type BlockComponents.Math.Gain
-  dur_neg_overrides = __pop_subcomponent_overrides!(__overrides, "dur_neg")
-  push!(__systems, @named dur_neg = BlockComponents.Math.Gain(; k=-1.0, __overrides = dur_neg_overrides))
+  __sub_dur_neg_overrides = __pop_subcomponent_overrides!(__overrides, "dur_neg")
+  push!(__systems, @named dur_neg = BlockComponents.Math.Gain(; k=-1.0, __overrides = __sub_dur_neg_overrides))
   # Subcomponent dur_lim of type BlockComponents.Nonlinear.Limiter
-  dur_lim_overrides = __pop_subcomponent_overrides!(__overrides, "dur_lim")
-  push!(__systems, @named dur_lim = BlockComponents.Nonlinear.Limiter(; y_min=-100.0, y_max=Float64(0.0), __overrides = dur_lim_overrides))
+  __sub_dur_lim_overrides = __pop_subcomponent_overrides!(__overrides, "dur_lim")
+  push!(__systems, @named dur_lim = BlockComponents.Nonlinear.Limiter(; y_min=-100.0, y_max=Float64(0.0), __overrides = __sub_dur_lim_overrides))
   # Subcomponent dlr_lim of type BlockComponents.Nonlinear.Limiter
-  dlr_lim_overrides = __pop_subcomponent_overrides!(__overrides, "dlr_lim")
-  push!(__systems, @named dlr_lim = BlockComponents.Nonlinear.Limiter(; y_min=Float64(0.0), y_max=Float64(100.0), __overrides = dlr_lim_overrides))
+  __sub_dlr_lim_overrides = __pop_subcomponent_overrides!(__overrides, "dlr_lim")
+  push!(__systems, @named dlr_lim = BlockComponents.Nonlinear.Limiter(; y_min=Float64(0.0), y_max=Float64(100.0), __overrides = __sub_dlr_lim_overrides))
   # Subcomponent duf_p15 of type BlockComponents.Sources.Constant
-  duf_p15_overrides = __pop_subcomponent_overrides!(__overrides, "duf_p15")
-  push!(__systems, @named duf_p15 = BlockComponents.Sources.Constant(; k=Float64(15.0), __overrides = duf_p15_overrides))
+  __sub_duf_p15_overrides = __pop_subcomponent_overrides!(__overrides, "duf_p15")
+  push!(__systems, @named duf_p15 = BlockComponents.Sources.Constant(; k=Float64(15.0), __overrides = __sub_duf_p15_overrides))
   # Subcomponent duf_sum of type BlockComponents.Math.Add
-  duf_sum_overrides = __pop_subcomponent_overrides!(__overrides, "duf_sum")
-  push!(__systems, @named duf_sum = BlockComponents.Math.Add(; __overrides = duf_sum_overrides))
+  __sub_duf_sum_overrides = __pop_subcomponent_overrides!(__overrides, "duf_sum")
+  push!(__systems, @named duf_sum = BlockComponents.Math.Add(; __overrides = __sub_duf_sum_overrides))
   # Subcomponent duf_sel of type HL20Demo.Switch
-  duf_sel_overrides = __pop_subcomponent_overrides!(__overrides, "duf_sel")
-  push!(__systems, @named duf_sel = HL20Demo.Switch(; threshold=-15.0, __overrides = duf_sel_overrides))
+  __sub_duf_sel_overrides = __pop_subcomponent_overrides!(__overrides, "duf_sel")
+  push!(__systems, @named duf_sel = HL20Demo.Switch(; threshold=-15.0, __overrides = __sub_duf_sel_overrides))
   # Subcomponent duf_zero of type BlockComponents.Sources.Constant
-  duf_zero_overrides = __pop_subcomponent_overrides!(__overrides, "duf_zero")
-  push!(__systems, @named duf_zero = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = duf_zero_overrides))
+  __sub_duf_zero_overrides = __pop_subcomponent_overrides!(__overrides, "duf_zero")
+  push!(__systems, @named duf_zero = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = __sub_duf_zero_overrides))
   # Subcomponent dlf_m15 of type BlockComponents.Sources.Constant
-  dlf_m15_overrides = __pop_subcomponent_overrides!(__overrides, "dlf_m15")
-  push!(__systems, @named dlf_m15 = BlockComponents.Sources.Constant(; k=-15.0, __overrides = dlf_m15_overrides))
+  __sub_dlf_m15_overrides = __pop_subcomponent_overrides!(__overrides, "dlf_m15")
+  push!(__systems, @named dlf_m15 = BlockComponents.Sources.Constant(; k=-15.0, __overrides = __sub_dlf_m15_overrides))
   # Subcomponent dlf_sum of type BlockComponents.Math.Add
-  dlf_sum_overrides = __pop_subcomponent_overrides!(__overrides, "dlf_sum")
-  push!(__systems, @named dlf_sum = BlockComponents.Math.Add(; __overrides = dlf_sum_overrides))
+  __sub_dlf_sum_overrides = __pop_subcomponent_overrides!(__overrides, "dlf_sum")
+  push!(__systems, @named dlf_sum = BlockComponents.Math.Add(; __overrides = __sub_dlf_sum_overrides))
   # Subcomponent dlf_sel of type HL20Demo.Switch
-  dlf_sel_overrides = __pop_subcomponent_overrides!(__overrides, "dlf_sel")
-  push!(__systems, @named dlf_sel = HL20Demo.Switch(; threshold=Float64(15.0), __overrides = dlf_sel_overrides))
+  __sub_dlf_sel_overrides = __pop_subcomponent_overrides!(__overrides, "dlf_sel")
+  push!(__systems, @named dlf_sel = HL20Demo.Switch(; threshold=Float64(15.0), __overrides = __sub_dlf_sel_overrides))
   # Subcomponent dlf_zero of type BlockComponents.Sources.Constant
-  dlf_zero_overrides = __pop_subcomponent_overrides!(__overrides, "dlf_zero")
-  push!(__systems, @named dlf_zero = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = dlf_zero_overrides))
+  __sub_dlf_zero_overrides = __pop_subcomponent_overrides!(__overrides, "dlf_zero")
+  push!(__systems, @named dlf_zero = BlockComponents.Sources.Constant(; k=Float64(0.0), __overrides = __sub_dlf_zero_overrides))
   # Subcomponent dulc of type BlockComponents.Math.Add3
-  dulc_overrides = __pop_subcomponent_overrides!(__overrides, "dulc")
-  push!(__systems, @named dulc = BlockComponents.Math.Add3(; __overrides = dulc_overrides))
+  __sub_dulc_overrides = __pop_subcomponent_overrides!(__overrides, "dulc")
+  push!(__systems, @named dulc = BlockComponents.Math.Add3(; __overrides = __sub_dulc_overrides))
   # Subcomponent durc of type BlockComponents.Math.Add3
-  durc_overrides = __pop_subcomponent_overrides!(__overrides, "durc")
-  push!(__systems, @named durc = BlockComponents.Math.Add3(; __overrides = durc_overrides))
+  __sub_durc_overrides = __pop_subcomponent_overrides!(__overrides, "durc")
+  push!(__systems, @named durc = BlockComponents.Math.Add3(; __overrides = __sub_durc_overrides))
   # Subcomponent dllc of type BlockComponents.Math.Add3
-  dllc_overrides = __pop_subcomponent_overrides!(__overrides, "dllc")
-  push!(__systems, @named dllc = BlockComponents.Math.Add3(; __overrides = dllc_overrides))
+  __sub_dllc_overrides = __pop_subcomponent_overrides!(__overrides, "dllc")
+  push!(__systems, @named dllc = BlockComponents.Math.Add3(; __overrides = __sub_dllc_overrides))
   # Subcomponent dlrc of type BlockComponents.Math.Add3
-  dlrc_overrides = __pop_subcomponent_overrides!(__overrides, "dlrc")
-  push!(__systems, @named dlrc = BlockComponents.Math.Add3(; __overrides = dlrc_overrides))
+  __sub_dlrc_overrides = __pop_subcomponent_overrides!(__overrides, "dlrc")
+  push!(__systems, @named dlrc = BlockComponents.Math.Add3(; __overrides = __sub_dlrc_overrides))
   # Subcomponent le_fo of type BlockComponents.Continuous.FirstOrder
-  le_fo_overrides = __pop_subcomponent_overrides!(__overrides, "le_fo")
-  push!(__systems, @named le_fo = BlockComponents.Continuous.FirstOrder(; T=0.05, k=Float64(1.0), __overrides = le_fo_overrides))
+  __sub_le_fo_overrides = __pop_subcomponent_overrides!(__overrides, "le_fo")
+  push!(__systems, @named le_fo = BlockComponents.Continuous.FirstOrder(; T=0.05, k=Float64(1.0), __overrides = __sub_le_fo_overrides))
   # Subcomponent re_fo of type BlockComponents.Continuous.FirstOrder
-  re_fo_overrides = __pop_subcomponent_overrides!(__overrides, "re_fo")
-  push!(__systems, @named re_fo = BlockComponents.Continuous.FirstOrder(; T=0.05, k=Float64(1.0), __overrides = re_fo_overrides))
+  __sub_re_fo_overrides = __pop_subcomponent_overrides!(__overrides, "re_fo")
+  push!(__systems, @named re_fo = BlockComponents.Continuous.FirstOrder(; T=0.05, k=Float64(1.0), __overrides = __sub_re_fo_overrides))
   # Subcomponent ul_fo of type BlockComponents.Continuous.FirstOrder
-  ul_fo_overrides = __pop_subcomponent_overrides!(__overrides, "ul_fo")
-  push!(__systems, @named ul_fo = BlockComponents.Continuous.FirstOrder(; T=0.05, k=Float64(1.0), __overrides = ul_fo_overrides))
+  __sub_ul_fo_overrides = __pop_subcomponent_overrides!(__overrides, "ul_fo")
+  push!(__systems, @named ul_fo = BlockComponents.Continuous.FirstOrder(; T=0.05, k=Float64(1.0), __overrides = __sub_ul_fo_overrides))
   # Subcomponent ur_fo of type BlockComponents.Continuous.FirstOrder
-  ur_fo_overrides = __pop_subcomponent_overrides!(__overrides, "ur_fo")
-  push!(__systems, @named ur_fo = BlockComponents.Continuous.FirstOrder(; T=0.05, k=Float64(1.0), __overrides = ur_fo_overrides))
+  __sub_ur_fo_overrides = __pop_subcomponent_overrides!(__overrides, "ur_fo")
+  push!(__systems, @named ur_fo = BlockComponents.Continuous.FirstOrder(; T=0.05, k=Float64(1.0), __overrides = __sub_ur_fo_overrides))
   # Subcomponent ll_fo of type BlockComponents.Continuous.FirstOrder
-  ll_fo_overrides = __pop_subcomponent_overrides!(__overrides, "ll_fo")
-  push!(__systems, @named ll_fo = BlockComponents.Continuous.FirstOrder(; T=0.05, k=Float64(1.0), __overrides = ll_fo_overrides))
+  __sub_ll_fo_overrides = __pop_subcomponent_overrides!(__overrides, "ll_fo")
+  push!(__systems, @named ll_fo = BlockComponents.Continuous.FirstOrder(; T=0.05, k=Float64(1.0), __overrides = __sub_ll_fo_overrides))
   # Subcomponent lr_fo of type BlockComponents.Continuous.FirstOrder
-  lr_fo_overrides = __pop_subcomponent_overrides!(__overrides, "lr_fo")
-  push!(__systems, @named lr_fo = BlockComponents.Continuous.FirstOrder(; T=0.05, k=Float64(1.0), __overrides = lr_fo_overrides))
+  __sub_lr_fo_overrides = __pop_subcomponent_overrides!(__overrides, "lr_fo")
+  push!(__systems, @named lr_fo = BlockComponents.Continuous.FirstOrder(; T=0.05, k=Float64(1.0), __overrides = __sub_lr_fo_overrides))
   # Subcomponent dr_fo of type BlockComponents.Continuous.FirstOrder
-  dr_fo_overrides = __pop_subcomponent_overrides!(__overrides, "dr_fo")
-  push!(__systems, @named dr_fo = BlockComponents.Continuous.FirstOrder(; T=0.05, k=Float64(1.0), __overrides = dr_fo_overrides))
+  __sub_dr_fo_overrides = __pop_subcomponent_overrides!(__overrides, "dr_fo")
+  push!(__systems, @named dr_fo = BlockComponents.Continuous.FirstOrder(; T=0.05, k=Float64(1.0), __overrides = __sub_dr_fo_overrides))
   # Subcomponent le_sr of type BlockComponents.Nonlinear.SlewRateLimiter
-  le_sr_overrides = __pop_subcomponent_overrides!(__overrides, "le_sr")
-  push!(__systems, @named le_sr = BlockComponents.Nonlinear.SlewRateLimiter(; rising=Float64(20.0), falling=-20.0, td=0.01, __overrides = le_sr_overrides))
+  __sub_le_sr_overrides = __pop_subcomponent_overrides!(__overrides, "le_sr")
+  push!(__systems, @named le_sr = BlockComponents.Nonlinear.SlewRateLimiter(; rising=Float64(20.0), falling=-20.0, td=0.01, __overrides = __sub_le_sr_overrides))
   # Subcomponent re_sr of type BlockComponents.Nonlinear.SlewRateLimiter
-  re_sr_overrides = __pop_subcomponent_overrides!(__overrides, "re_sr")
-  push!(__systems, @named re_sr = BlockComponents.Nonlinear.SlewRateLimiter(; rising=Float64(20.0), falling=-20.0, td=0.01, __overrides = re_sr_overrides))
+  __sub_re_sr_overrides = __pop_subcomponent_overrides!(__overrides, "re_sr")
+  push!(__systems, @named re_sr = BlockComponents.Nonlinear.SlewRateLimiter(; rising=Float64(20.0), falling=-20.0, td=0.01, __overrides = __sub_re_sr_overrides))
   # Subcomponent ul_sr of type BlockComponents.Nonlinear.SlewRateLimiter
-  ul_sr_overrides = __pop_subcomponent_overrides!(__overrides, "ul_sr")
-  push!(__systems, @named ul_sr = BlockComponents.Nonlinear.SlewRateLimiter(; rising=Float64(20.0), falling=-20.0, td=0.01, __overrides = ul_sr_overrides))
+  __sub_ul_sr_overrides = __pop_subcomponent_overrides!(__overrides, "ul_sr")
+  push!(__systems, @named ul_sr = BlockComponents.Nonlinear.SlewRateLimiter(; rising=Float64(20.0), falling=-20.0, td=0.01, __overrides = __sub_ul_sr_overrides))
   # Subcomponent ur_sr of type BlockComponents.Nonlinear.SlewRateLimiter
-  ur_sr_overrides = __pop_subcomponent_overrides!(__overrides, "ur_sr")
-  push!(__systems, @named ur_sr = BlockComponents.Nonlinear.SlewRateLimiter(; rising=Float64(20.0), falling=-20.0, td=0.01, __overrides = ur_sr_overrides))
+  __sub_ur_sr_overrides = __pop_subcomponent_overrides!(__overrides, "ur_sr")
+  push!(__systems, @named ur_sr = BlockComponents.Nonlinear.SlewRateLimiter(; rising=Float64(20.0), falling=-20.0, td=0.01, __overrides = __sub_ur_sr_overrides))
   # Subcomponent ll_sr of type BlockComponents.Nonlinear.SlewRateLimiter
-  ll_sr_overrides = __pop_subcomponent_overrides!(__overrides, "ll_sr")
-  push!(__systems, @named ll_sr = BlockComponents.Nonlinear.SlewRateLimiter(; rising=Float64(20.0), falling=-20.0, td=0.01, __overrides = ll_sr_overrides))
+  __sub_ll_sr_overrides = __pop_subcomponent_overrides!(__overrides, "ll_sr")
+  push!(__systems, @named ll_sr = BlockComponents.Nonlinear.SlewRateLimiter(; rising=Float64(20.0), falling=-20.0, td=0.01, __overrides = __sub_ll_sr_overrides))
   # Subcomponent lr_sr of type BlockComponents.Nonlinear.SlewRateLimiter
-  lr_sr_overrides = __pop_subcomponent_overrides!(__overrides, "lr_sr")
-  push!(__systems, @named lr_sr = BlockComponents.Nonlinear.SlewRateLimiter(; rising=Float64(20.0), falling=-20.0, td=0.01, __overrides = lr_sr_overrides))
+  __sub_lr_sr_overrides = __pop_subcomponent_overrides!(__overrides, "lr_sr")
+  push!(__systems, @named lr_sr = BlockComponents.Nonlinear.SlewRateLimiter(; rising=Float64(20.0), falling=-20.0, td=0.01, __overrides = __sub_lr_sr_overrides))
   # Subcomponent dr_sr of type BlockComponents.Nonlinear.SlewRateLimiter
-  dr_sr_overrides = __pop_subcomponent_overrides!(__overrides, "dr_sr")
-  push!(__systems, @named dr_sr = BlockComponents.Nonlinear.SlewRateLimiter(; rising=Float64(20.0), falling=-20.0, td=0.01, __overrides = dr_sr_overrides))
+  __sub_dr_sr_overrides = __pop_subcomponent_overrides!(__overrides, "dr_sr")
+  push!(__systems, @named dr_sr = BlockComponents.Nonlinear.SlewRateLimiter(; rising=Float64(20.0), falling=-20.0, td=0.01, __overrides = __sub_dr_sr_overrides))
   # Subcomponent le_lim of type BlockComponents.Nonlinear.Limiter
-  le_lim_overrides = __pop_subcomponent_overrides!(__overrides, "le_lim")
-  push!(__systems, @named le_lim = BlockComponents.Nonlinear.Limiter(; y_min=-30.0, y_max=Float64(30.0), __overrides = le_lim_overrides))
+  __sub_le_lim_overrides = __pop_subcomponent_overrides!(__overrides, "le_lim")
+  push!(__systems, @named le_lim = BlockComponents.Nonlinear.Limiter(; y_min=-30.0, y_max=Float64(30.0), __overrides = __sub_le_lim_overrides))
   # Subcomponent re_lim of type BlockComponents.Nonlinear.Limiter
-  re_lim_overrides = __pop_subcomponent_overrides!(__overrides, "re_lim")
-  push!(__systems, @named re_lim = BlockComponents.Nonlinear.Limiter(; y_min=-30.0, y_max=Float64(30.0), __overrides = re_lim_overrides))
+  __sub_re_lim_overrides = __pop_subcomponent_overrides!(__overrides, "re_lim")
+  push!(__systems, @named re_lim = BlockComponents.Nonlinear.Limiter(; y_min=-30.0, y_max=Float64(30.0), __overrides = __sub_re_lim_overrides))
   # Subcomponent ul_lim of type BlockComponents.Nonlinear.Limiter
-  ul_lim_overrides = __pop_subcomponent_overrides!(__overrides, "ul_lim")
-  push!(__systems, @named ul_lim = BlockComponents.Nonlinear.Limiter(; y_min=-60.0, y_max=Float64(0.0), __overrides = ul_lim_overrides))
+  __sub_ul_lim_overrides = __pop_subcomponent_overrides!(__overrides, "ul_lim")
+  push!(__systems, @named ul_lim = BlockComponents.Nonlinear.Limiter(; y_min=-60.0, y_max=Float64(0.0), __overrides = __sub_ul_lim_overrides))
   # Subcomponent ur_lim of type BlockComponents.Nonlinear.Limiter
-  ur_lim_overrides = __pop_subcomponent_overrides!(__overrides, "ur_lim")
-  push!(__systems, @named ur_lim = BlockComponents.Nonlinear.Limiter(; y_min=-60.0, y_max=Float64(0.0), __overrides = ur_lim_overrides))
+  __sub_ur_lim_overrides = __pop_subcomponent_overrides!(__overrides, "ur_lim")
+  push!(__systems, @named ur_lim = BlockComponents.Nonlinear.Limiter(; y_min=-60.0, y_max=Float64(0.0), __overrides = __sub_ur_lim_overrides))
   # Subcomponent ll_lim of type BlockComponents.Nonlinear.Limiter
-  ll_lim_overrides = __pop_subcomponent_overrides!(__overrides, "ll_lim")
-  push!(__systems, @named ll_lim = BlockComponents.Nonlinear.Limiter(; y_min=Float64(0.0), y_max=Float64(60.0), __overrides = ll_lim_overrides))
+  __sub_ll_lim_overrides = __pop_subcomponent_overrides!(__overrides, "ll_lim")
+  push!(__systems, @named ll_lim = BlockComponents.Nonlinear.Limiter(; y_min=Float64(0.0), y_max=Float64(60.0), __overrides = __sub_ll_lim_overrides))
   # Subcomponent lr_lim of type BlockComponents.Nonlinear.Limiter
-  lr_lim_overrides = __pop_subcomponent_overrides!(__overrides, "lr_lim")
-  push!(__systems, @named lr_lim = BlockComponents.Nonlinear.Limiter(; y_min=Float64(0.0), y_max=Float64(60.0), __overrides = lr_lim_overrides))
+  __sub_lr_lim_overrides = __pop_subcomponent_overrides!(__overrides, "lr_lim")
+  push!(__systems, @named lr_lim = BlockComponents.Nonlinear.Limiter(; y_min=Float64(0.0), y_max=Float64(60.0), __overrides = __sub_lr_lim_overrides))
   # Subcomponent dr_lim of type BlockComponents.Nonlinear.Limiter
-  dr_lim_overrides = __pop_subcomponent_overrides!(__overrides, "dr_lim")
-  push!(__systems, @named dr_lim = BlockComponents.Nonlinear.Limiter(; y_min=-30.0, y_max=Float64(30.0), __overrides = dr_lim_overrides))
+  __sub_dr_lim_overrides = __pop_subcomponent_overrides!(__overrides, "dr_lim")
+  push!(__systems, @named dr_lim = BlockComponents.Nonlinear.Limiter(; y_min=-30.0, y_max=Float64(30.0), __overrides = __sub_dr_lim_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

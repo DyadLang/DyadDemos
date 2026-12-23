@@ -390,41 +390,41 @@ Thermal model of a house with inputs for heat from heater and solar irradiance
   push!(__systems, @named interior = __Dyad__HeatPort())
   push!(__systems, @named wall_surface = __Dyad__HeatPort())
   # Subcomponent thermal_mass of type ThermalComponents.Components.HeatCapacitor
-  thermal_mass_overrides = __pop_subcomponent_overrides!(__overrides, "thermal_mass")
-  push!(__systems, @named thermal_mass = ThermalComponents.Components.HeatCapacitor(; C=C_tot, T0=T_initial, __overrides = thermal_mass_overrides))
+  __sub_thermal_mass_overrides = __pop_subcomponent_overrides!(__overrides, "thermal_mass")
+  push!(__systems, @named thermal_mass = ThermalComponents.Components.HeatCapacitor(; C=C_tot, T0=T_initial, __overrides = __sub_thermal_mass_overrides))
   # Subcomponent solar_input of type ThermalComponents.Sources.PrescribedHeatFlow
-  solar_input_overrides = __pop_subcomponent_overrides!(__overrides, "solar_input")
-  push!(__systems, @named solar_input = ThermalComponents.Sources.PrescribedHeatFlow(; __overrides = solar_input_overrides))
+  __sub_solar_input_overrides = __pop_subcomponent_overrides!(__overrides, "solar_input")
+  push!(__systems, @named solar_input = ThermalComponents.Sources.PrescribedHeatFlow(; __overrides = __sub_solar_input_overrides))
   # Subcomponent heater of type ThermalComponents.Sources.PrescribedHeatFlow
-  heater_overrides = __pop_subcomponent_overrides!(__overrides, "heater")
-  push!(__systems, @named heater = ThermalComponents.Sources.PrescribedHeatFlow(; __overrides = heater_overrides))
+  __sub_heater_overrides = __pop_subcomponent_overrides!(__overrides, "heater")
+  push!(__systems, @named heater = ThermalComponents.Sources.PrescribedHeatFlow(; __overrides = __sub_heater_overrides))
   # Subcomponent internal_gains of type ThermalComponents.Sources.PrescribedHeatFlow
-  internal_gains_overrides = __pop_subcomponent_overrides!(__overrides, "internal_gains")
-  push!(__systems, @named internal_gains = ThermalComponents.Sources.PrescribedHeatFlow(; __overrides = internal_gains_overrides))
+  __sub_internal_gains_overrides = __pop_subcomponent_overrides!(__overrides, "internal_gains")
+  push!(__systems, @named internal_gains = ThermalComponents.Sources.PrescribedHeatFlow(; __overrides = __sub_internal_gains_overrides))
   # Subcomponent window_loss of type ThermalComponents.Components.ThermalConductor
-  window_loss_overrides = __pop_subcomponent_overrides!(__overrides, "window_loss")
-  push!(__systems, @named window_loss = ThermalComponents.Components.ThermalConductor(; G=G_window, __overrides = window_loss_overrides))
+  __sub_window_loss_overrides = __pop_subcomponent_overrides!(__overrides, "window_loss")
+  push!(__systems, @named window_loss = ThermalComponents.Components.ThermalConductor(; G=G_window, __overrides = __sub_window_loss_overrides))
   # Subcomponent door_loss of type ThermalComponents.Components.ThermalConductor
-  door_loss_overrides = __pop_subcomponent_overrides!(__overrides, "door_loss")
-  push!(__systems, @named door_loss = ThermalComponents.Components.ThermalConductor(; G=G_door, __overrides = door_loss_overrides))
+  __sub_door_loss_overrides = __pop_subcomponent_overrides!(__overrides, "door_loss")
+  push!(__systems, @named door_loss = ThermalComponents.Components.ThermalConductor(; G=G_door, __overrides = __sub_door_loss_overrides))
   # Subcomponent roof_loss of type ThermalComponents.Components.ThermalConductor
-  roof_loss_overrides = __pop_subcomponent_overrides!(__overrides, "roof_loss")
-  push!(__systems, @named roof_loss = ThermalComponents.Components.ThermalConductor(; G=G_roof, __overrides = roof_loss_overrides))
+  __sub_roof_loss_overrides = __pop_subcomponent_overrides!(__overrides, "roof_loss")
+  push!(__systems, @named roof_loss = ThermalComponents.Components.ThermalConductor(; G=G_roof, __overrides = __sub_roof_loss_overrides))
   # Subcomponent floor_loss of type ThermalComponents.Components.ThermalConductor
-  floor_loss_overrides = __pop_subcomponent_overrides!(__overrides, "floor_loss")
-  push!(__systems, @named floor_loss = ThermalComponents.Components.ThermalConductor(; G=G_floor, __overrides = floor_loss_overrides))
+  __sub_floor_loss_overrides = __pop_subcomponent_overrides!(__overrides, "floor_loss")
+  push!(__systems, @named floor_loss = ThermalComponents.Components.ThermalConductor(; G=G_floor, __overrides = __sub_floor_loss_overrides))
   # Subcomponent infiltration_loss of type ThermalComponents.Components.ThermalConductor
-  infiltration_loss_overrides = __pop_subcomponent_overrides!(__overrides, "infiltration_loss")
-  push!(__systems, @named infiltration_loss = ThermalComponents.Components.ThermalConductor(; G=G_infiltration, __overrides = infiltration_loss_overrides))
+  __sub_infiltration_loss_overrides = __pop_subcomponent_overrides!(__overrides, "infiltration_loss")
+  push!(__systems, @named infiltration_loss = ThermalComponents.Components.ThermalConductor(; G=G_infiltration, __overrides = __sub_infiltration_loss_overrides))
   # Subcomponent wall_loss of type ThermalComponents.Components.ThermalConductor
-  wall_loss_overrides = __pop_subcomponent_overrides!(__overrides, "wall_loss")
-  push!(__systems, @named wall_loss = ThermalComponents.Components.ThermalConductor(; G=G_wall, __overrides = wall_loss_overrides))
+  __sub_wall_loss_overrides = __pop_subcomponent_overrides!(__overrides, "wall_loss")
+  push!(__systems, @named wall_loss = ThermalComponents.Components.ThermalConductor(; G=G_wall, __overrides = __sub_wall_loss_overrides))
   # Subcomponent wall_convection of type ThermalComponents.Components.ThermalConductor
-  wall_convection_overrides = __pop_subcomponent_overrides!(__overrides, "wall_convection")
-  push!(__systems, @named wall_convection = ThermalComponents.Components.ThermalConductor(; G=G_conv, __overrides = wall_convection_overrides))
+  __sub_wall_convection_overrides = __pop_subcomponent_overrides!(__overrides, "wall_convection")
+  push!(__systems, @named wall_convection = ThermalComponents.Components.ThermalConductor(; G=G_conv, __overrides = __sub_wall_convection_overrides))
   # Subcomponent ambient of type ThermalComponents.Sources.PrescribedTemperature
-  ambient_overrides = __pop_subcomponent_overrides!(__overrides, "ambient")
-  push!(__systems, @named ambient = ThermalComponents.Sources.PrescribedTemperature(; __overrides = ambient_overrides))
+  __sub_ambient_overrides = __pop_subcomponent_overrides!(__overrides, "ambient")
+  push!(__systems, @named ambient = ThermalComponents.Sources.PrescribedTemperature(; __overrides = __sub_ambient_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

@@ -52,11 +52,11 @@
 
   ### Components
   # Subcomponent source of type CFDReducedOrderModeling.RampSource
-  source_overrides = __pop_subcomponent_overrides!(__overrides, "source")
-  push!(__systems, @named source = CFDReducedOrderModeling.RampSource(; height=Float64(400.0), duration=Float64(50.0), start_time=Float64(5.0), __overrides = source_overrides))
+  __sub_source_overrides = __pop_subcomponent_overrides!(__overrides, "source")
+  push!(__systems, @named source = CFDReducedOrderModeling.RampSource(; height=Float64(400.0), duration=Float64(50.0), start_time=Float64(5.0), __overrides = __sub_source_overrides))
   # Subcomponent rom of type CFDReducedOrderModeling.NeuralODEThermalNetworkROM
-  rom_overrides = __pop_subcomponent_overrides!(__overrides, "rom")
-  push!(__systems, @named rom = CFDReducedOrderModeling.NeuralODEThermalNetworkROM(; __overrides = rom_overrides))
+  __sub_rom_overrides = __pop_subcomponent_overrides!(__overrides, "rom")
+  push!(__systems, @named rom = CFDReducedOrderModeling.NeuralODEThermalNetworkROM(; __overrides = __sub_rom_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

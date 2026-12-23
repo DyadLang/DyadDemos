@@ -7,6 +7,7 @@
 @doc Markdown.doc"""
    Normalizer(; name, MAX_TEMP, max_abs_u_q, max_abs_u_d, max_abs_motor_speed, max_abs_i_d, max_abs_i_q, max_abs_torque, __overrides)
 
+
 Input normalisation block for the TNN.
 
 Takes 8 raw data signals plus the *precomputed* `i_s` and `u_s` derived

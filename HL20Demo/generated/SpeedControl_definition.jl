@@ -79,17 +79,17 @@ section 4.1).
 
   ### Components
   # Subcomponent u2 of type BlockComponents.Math.Product
-  u2_overrides = __pop_subcomponent_overrides!(__overrides, "u2")
-  push!(__systems, @named u2 = BlockComponents.Math.Product(; __overrides = u2_overrides))
+  __sub_u2_overrides = __pop_subcomponent_overrides!(__overrides, "u2")
+  push!(__systems, @named u2 = BlockComponents.Math.Product(; __overrides = __sub_u2_overrides))
   # Subcomponent g1 of type BlockComponents.Math.Gain
-  g1_overrides = __pop_subcomponent_overrides!(__overrides, "g1")
-  push!(__systems, @named g1 = BlockComponents.Math.Gain(; k=DSBSF1, __overrides = g1_overrides))
+  __sub_g1_overrides = __pop_subcomponent_overrides!(__overrides, "g1")
+  push!(__systems, @named g1 = BlockComponents.Math.Gain(; k=DSBSF1, __overrides = __sub_g1_overrides))
   # Subcomponent g2 of type BlockComponents.Math.Gain
-  g2_overrides = __pop_subcomponent_overrides!(__overrides, "g2")
-  push!(__systems, @named g2 = BlockComponents.Math.Gain(; k=DSBSF2, __overrides = g2_overrides))
+  __sub_g2_overrides = __pop_subcomponent_overrides!(__overrides, "g2")
+  push!(__systems, @named g2 = BlockComponents.Math.Gain(; k=DSBSF2, __overrides = __sub_g2_overrides))
   # Subcomponent sum of type BlockComponents.Math.Add
-  sum_overrides = __pop_subcomponent_overrides!(__overrides, "sum")
-  push!(__systems, @named sum = BlockComponents.Math.Add(; __overrides = sum_overrides))
+  __sub_sum_overrides = __pop_subcomponent_overrides!(__overrides, "sum")
+  push!(__systems, @named sum = BlockComponents.Math.Add(; __overrides = __sub_sum_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

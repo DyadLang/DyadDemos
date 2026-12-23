@@ -79,17 +79,17 @@
 
   ### Components
   # Subcomponent house of type ThermalHouseDemo.ThermalHouse
-  house_overrides = __pop_subcomponent_overrides!(__overrides, "house")
-  push!(__systems, @named house = ThermalHouseDemo.ThermalHouse(; T_initial=T_indoor, Q_people=Float64(100.0), Q_lighting=Float64(200.0), Q_appliances=Float64(200.0), __overrides = house_overrides))
+  __sub_house_overrides = __pop_subcomponent_overrides!(__overrides, "house")
+  push!(__systems, @named house = ThermalHouseDemo.ThermalHouse(; T_initial=T_indoor, Q_people=Float64(100.0), Q_lighting=Float64(200.0), Q_appliances=Float64(200.0), __overrides = __sub_house_overrides))
   # Subcomponent heater_signal of type BlockComponents.Sources.Constant
-  heater_signal_overrides = __pop_subcomponent_overrides!(__overrides, "heater_signal")
-  push!(__systems, @named heater_signal = BlockComponents.Sources.Constant(; k=Q_heater, __overrides = heater_signal_overrides))
+  __sub_heater_signal_overrides = __pop_subcomponent_overrides!(__overrides, "heater_signal")
+  push!(__systems, @named heater_signal = BlockComponents.Sources.Constant(; k=Q_heater, __overrides = __sub_heater_signal_overrides))
   # Subcomponent solar_signal of type BlockComponents.Sources.Constant
-  solar_signal_overrides = __pop_subcomponent_overrides!(__overrides, "solar_signal")
-  push!(__systems, @named solar_signal = BlockComponents.Sources.Constant(; k=solar_irrad, __overrides = solar_signal_overrides))
+  __sub_solar_signal_overrides = __pop_subcomponent_overrides!(__overrides, "solar_signal")
+  push!(__systems, @named solar_signal = BlockComponents.Sources.Constant(; k=solar_irrad, __overrides = __sub_solar_signal_overrides))
   # Subcomponent ambient_signal of type BlockComponents.Sources.Constant
-  ambient_signal_overrides = __pop_subcomponent_overrides!(__overrides, "ambient_signal")
-  push!(__systems, @named ambient_signal = BlockComponents.Sources.Constant(; k=T_outdoor, __overrides = ambient_signal_overrides))
+  __sub_ambient_signal_overrides = __pop_subcomponent_overrides!(__overrides, "ambient_signal")
+  push!(__systems, @named ambient_signal = BlockComponents.Sources.Constant(; k=T_outdoor, __overrides = __sub_ambient_signal_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

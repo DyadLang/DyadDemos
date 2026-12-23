@@ -79,83 +79,83 @@ control laws consume.
 
   ### Components
   # Subcomponent p_qwqx of type BlockComponents.Math.Product
-  p_qwqx_overrides = __pop_subcomponent_overrides!(__overrides, "p_qwqx")
-  push!(__systems, @named p_qwqx = BlockComponents.Math.Product(; __overrides = p_qwqx_overrides))
+  __sub_p_qwqx_overrides = __pop_subcomponent_overrides!(__overrides, "p_qwqx")
+  push!(__systems, @named p_qwqx = BlockComponents.Math.Product(; __overrides = __sub_p_qwqx_overrides))
   # Subcomponent p_qyqz of type BlockComponents.Math.Product
-  p_qyqz_overrides = __pop_subcomponent_overrides!(__overrides, "p_qyqz")
-  push!(__systems, @named p_qyqz = BlockComponents.Math.Product(; __overrides = p_qyqz_overrides))
+  __sub_p_qyqz_overrides = __pop_subcomponent_overrides!(__overrides, "p_qyqz")
+  push!(__systems, @named p_qyqz = BlockComponents.Math.Product(; __overrides = __sub_p_qyqz_overrides))
   # Subcomponent p_qx2 of type BlockComponents.Math.Product
-  p_qx2_overrides = __pop_subcomponent_overrides!(__overrides, "p_qx2")
-  push!(__systems, @named p_qx2 = BlockComponents.Math.Product(; __overrides = p_qx2_overrides))
+  __sub_p_qx2_overrides = __pop_subcomponent_overrides!(__overrides, "p_qx2")
+  push!(__systems, @named p_qx2 = BlockComponents.Math.Product(; __overrides = __sub_p_qx2_overrides))
   # Subcomponent p_qy2 of type BlockComponents.Math.Product
-  p_qy2_overrides = __pop_subcomponent_overrides!(__overrides, "p_qy2")
-  push!(__systems, @named p_qy2 = BlockComponents.Math.Product(; __overrides = p_qy2_overrides))
+  __sub_p_qy2_overrides = __pop_subcomponent_overrides!(__overrides, "p_qy2")
+  push!(__systems, @named p_qy2 = BlockComponents.Math.Product(; __overrides = __sub_p_qy2_overrides))
   # Subcomponent p_qz2 of type BlockComponents.Math.Product
-  p_qz2_overrides = __pop_subcomponent_overrides!(__overrides, "p_qz2")
-  push!(__systems, @named p_qz2 = BlockComponents.Math.Product(; __overrides = p_qz2_overrides))
+  __sub_p_qz2_overrides = __pop_subcomponent_overrides!(__overrides, "p_qz2")
+  push!(__systems, @named p_qz2 = BlockComponents.Math.Product(; __overrides = __sub_p_qz2_overrides))
   # Subcomponent p_qwqy of type BlockComponents.Math.Product
-  p_qwqy_overrides = __pop_subcomponent_overrides!(__overrides, "p_qwqy")
-  push!(__systems, @named p_qwqy = BlockComponents.Math.Product(; __overrides = p_qwqy_overrides))
+  __sub_p_qwqy_overrides = __pop_subcomponent_overrides!(__overrides, "p_qwqy")
+  push!(__systems, @named p_qwqy = BlockComponents.Math.Product(; __overrides = __sub_p_qwqy_overrides))
   # Subcomponent p_qzqx of type BlockComponents.Math.Product
-  p_qzqx_overrides = __pop_subcomponent_overrides!(__overrides, "p_qzqx")
-  push!(__systems, @named p_qzqx = BlockComponents.Math.Product(; __overrides = p_qzqx_overrides))
+  __sub_p_qzqx_overrides = __pop_subcomponent_overrides!(__overrides, "p_qzqx")
+  push!(__systems, @named p_qzqx = BlockComponents.Math.Product(; __overrides = __sub_p_qzqx_overrides))
   # Subcomponent p_qwqz of type BlockComponents.Math.Product
-  p_qwqz_overrides = __pop_subcomponent_overrides!(__overrides, "p_qwqz")
-  push!(__systems, @named p_qwqz = BlockComponents.Math.Product(; __overrides = p_qwqz_overrides))
+  __sub_p_qwqz_overrides = __pop_subcomponent_overrides!(__overrides, "p_qwqz")
+  push!(__systems, @named p_qwqz = BlockComponents.Math.Product(; __overrides = __sub_p_qwqz_overrides))
   # Subcomponent p_qxqy of type BlockComponents.Math.Product
-  p_qxqy_overrides = __pop_subcomponent_overrides!(__overrides, "p_qxqy")
-  push!(__systems, @named p_qxqy = BlockComponents.Math.Product(; __overrides = p_qxqy_overrides))
+  __sub_p_qxqy_overrides = __pop_subcomponent_overrides!(__overrides, "p_qxqy")
+  push!(__systems, @named p_qxqy = BlockComponents.Math.Product(; __overrides = __sub_p_qxqy_overrides))
   # Subcomponent one_phi of type BlockComponents.Sources.Constant
-  one_phi_overrides = __pop_subcomponent_overrides!(__overrides, "one_phi")
-  push!(__systems, @named one_phi = BlockComponents.Sources.Constant(; k=Float64(1.0), __overrides = one_phi_overrides))
+  __sub_one_phi_overrides = __pop_subcomponent_overrides!(__overrides, "one_phi")
+  push!(__systems, @named one_phi = BlockComponents.Sources.Constant(; k=Float64(1.0), __overrides = __sub_one_phi_overrides))
   # Subcomponent one_psi of type BlockComponents.Sources.Constant
-  one_psi_overrides = __pop_subcomponent_overrides!(__overrides, "one_psi")
-  push!(__systems, @named one_psi = BlockComponents.Sources.Constant(; k=Float64(1.0), __overrides = one_psi_overrides))
+  __sub_one_psi_overrides = __pop_subcomponent_overrides!(__overrides, "one_psi")
+  push!(__systems, @named one_psi = BlockComponents.Sources.Constant(; k=Float64(1.0), __overrides = __sub_one_psi_overrides))
   # Subcomponent phi_num of type BlockComponents.Math.Add
-  phi_num_overrides = __pop_subcomponent_overrides!(__overrides, "phi_num")
-  push!(__systems, @named phi_num = BlockComponents.Math.Add(; k1=Float64(2.0), k2=Float64(2.0), __overrides = phi_num_overrides))
+  __sub_phi_num_overrides = __pop_subcomponent_overrides!(__overrides, "phi_num")
+  push!(__systems, @named phi_num = BlockComponents.Math.Add(; k1=Float64(2.0), k2=Float64(2.0), __overrides = __sub_phi_num_overrides))
   # Subcomponent phi_den of type BlockComponents.Math.Add3
-  phi_den_overrides = __pop_subcomponent_overrides!(__overrides, "phi_den")
-  push!(__systems, @named phi_den = BlockComponents.Math.Add3(; k1=Float64(1.0), k2=-2.0, k3=-2.0, __overrides = phi_den_overrides))
+  __sub_phi_den_overrides = __pop_subcomponent_overrides!(__overrides, "phi_den")
+  push!(__systems, @named phi_den = BlockComponents.Math.Add3(; k1=Float64(1.0), k2=-2.0, k3=-2.0, __overrides = __sub_phi_den_overrides))
   # Subcomponent atan_phi of type BlockComponents.Math.Atan2
-  atan_phi_overrides = __pop_subcomponent_overrides!(__overrides, "atan_phi")
-  push!(__systems, @named atan_phi = BlockComponents.Math.Atan2(; __overrides = atan_phi_overrides))
+  __sub_atan_phi_overrides = __pop_subcomponent_overrides!(__overrides, "atan_phi")
+  push!(__systems, @named atan_phi = BlockComponents.Math.Atan2(; __overrides = __sub_atan_phi_overrides))
   # Subcomponent the_arg of type BlockComponents.Math.Add
-  the_arg_overrides = __pop_subcomponent_overrides!(__overrides, "the_arg")
-  push!(__systems, @named the_arg = BlockComponents.Math.Add(; k1=Float64(2.0), k2=-2.0, __overrides = the_arg_overrides))
+  __sub_the_arg_overrides = __pop_subcomponent_overrides!(__overrides, "the_arg")
+  push!(__systems, @named the_arg = BlockComponents.Math.Add(; k1=Float64(2.0), k2=-2.0, __overrides = __sub_the_arg_overrides))
   # Subcomponent the_clamp of type BlockComponents.Nonlinear.Limiter
-  the_clamp_overrides = __pop_subcomponent_overrides!(__overrides, "the_clamp")
-  push!(__systems, @named the_clamp = BlockComponents.Nonlinear.Limiter(; y_min=-1.0, y_max=Float64(1.0), __overrides = the_clamp_overrides))
+  __sub_the_clamp_overrides = __pop_subcomponent_overrides!(__overrides, "the_clamp")
+  push!(__systems, @named the_clamp = BlockComponents.Nonlinear.Limiter(; y_min=-1.0, y_max=Float64(1.0), __overrides = __sub_the_clamp_overrides))
   # Subcomponent asin_the of type BlockComponents.Math.Asin
-  asin_the_overrides = __pop_subcomponent_overrides!(__overrides, "asin_the")
-  push!(__systems, @named asin_the = BlockComponents.Math.Asin(; __overrides = asin_the_overrides))
+  __sub_asin_the_overrides = __pop_subcomponent_overrides!(__overrides, "asin_the")
+  push!(__systems, @named asin_the = BlockComponents.Math.Asin(; __overrides = __sub_asin_the_overrides))
   # Subcomponent psi_num of type BlockComponents.Math.Add
-  psi_num_overrides = __pop_subcomponent_overrides!(__overrides, "psi_num")
-  push!(__systems, @named psi_num = BlockComponents.Math.Add(; k1=Float64(2.0), k2=Float64(2.0), __overrides = psi_num_overrides))
+  __sub_psi_num_overrides = __pop_subcomponent_overrides!(__overrides, "psi_num")
+  push!(__systems, @named psi_num = BlockComponents.Math.Add(; k1=Float64(2.0), k2=Float64(2.0), __overrides = __sub_psi_num_overrides))
   # Subcomponent psi_den of type BlockComponents.Math.Add3
-  psi_den_overrides = __pop_subcomponent_overrides!(__overrides, "psi_den")
-  push!(__systems, @named psi_den = BlockComponents.Math.Add3(; k1=Float64(1.0), k2=-2.0, k3=-2.0, __overrides = psi_den_overrides))
+  __sub_psi_den_overrides = __pop_subcomponent_overrides!(__overrides, "psi_den")
+  push!(__systems, @named psi_den = BlockComponents.Math.Add3(; k1=Float64(1.0), k2=-2.0, k3=-2.0, __overrides = __sub_psi_den_overrides))
   # Subcomponent atan_psi of type BlockComponents.Math.Atan2
-  atan_psi_overrides = __pop_subcomponent_overrides!(__overrides, "atan_psi")
-  push!(__systems, @named atan_psi = BlockComponents.Math.Atan2(; __overrides = atan_psi_overrides))
+  __sub_atan_psi_overrides = __pop_subcomponent_overrides!(__overrides, "atan_psi")
+  push!(__systems, @named atan_psi = BlockComponents.Math.Atan2(; __overrides = __sub_atan_psi_overrides))
   # Subcomponent phi_to_deg of type BlockComponents.Math.Gain
-  phi_to_deg_overrides = __pop_subcomponent_overrides!(__overrides, "phi_to_deg")
-  push!(__systems, @named phi_to_deg = BlockComponents.Math.Gain(; k=57.29577951308232, __overrides = phi_to_deg_overrides))
+  __sub_phi_to_deg_overrides = __pop_subcomponent_overrides!(__overrides, "phi_to_deg")
+  push!(__systems, @named phi_to_deg = BlockComponents.Math.Gain(; k=57.29577951308232, __overrides = __sub_phi_to_deg_overrides))
   # Subcomponent theta_to_deg of type BlockComponents.Math.Gain
-  theta_to_deg_overrides = __pop_subcomponent_overrides!(__overrides, "theta_to_deg")
-  push!(__systems, @named theta_to_deg = BlockComponents.Math.Gain(; k=57.29577951308232, __overrides = theta_to_deg_overrides))
+  __sub_theta_to_deg_overrides = __pop_subcomponent_overrides!(__overrides, "theta_to_deg")
+  push!(__systems, @named theta_to_deg = BlockComponents.Math.Gain(; k=57.29577951308232, __overrides = __sub_theta_to_deg_overrides))
   # Subcomponent psi_to_deg of type BlockComponents.Math.Gain
-  psi_to_deg_overrides = __pop_subcomponent_overrides!(__overrides, "psi_to_deg")
-  push!(__systems, @named psi_to_deg = BlockComponents.Math.Gain(; k=57.29577951308232, __overrides = psi_to_deg_overrides))
+  __sub_psi_to_deg_overrides = __pop_subcomponent_overrides!(__overrides, "psi_to_deg")
+  push!(__systems, @named psi_to_deg = BlockComponents.Math.Gain(; k=57.29577951308232, __overrides = __sub_psi_to_deg_overrides))
   # Subcomponent s_phi of type BlockComponents.Math.Sin
-  s_phi_overrides = __pop_subcomponent_overrides!(__overrides, "s_phi")
-  push!(__systems, @named s_phi = BlockComponents.Math.Sin(; __overrides = s_phi_overrides))
+  __sub_s_phi_overrides = __pop_subcomponent_overrides!(__overrides, "s_phi")
+  push!(__systems, @named s_phi = BlockComponents.Math.Sin(; __overrides = __sub_s_phi_overrides))
   # Subcomponent c_phi of type BlockComponents.Math.Cos
-  c_phi_overrides = __pop_subcomponent_overrides!(__overrides, "c_phi")
-  push!(__systems, @named c_phi = BlockComponents.Math.Cos(; __overrides = c_phi_overrides))
+  __sub_c_phi_overrides = __pop_subcomponent_overrides!(__overrides, "c_phi")
+  push!(__systems, @named c_phi = BlockComponents.Math.Cos(; __overrides = __sub_c_phi_overrides))
   # Subcomponent c_the of type BlockComponents.Math.Cos
-  c_the_overrides = __pop_subcomponent_overrides!(__overrides, "c_the")
-  push!(__systems, @named c_the = BlockComponents.Math.Cos(; __overrides = c_the_overrides))
+  __sub_c_the_overrides = __pop_subcomponent_overrides!(__overrides, "c_the")
+  push!(__systems, @named c_the = BlockComponents.Math.Cos(; __overrides = __sub_c_the_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

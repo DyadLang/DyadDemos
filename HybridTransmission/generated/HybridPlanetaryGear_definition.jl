@@ -89,7 +89,7 @@
   # Torque balance equation: ring torque in terms of sun torque.
   push!(__eqs, ring.tau ~ ratio * sun.tau)
   # Torque balance equation: carrier torque in terms of sun torque.
-  push!(__eqs, carrier.tau ~ -(1 + ratio) * sun.tau)
+  push!(__eqs, carrier.tau ~ -((1 + ratio) * sun.tau))
 
   # Return completely constructed System
   return System(__eqs, ModelingToolkit.t_nounits, __vars, __params; systems=__systems, initial_conditions=__initial_conditions, guesses=__guesses, name, initialization_eqs=__initialization_eqs, bindings=__bindings, assertions=__assertions)

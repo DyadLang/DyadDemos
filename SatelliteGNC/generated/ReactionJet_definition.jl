@@ -7,6 +7,7 @@
 @doc Markdown.doc"""
    ReactionJet(; name, rx, ry, rz, dx, dy, dz, F_max, __overrides)
 
+
 Single bipropellant reaction jet (thruster) model.
 
 A thruster mounted at position (rx, ry, rz) from the center of mass,

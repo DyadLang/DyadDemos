@@ -79,17 +79,17 @@
 
   ### Components
   # Subcomponent step1 of type BlockComponents.Sources.Step
-  step1_overrides = __pop_subcomponent_overrides!(__overrides, "step1")
-  push!(__systems, @named step1 = BlockComponents.Sources.Step(; height=Float64(25.0), offset=Float64(0.0), start_time=Float64(1.0), __overrides = step1_overrides))
+  __sub_step1_overrides = __pop_subcomponent_overrides!(__overrides, "step1")
+  push!(__systems, @named step1 = BlockComponents.Sources.Step(; height=Float64(25.0), offset=Float64(0.0), start_time=Float64(1.0), __overrides = __sub_step1_overrides))
   # Subcomponent step2 of type BlockComponents.Sources.Step
-  step2_overrides = __pop_subcomponent_overrides!(__overrides, "step2")
-  push!(__systems, @named step2 = BlockComponents.Sources.Step(; height=-15.0, offset=Float64(0.0), start_time=Float64(6.0), __overrides = step2_overrides))
+  __sub_step2_overrides = __pop_subcomponent_overrides!(__overrides, "step2")
+  push!(__systems, @named step2 = BlockComponents.Sources.Step(; height=-15.0, offset=Float64(0.0), start_time=Float64(6.0), __overrides = __sub_step2_overrides))
   # Subcomponent sum_steps of type BlockComponents.Math.Add
-  sum_steps_overrides = __pop_subcomponent_overrides!(__overrides, "sum_steps")
-  push!(__systems, @named sum_steps = BlockComponents.Math.Add(; __overrides = sum_steps_overrides))
+  __sub_sum_steps_overrides = __pop_subcomponent_overrides!(__overrides, "sum_steps")
+  push!(__systems, @named sum_steps = BlockComponents.Math.Add(; __overrides = __sub_sum_steps_overrides))
   # Subcomponent driver of type FrictionBrakeDemo.Driver
-  driver_overrides = __pop_subcomponent_overrides!(__overrides, "driver")
-  push!(__systems, @named driver = FrictionBrakeDemo.Driver(; __overrides = driver_overrides))
+  __sub_driver_overrides = __pop_subcomponent_overrides!(__overrides, "driver")
+  push!(__systems, @named driver = FrictionBrakeDemo.Driver(; __overrides = __sub_driver_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

@@ -233,14 +233,14 @@ the longitudinal coefficients (CL, CD, Cm and the CX/CZ axis rotation), and
 
   ### Components
   # Subcomponent air of type HL20Demo.shared.AeroAirData
-  air_overrides = __pop_subcomponent_overrides!(__overrides, "air")
-  push!(__systems, @named air = HL20Demo.shared.AeroAirData(; CBAR_ft=CBAR_ft, BSPAN_ft=BSPAN_ft, __overrides = air_overrides))
+  __sub_air_overrides = __pop_subcomponent_overrides!(__overrides, "air")
+  push!(__systems, @named air = HL20Demo.shared.AeroAirData(; CBAR_ft=CBAR_ft, BSPAN_ft=BSPAN_ft, __overrides = __sub_air_overrides))
   # Subcomponent lon of type HL20Demo.shared.AeroLongitudinal
-  lon_overrides = __pop_subcomponent_overrides!(__overrides, "lon")
-  push!(__systems, @named lon = HL20Demo.shared.AeroLongitudinal(; DLG=DLG, Cm_bias=Cm_bias, CMQ0=CMQ0, CMQ1=CMQ1, CMQ2=CMQ2, CMQ3=CMQ3, __overrides = lon_overrides))
+  __sub_lon_overrides = __pop_subcomponent_overrides!(__overrides, "lon")
+  push!(__systems, @named lon = HL20Demo.shared.AeroLongitudinal(; DLG=DLG, Cm_bias=Cm_bias, CMQ0=CMQ0, CMQ1=CMQ1, CMQ2=CMQ2, CMQ3=CMQ3, __overrides = __sub_lon_overrides))
   # Subcomponent lat of type HL20Demo.shared.AeroLateralCoeffs
-  lat_overrides = __pop_subcomponent_overrides!(__overrides, "lat")
-  push!(__systems, @named lat = HL20Demo.shared.AeroLateralCoeffs(; DLG=DLG, CNP0=CNP0, CNP1=CNP1, CNP2=CNP2, CNP3=CNP3, CNR0=CNR0, CNR1=CNR1, CNR2=CNR2, CNR3=CNR3, CLP0=CLP0, CLP1=CLP1, CLP2=CLP2, CLP3=CLP3, CLR0=CLR0, CLR1=CLR1, CLR2=CLR2, CLR3=CLR3, __overrides = lat_overrides))
+  __sub_lat_overrides = __pop_subcomponent_overrides!(__overrides, "lat")
+  push!(__systems, @named lat = HL20Demo.shared.AeroLateralCoeffs(; DLG=DLG, CNP0=CNP0, CNP1=CNP1, CNP2=CNP2, CNP3=CNP3, CNR0=CNR0, CNR1=CNR1, CNR2=CNR2, CNR3=CNR3, CLP0=CLP0, CLP1=CLP1, CLP2=CLP2, CLP3=CLP3, CLR0=CLR0, CLR1=CLR1, CLR2=CLR2, CLR3=CLR3, __overrides = __sub_lat_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

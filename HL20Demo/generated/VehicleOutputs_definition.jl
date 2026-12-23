@@ -92,17 +92,17 @@ Body rates to degrees and normal acceleration g.
 
   ### Components
   # Subcomponent p_deg of type BlockComponents.Math.Gain
-  p_deg_overrides = __pop_subcomponent_overrides!(__overrides, "p_deg")
-  push!(__systems, @named p_deg = BlockComponents.Math.Gain(; k=57.29577951308232, __overrides = p_deg_overrides))
+  __sub_p_deg_overrides = __pop_subcomponent_overrides!(__overrides, "p_deg")
+  push!(__systems, @named p_deg = BlockComponents.Math.Gain(; k=57.29577951308232, __overrides = __sub_p_deg_overrides))
   # Subcomponent q_deg of type BlockComponents.Math.Gain
-  q_deg_overrides = __pop_subcomponent_overrides!(__overrides, "q_deg")
-  push!(__systems, @named q_deg = BlockComponents.Math.Gain(; k=57.29577951308232, __overrides = q_deg_overrides))
+  __sub_q_deg_overrides = __pop_subcomponent_overrides!(__overrides, "q_deg")
+  push!(__systems, @named q_deg = BlockComponents.Math.Gain(; k=57.29577951308232, __overrides = __sub_q_deg_overrides))
   # Subcomponent r_deg of type BlockComponents.Math.Gain
-  r_deg_overrides = __pop_subcomponent_overrides!(__overrides, "r_deg")
-  push!(__systems, @named r_deg = BlockComponents.Math.Gain(; k=57.29577951308232, __overrides = r_deg_overrides))
+  __sub_r_deg_overrides = __pop_subcomponent_overrides!(__overrides, "r_deg")
+  push!(__systems, @named r_deg = BlockComponents.Math.Gain(; k=57.29577951308232, __overrides = __sub_r_deg_overrides))
   # Subcomponent nz of type BlockComponents.Math.Gain
-  nz_overrides = __pop_subcomponent_overrides!(__overrides, "nz")
-  push!(__systems, @named nz = BlockComponents.Math.Gain(; k=-1.0 / (mass * g), __overrides = nz_overrides))
+  __sub_nz_overrides = __pop_subcomponent_overrides!(__overrides, "nz")
+  push!(__systems, @named nz = BlockComponents.Math.Gain(; k=-(1.0 / (mass * g)), __overrides = __sub_nz_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

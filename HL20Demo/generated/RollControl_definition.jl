@@ -85,23 +85,23 @@ HL-20 roll-rate damper with asymmetric stick gain (TM-107580 section 4.1).
 
   ### Components
   # Subcomponent gl of type BlockComponents.Math.Gain
-  gl_overrides = __pop_subcomponent_overrides!(__overrides, "gl")
-  push!(__systems, @named gl = BlockComponents.Math.Gain(; k=GDADWL, __overrides = gl_overrides))
+  __sub_gl_overrides = __pop_subcomponent_overrides!(__overrides, "gl")
+  push!(__systems, @named gl = BlockComponents.Math.Gain(; k=GDADWL, __overrides = __sub_gl_overrides))
   # Subcomponent gr of type BlockComponents.Math.Gain
-  gr_overrides = __pop_subcomponent_overrides!(__overrides, "gr")
-  push!(__systems, @named gr = BlockComponents.Math.Gain(; k=GDADWR, __overrides = gr_overrides))
+  __sub_gr_overrides = __pop_subcomponent_overrides!(__overrides, "gr")
+  push!(__systems, @named gr = BlockComponents.Math.Gain(; k=GDADWR, __overrides = __sub_gr_overrides))
   # Subcomponent sel of type HL20Demo.Switch
-  sel_overrides = __pop_subcomponent_overrides!(__overrides, "sel")
-  push!(__systems, @named sel = HL20Demo.Switch(; threshold=Float64(0.0), __overrides = sel_overrides))
+  __sub_sel_overrides = __pop_subcomponent_overrides!(__overrides, "sel")
+  push!(__systems, @named sel = HL20Demo.Switch(; threshold=Float64(0.0), __overrides = __sub_sel_overrides))
   # Subcomponent dap of type BlockComponents.Math.Gain
-  dap_overrides = __pop_subcomponent_overrides!(__overrides, "dap")
-  push!(__systems, @named dap = BlockComponents.Math.Gain(; k=GDAP, __overrides = dap_overrides))
+  __sub_dap_overrides = __pop_subcomponent_overrides!(__overrides, "dap")
+  push!(__systems, @named dap = BlockComponents.Math.Gain(; k=GDAP, __overrides = __sub_dap_overrides))
   # Subcomponent sum of type BlockComponents.Math.Add
-  sum_overrides = __pop_subcomponent_overrides!(__overrides, "sum")
-  push!(__systems, @named sum = BlockComponents.Math.Add(; __overrides = sum_overrides))
+  __sub_sum_overrides = __pop_subcomponent_overrides!(__overrides, "sum")
+  push!(__systems, @named sum = BlockComponents.Math.Add(; __overrides = __sub_sum_overrides))
   # Subcomponent lim of type BlockComponents.Nonlinear.Limiter
-  lim_overrides = __pop_subcomponent_overrides!(__overrides, "lim")
-  push!(__systems, @named lim = BlockComponents.Nonlinear.Limiter(; y_min=-30.0, y_max=Float64(30.0), __overrides = lim_overrides))
+  __sub_lim_overrides = __pop_subcomponent_overrides!(__overrides, "lim")
+  push!(__systems, @named lim = BlockComponents.Nonlinear.Limiter(; y_min=-30.0, y_max=Float64(30.0), __overrides = __sub_lim_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

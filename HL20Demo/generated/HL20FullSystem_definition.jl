@@ -98,23 +98,23 @@ outputs.
 
   ### Components
   # Subcomponent pitch of type HL20Demo.PitchControl
-  pitch_overrides = __pop_subcomponent_overrides!(__overrides, "pitch")
-  push!(__systems, @named pitch = HL20Demo.PitchControl(; DETRIM0=DETRIM0, __overrides = pitch_overrides))
+  __sub_pitch_overrides = __pop_subcomponent_overrides!(__overrides, "pitch")
+  push!(__systems, @named pitch = HL20Demo.PitchControl(; DETRIM0=DETRIM0, __overrides = __sub_pitch_overrides))
   # Subcomponent roll of type HL20Demo.RollControl
-  roll_overrides = __pop_subcomponent_overrides!(__overrides, "roll")
-  push!(__systems, @named roll = HL20Demo.RollControl(; __overrides = roll_overrides))
+  __sub_roll_overrides = __pop_subcomponent_overrides!(__overrides, "roll")
+  push!(__systems, @named roll = HL20Demo.RollControl(; __overrides = __sub_roll_overrides))
   # Subcomponent yaw of type HL20Demo.YawControl
-  yaw_overrides = __pop_subcomponent_overrides!(__overrides, "yaw")
-  push!(__systems, @named yaw = HL20Demo.YawControl(; __overrides = yaw_overrides))
+  __sub_yaw_overrides = __pop_subcomponent_overrides!(__overrides, "yaw")
+  push!(__systems, @named yaw = HL20Demo.YawControl(; __overrides = __sub_yaw_overrides))
   # Subcomponent speed of type HL20Demo.SpeedControl
-  speed_overrides = __pop_subcomponent_overrides!(__overrides, "speed")
-  push!(__systems, @named speed = HL20Demo.SpeedControl(; __overrides = speed_overrides))
+  __sub_speed_overrides = __pop_subcomponent_overrides!(__overrides, "speed")
+  push!(__systems, @named speed = HL20Demo.SpeedControl(; __overrides = __sub_speed_overrides))
   # Subcomponent mixer of type HL20Demo.HL20Mixer
-  mixer_overrides = __pop_subcomponent_overrides!(__overrides, "mixer")
-  push!(__systems, @named mixer = HL20Demo.HL20Mixer(; __overrides = mixer_overrides))
+  __sub_mixer_overrides = __pop_subcomponent_overrides!(__overrides, "mixer")
+  push!(__systems, @named mixer = HL20Demo.HL20Mixer(; __overrides = __sub_mixer_overrides))
   # Subcomponent vehicle of type HL20Demo.HL20Vehicle
-  vehicle_overrides = __pop_subcomponent_overrides!(__overrides, "vehicle")
-  push!(__systems, @named vehicle = HL20Demo.HL20Vehicle(; __overrides = vehicle_overrides))
+  __sub_vehicle_overrides = __pop_subcomponent_overrides!(__overrides, "vehicle")
+  push!(__systems, @named vehicle = HL20Demo.HL20Vehicle(; __overrides = __sub_vehicle_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

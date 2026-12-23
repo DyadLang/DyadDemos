@@ -79,11 +79,11 @@ body-to-inertial rotation matrix). Every product and sum is a wired block.
 
   ### Components
   # Subcomponent dcm of type HL20Demo.QuatToDCM
-  dcm_overrides = __pop_subcomponent_overrides!(__overrides, "dcm")
-  push!(__systems, @named dcm = HL20Demo.QuatToDCM(; __overrides = dcm_overrides))
+  __sub_dcm_overrides = __pop_subcomponent_overrides!(__overrides, "dcm")
+  push!(__systems, @named dcm = HL20Demo.QuatToDCM(; __overrides = __sub_dcm_overrides))
   # Subcomponent mv of type HL20Demo.DCMMatVec
-  mv_overrides = __pop_subcomponent_overrides!(__overrides, "mv")
-  push!(__systems, @named mv = HL20Demo.DCMMatVec(; __overrides = mv_overrides))
+  __sub_mv_overrides = __pop_subcomponent_overrides!(__overrides, "mv")
+  push!(__systems, @named mv = HL20Demo.DCMMatVec(; __overrides = __sub_mv_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

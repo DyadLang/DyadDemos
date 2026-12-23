@@ -22,7 +22,8 @@ metadata {"Dyad": {"tests": {"case1": {"stop": 10, "expect": {"initial": {"T": 3
 end
 
 analysis World
-  extends TransientAnalysis(stop = 10)
+  # Dyad 3.6 defaults to AutoImplicit(); Auto() is ~7x more accurate here, at the same speed.
+  extends TransientAnalysis(stop = 10, alg = ODEAlg.Auto())
   model = Hello(T_inf = T_inf, h = h)
   parameter T_inf::Temperature = 300
   parameter h::CoefficientOfHeatTransfer = 0.7
