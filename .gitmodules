@@ -28,3 +28,6 @@
 [submodule "automotive/SedanDemo"]
 	path = automotive/SedanDemo
 	url = https://github.com/DyadLang/SedanDemo.git
+[submodule "aerospace/HL20Demo"]
+	path = aerospace/HL20Demo
+	url = https://github.com/DyadLang/HL20Demo.git
