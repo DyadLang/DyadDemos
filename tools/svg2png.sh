@@ -6,7 +6,7 @@
 set -e
 IN=$1; OUT=$2; MAX=${3:-1100}
 CH=${CHROME:?set CHROME to a chrome-headless-shell binary}
-HTML=$(mktemp "$TMPDIR/svgwrap.XXXXXX.html")
+HTML=$(mktemp "${TMPDIR:-/tmp}/svgwrap.XXXXXX.html")
 {
   printf '<!doctype html><html><head><style>html,body{margin:0;background:#fff}svg{display:block}</style></head><body>\n'
   cat "$IN"

@@ -43,6 +43,7 @@ reviewer can audit line by line.
 import os, re, sys, functools, subprocess, tempfile
 
 COMPSTART = re.compile(r'\n((?:(?:abstract|test)\s+)?(?:component|model|connector|record|block)\s+)(\w+)')
+# The default refers to a commit on a PR branch; pass --ref if it is not available locally.
 DEFAULT_REF = '2e80df8'
 
 # Reviewed endpoint renames: RENAMES[component][ref_path] = cur_path, where
