@@ -1,0 +1,3 @@
+[submodule "capabilities/MultibodyDemo"]
+	path = capabilities/MultibodyDemo
+	url = https://github.com/DyadLang/MultibodyDemo.git
