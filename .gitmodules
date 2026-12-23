@@ -1,3 +1,6 @@
 [submodule "capabilities/MultibodyDemo"]
 	path = capabilities/MultibodyDemo
 	url = https://github.com/DyadLang/MultibodyDemo.git
+[submodule "capabilities/FIRFilterComponents"]
+	path = capabilities/FIRFilterComponents
+	url = https://github.com/DyadLang/FIRFilterComponents.git

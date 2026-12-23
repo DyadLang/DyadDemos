@@ -81,7 +81,7 @@ for every analysis, metrics, baseline adjustments, and reproduction commands.
 | [HL20Demo](HL20Demo/docs/upgrade-3.5-validation.md) | 0 | Aerodynamic core constructs and all 20 tests pass. Full-flight analyses in the design brief are not implemented; the old standalone core did not construct. |
 | [SatelliteGNC](SatelliteGNC/docs/upgrade-3.5-validation.md) | 7 | All pass; maximum sampled 6-DOF position change 0.014796 m. |
 | [MakieWebinar](MakieWebinar/docs/upgrade-3.5-validation.md) | 19 | All pass; two old oscillator initialization failures repaired. Largest sampled diffusion change 0.002618434. Additional headless PID tuning succeeds (objective 0.000232781). |
-| [FIRFilterComponents](FIRFilterComponents/docs/upgrade-3.5-validation.md) | 2 | Both pass; native clocked-output change ≤2.4794e-11 across all 26 ticks, recurrence error ≤5.56e-17. |
+| [FIRFilterComponents](https://github.com/DyadLang/FIRFilterComponents/blob/main/docs/upgrade-3.5-validation.md) | 2 | Both pass; native clocked-output change ≤2.4794e-11 across all 26 ticks, recurrence error ≤5.56e-17. |
 
 The full QuarterTruck training attempts were interrupted after roughly 23 minutes
 on 3.5 and 17 minutes on 3.4, without a returned result. Its default training
