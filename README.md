@@ -51,7 +51,7 @@ To change a demo, open a pull request in that demo's repository.
 | | Demo | Description |
 |---|---|---|
 | <img src="https://raw.githubusercontent.com/DyadLang/HL20Demo/main/assets/icon.svg" width="48"/> | [**HL20Demo**](https://github.com/DyadLang/HL20Demo) | An aerodynamic core and design brief for building an HL-20 spaceplane simulation with the Dyad Agent; full-flight analyses remain to be implemented. |
-| <img src="https://raw.githubusercontent.com/DyadLang/SatelliteGNC/main/assets/icon.svg" width="48"/> | [**SatelliteGNC**](https://github.com/DyadLang/SatelliteGNC) | A shoebox-sized satellite turning to point at a new target: it works out how fast it is already spinning, then fires eight small thrusters to swing around and hold still, both on its own and while orbiting. |
+| <img src="https://raw.githubusercontent.com/DyadLang/SatelliteGNC/main/assets/icon.svg" width="48"/> | [**SatelliteGNC**](https://github.com/DyadLang/SatelliteGNC) | A small geostationary satellite that is released tumbling, stops its own spin and turns to face its target. Its flight software compiles to a C library, which you can watch flying the satellite in a live 3D view while you hit it with debris or break its thrusters. |
 
 ## Buildings
 
