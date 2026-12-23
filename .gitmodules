@@ -58,3 +58,6 @@
 [submodule "aerospace/RL10AGolden"]
 	path = aerospace/RL10AGolden
 	url = https://github.com/DyadLang/RL10AGolden.git
+[submodule "aerospace/F16FlightControls"]
+	path = aerospace/F16FlightControls
+	url = https://github.com/DyadLang/F16FlightControls.git
