@@ -87,7 +87,7 @@ also occurs on 3.5.0 (QuarterTruckSciML, see below).
 
 | Project / detailed results | Analyses | Result and observed 3.5 → 3.6 changes |
 |---|---:|---|
-| [CoffeeMugDemo](CoffeeMugDemo/docs/upgrade-3.6-validation.md) | 2 | All Success; 10/10 tests; largest change 1.37e-8 °C. |
+| [CoffeeMugDemo](https://github.com/DyadLang/CoffeeMugDemo/blob/main/docs/upgrade-3.6-validation.md) | 2 | All Success; 10/10 tests; largest change 1.37e-8 °C. |
 | [TurkeyDemo](https://github.com/DyadLang/TurkeyDemo/blob/main/docs/upgrade-3.6-validation.md) | 1 | Success on `Auto()`; 6/6 tests; matches 3.5 to 2.7e-9 K (was 3.6e-3 K on the 3.6 default). |
 | [ThermalHouseDemo](https://github.com/DyadLang/ThermalHouseDemo/blob/main/docs/upgrade-3.6-validation.md) | 2 | All Success; 11/11 tests; open-loop house on `Auto()` matches 3.5 to 5.3e-11 K; controlled house (default) heater 7.1e-4 W. |
 | [DynamicSteadyState](https://github.com/DyadLang/DynamicSteadyState/blob/main/docs/upgrade-3.6-validation.md) | 3 | All Success; 15/15 tests; sizing ≤ 2.3e-13 W; diurnal on `Auto()` ≤ 2.5 mK, the same size as either solver's error at the declared 1e-6. |

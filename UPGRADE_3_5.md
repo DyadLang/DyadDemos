@@ -68,7 +68,7 @@ for every analysis, metrics, baseline adjustments, and reproduction commands.
 
 | Project / detailed results | Analyses | Result and observed old/new changes |
 |---|---:|---|
-| [CoffeeMugDemo](CoffeeMugDemo/docs/upgrade-3.5-validation.md) | 2 | Both pass; maximum sampled temperature change 3.25e-9 °C. |
+| [CoffeeMugDemo](https://github.com/DyadLang/CoffeeMugDemo/blob/main/docs/upgrade-3.5-validation.md) | 2 | Both pass; maximum sampled temperature change 3.25e-9 °C. |
 | [TurkeyDemo](https://github.com/DyadLang/TurkeyDemo/blob/main/docs/upgrade-3.5-validation.md) | 1 | Pass; maximum sampled temperature change 1.33e-6 K. |
 | [ThermalHouseDemo](https://github.com/DyadLang/ThermalHouseDemo/blob/main/docs/upgrade-3.5-validation.md) | 2 | Both pass; maximum sampled change 1.05e-8 K / 1.19e-4 W. |
 | [DynamicSteadyState](https://github.com/DyadLang/DynamicSteadyState/blob/main/docs/upgrade-3.5-validation.md) | 3 | All pass; transient change up to 0.00363 K, sizing change up to 2.28e-13 W. |

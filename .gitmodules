@@ -52,3 +52,6 @@
 [submodule "thermal-fluids/TurkeyDemo"]
 	path = thermal-fluids/TurkeyDemo
 	url = https://github.com/DyadLang/TurkeyDemo.git
+[submodule "thermal-fluids/CoffeeMugDemo"]
+	path = thermal-fluids/CoffeeMugDemo
+	url = https://github.com/DyadLang/CoffeeMugDemo.git
