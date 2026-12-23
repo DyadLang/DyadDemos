@@ -13,3 +13,6 @@
 [submodule "automotive/FrictionBrakeDemo"]
 	path = automotive/FrictionBrakeDemo
 	url = https://github.com/DyadLang/FrictionBrakeDemo.git
+[submodule "automotive/HybridTransmission"]
+	path = automotive/HybridTransmission
+	url = https://github.com/DyadLang/HybridTransmission.git
