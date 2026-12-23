@@ -1,7 +1,7 @@
 #!/bin/bash
 # relayout_all.sh OUTROOT [BEFOREDIR]
 # Re-lay out the four SatelliteGNC test harnesses exactly as committed.
-# Run from SatelliteGNC/ with DYAD, TOOLS (scout tools) and CHROME set, after
+# Run from SatelliteGNC/ with DYAD, TOOLS (layout helper scripts) and CHROME set, after
 # set_ports.py / set_boxes.py have given the child components and instances
 # their icon port boxes and sizes. BEFOREDIR holds <Name>.svg renders of the
 # original diagrams (copied in as the "before" pictures).

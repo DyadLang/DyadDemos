@@ -1,10 +1,7 @@
 # FIRFilterComponents layout notes
 
 ## Environment workaround (not committed)
-`DiscreteComponents = "0.6.0"` does not resolve against the available registry. To render and lay out,
-a scratch copy of the project was made outside the repo with the compat relaxed to `"0.5"`. Only
-`dyad/firfilter.dyad` was copied back. `Project.toml` is unchanged. Compiling in the scratch copy
-produced a `generated/` byte-identical to the committed one.
+`DiscreteComponents = "0.6.0"` did not resolve in the layout environment. To render and lay out, a copy of the project was made with the compat relaxed to `"0.5"`. Only `dyad/firfilter.dyad` was copied back. `Project.toml` is unchanged. Compiling in that copy produced a `generated/` byte-identical to the committed one.
 
 | Diagram | Before | What was done | After |
 |---|---|---|---|

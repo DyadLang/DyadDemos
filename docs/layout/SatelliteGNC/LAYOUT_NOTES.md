@@ -59,7 +59,7 @@ Icons (`assets/`):
 
 Every diagram goes through `tools/relayout2.sh COMPONENT OUTDIR ops...`:
 1. `dyad layout extract`;
-2. `edit_problem.py` with the ops (from the scout's layout tools);
+2. `edit_problem.py` with the ops (from the layout helper scripts, not included in this repo);
 3. `dyad layout solve`, whose placements are kept;
 4. `tools/reroute.py`, which replaces every wire route;
 5. `fix_junction_order.py`;
@@ -118,10 +118,10 @@ All four runs share the ops `lock-orientation unpin-ports port-edges`.
 
 ### Reproducing
 
-From the demo root `SatelliteGNC/` at the commit before this change, with the icons from
-`assets/` copied in, and with `DYAD` (Dyad CLI 3.5.0), `TOOLS` (the scout layout
-tools: `edit_problem.py`, `fix_junction_order.py`, `verify_edges.py`,
-`svg2png.sh`) and `CHROME` set:
+From the demo root `SatelliteGNC/` at the last commit before the SatelliteGNC re-layout, with the icons from
+`assets/` copied in, and with `DYAD` (Dyad CLI 3.5.0), `TOOLS` (the directory holding the layout helper scripts
+`edit_problem.py`, `fix_junction_order.py`, `verify_edges.py` and
+`svg2png.sh`, which are not included in this repo) and `CHROME` set:
 
     ../docs/layout/SatelliteGNC/tools/reproduce.sh OUTDIR [BEFORE_SVG_DIR]
 

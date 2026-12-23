@@ -2,12 +2,12 @@
 
 ## How these were produced
 
-Toolchain: Dyad CLI 3.5.0 (`dyad-linux-x64` from the v3.5.0 release of JuliaComputing/dyad-lang,
-checked against `SHA256SUMS.txt`) and `JULIA_EXECUTABLE="julia +dyad-3.5.0"`. The relayout helper scripts (`relayout.sh`, `edit_problem.py`, `fix_junction_order.py`, `verify_edges.py`) came from an external scout toolkit and are not vendored in this repo. The documented recipe is `dyad layout extract`, then edit the problem JSON, then `dyad layout solve`, then `dyad layout apply`. The `relayout.sh` command lines below record the ops used for each diagram.
+Toolchain: Dyad CLI 3.5.0 (`dyad-linux-x64` from the Dyad CLI v3.5.0 release,
+checked against `SHA256SUMS.txt`) and `JULIA_EXECUTABLE="julia +dyad-3.5.0"`. The relayout helper scripts (`relayout.sh`, `edit_problem.py`, `fix_junction_order.py`, `verify_edges.py`) are separate layout helper scripts that are not included in this repo. The documented recipe is `dyad layout extract`, then edit the problem JSON, then `dyad layout solve`, then `dyad layout apply`. The `relayout.sh` command lines below record the ops used for each diagram.
 Run every command from the demo root (the directory with `Project.toml`).
 
 Every diagram uses the same base ops, `lock-orientation unpin-ports port-edges`, plus `pin` constraints
-(and the odd `portEdge`/option) for each block. In this chunk the free hinted solver kept giving
+(and the odd `portEdge`/option) for each block. For these diagrams the free hinted solver kept giving
 scattered layers, wrap-around wires or fractional junction positions. Pinning each block to a planned
 grid position and letting the solver do only the routing gave clean, repeatable results. Pins are in
 half-squares (50 diagram units). The solver translates the whole layout, so only relative positions

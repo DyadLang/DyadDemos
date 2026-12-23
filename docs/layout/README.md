@@ -3,11 +3,12 @@
 Before/after renders and per-demo notes for the Dyad 3.5 autolayout pass.
 
 Toolchain: Dyad CLI 3.5.0 (`dyad layout extract/solve/apply`, `dyad render`), layered solver `dyad-layout` 0.1.1.
+The layouts were made with Dyad 3.5.0. The demos now build with Dyad 3.6.0, and `tools/layout-report` reproduces the layout metrics.
 
 Bugs in 3.5.0 `layout apply` that the notes work around:
 
-1. Arms of multi-way `connect` statements can be attached to the wrong ends. `fix_junction_order.py` repairs this.
-2. `apply` sometimes writes no edges at all. `verify_edges.py` catches it; re-run `apply`.
+1. Arms of multi-way `connect` statements can be attached to the wrong ends. `fix_junction_order.py` (helper script, not included in this repo) repairs this.
+2. `apply` sometimes writes no edges at all. `verify_edges.py` (helper script, not included in this repo) catches it; re-run `apply`.
 
 `apply` also rewrites the whole file, so comments and formatting can be lost. Check the diff and restore them.
 

@@ -1,6 +1,6 @@
 #!/bin/bash
 # relayout2.sh COMPONENT OUTDIR [edit ops...]
-# Same loop as the scout's relayout.sh (extract -> edit_problem.py -> solve ->
+# Same loop as relayout.sh (extract -> edit_problem.py -> solve ->
 # fix_junction_order -> apply -> verify/re-apply -> render), plus one step after
 # solve: reroute.py replaces the solver's wire routes (placements are kept).
 # Options for reroute.py come from $REROUTE (a single string, word-split).
@@ -10,7 +10,7 @@ set -euo pipefail
 COMP=$1 OUT=$2; shift 2
 DYAD=${DYAD:-dyad}
 HERE=$(cd "$(dirname "$0")" && pwd)
-TOOLS=${TOOLS:?set TOOLS to the scout tools dir}
+TOOLS=${TOOLS:?set TOOLS to the layout helper scripts dir}
 LIB=$(sed -n 's/^name = "\(.*\)"/\1/p' Project.toml | head -1)
 NAME=${COMP##*.}
 Q=$COMP; case $COMP in *.*) Q=$LIB.$COMP;; esac

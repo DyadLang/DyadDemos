@@ -9,7 +9,7 @@ Only the changed component blocks were spliced back from `dyad layout apply`'s
 whole-file re-print. `MaxwellBoucWenIsolator` (no sub-components) and `TestTipInTorque`
 (one) have no diagram to lay out.
 
-## Prerequisite fix (separate commit)
+## Prerequisite fix: top-level `tau` input
 
 The four harnesses connected to `model.torque.tau`. The Dyad 3.5 diagram tooling
 rejects that ("Connector reference model.torque.tau isn't supported"), so they could not

@@ -1,7 +1,7 @@
 # MotorTemperatureSciML diagram re-layout
 
 Toolchain: Dyad CLI 3.5.0 (`dyad-linux-x64`, release v3.5.0, SHA256 checked),
-`JULIA_EXECUTABLE="julia +dyad-3.5.0"`, and the scout's `layout-tools`
+`JULIA_EXECUTABLE="julia +dyad-3.5.0"`, and the layout helper scripts (not included in this repo)
 (`relayout.sh`, `edit_problem.py`, `fix_junction_order.py`, `verify_edges.py`,
 `svg2png.sh`). `relayout.sh` is run from the demo root. `PIN(id,x,y)` below is shorthand for
 
@@ -9,7 +9,7 @@ Toolchain: Dyad CLI 3.5.0 (`dyad-linux-x64`, release v3.5.0, SHA256 checked),
 
 Solver coordinates are in half-squares (1 = 50 diagram units).
 
-`before.png` is `main` at f8723d5 and `after.png` is this branch. Both are rendered with
+`before.png` is the diagram before the re-layout (commit f8723d5) and `after.png` is the re-laid-out diagram. Both are rendered with
 `dyad render` and then `svg2png.sh` at 1000 px.
 
 ## Child icon fixes (done first, bottom-up)

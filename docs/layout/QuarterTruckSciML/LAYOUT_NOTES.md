@@ -1,7 +1,7 @@
 # QuarterTruckSciML diagram re-layout
 
 Toolchain: Dyad CLI 3.5.0 (`dyad-linux-x64`, release v3.5.0, SHA256 checked),
-`JULIA_EXECUTABLE="julia +dyad-3.5.0"`, and the scout's `layout-tools`.
+`JULIA_EXECUTABLE="julia +dyad-3.5.0"`, and the layout helper scripts (not included in this repo).
 `relayout.sh` is run from the demo root. `PIN(id,x,y)` below is shorthand for
 
     add:{"id":"pin:ID","kind":{"kind":"pin","componentId":"ID","at":{"x":X,"y":Y}},"strength":{"tier":"required","weight":1}}
@@ -11,7 +11,7 @@ Toolchain: Dyad CLI 3.5.0 (`dyad-linux-x64`, release v3.5.0, SHA256 checked),
     add:{"id":"ord:a:b","kind":{"kind":"order","a":"a","b":"b","dir":"left"},"strength":{"tier":"strong","weight":1}}
 
 Solver coordinates are in half-squares (1 = 50 diagram units). `before.png` is
-`main` at f8723d5 and `after.png` is this branch.
+the diagram before the re-layout (commit f8723d5) and `after.png` is the re-laid-out diagram.
 
 ## Child component fixes (done first, bottom-up)
 
@@ -116,6 +116,6 @@ and `model` at 500..600 × 450..550, a straight wire, matching `TestQuarterTruck
 `model.road.s_ref`. Dyad 3.5.0 refuses both `layout extract` and `render` for
 these (`invalid-reference: Connector reference model.road.s_ref isn't supported`).
 Fixing that means exposing an `s_rel` input on `QuarterTruckConfigurable`, as
-`QuarterTruckFullNN` does. That is a model change, so it's left for a separate PR.
+`QuarterTruckFullNN` does. That is a model change, so it is not part of this re-layout.
 `QuarterTruckFullNN` itself is a top-level model, which AGENTS.md exempts from
 needing an icon, so it still shows the placeholder icon in its test harnesses.

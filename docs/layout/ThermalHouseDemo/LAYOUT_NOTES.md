@@ -2,12 +2,12 @@
 
 ## How these were produced
 
-Toolchain: Dyad CLI 3.5.0 (`dyad-linux-x64` from the v3.5.0 release of JuliaComputing/dyad-lang,
-checked against `SHA256SUMS.txt`) and `JULIA_EXECUTABLE="julia +dyad-3.5.0"`. The relayout helper scripts (`relayout.sh`, `edit_problem.py`, `fix_junction_order.py`, `verify_edges.py`) came from an external scout toolkit and are not vendored in this repo. The documented recipe is `dyad layout extract`, then edit the problem JSON, then `dyad layout solve`, then `dyad layout apply`. The `relayout.sh` command lines below record the ops used for each diagram.
+Toolchain: Dyad CLI 3.5.0 (`dyad-linux-x64` from the Dyad CLI v3.5.0 release,
+checked against `SHA256SUMS.txt`) and `JULIA_EXECUTABLE="julia +dyad-3.5.0"`. The relayout helper scripts (`relayout.sh`, `edit_problem.py`, `fix_junction_order.py`, `verify_edges.py`) are separate layout helper scripts that are not included in this repo. The documented recipe is `dyad layout extract`, then edit the problem JSON, then `dyad layout solve`, then `dyad layout apply`. The `relayout.sh` command lines below record the ops used for each diagram.
 Run every command from the demo root (the directory with `Project.toml`).
 
 Every diagram uses the same base ops, `lock-orientation unpin-ports port-edges`, plus `pin` constraints
-(and the odd `portEdge`/option) for each block. In this chunk the free hinted solver kept giving
+(and the odd `portEdge`/option) for each block. For these diagrams the free hinted solver kept giving
 scattered layers, wrap-around wires or fractional junction positions. Pinning each block to a planned
 grid position and letting the solver do only the routing gave clean, repeatable results. Pins are in
 half-squares (50 diagram units). The solver translates the whole layout, so only relative positions
@@ -182,7 +182,7 @@ relayout.sh ThermalHouseControlled OUTDIR \
 
 **Hand edits after apply:** (1) Moved the feedback wire's bottom run from y=1075 to y=1200 in `connect(house.T_interior, pid.u_m)` (M points `{1425,1075},{575,1075}` became `{1425,1200},{575,1200}`). The router doesn't know about labels and had put it through the big `house` label. (2) Set `"rot": 90` on `solar_irradiance`'s diagram placement, because that port sits on the top edge.
 
-**Result:** Setpoint, then PI, then house, with zero_ff feeding u_ff from above and the measurement feedback looping under the house. 2 crossings, both forced by the topology: the pid->house->pid loop has to enclose either the T_ambient wire or the solar wire, and the Q_heater output branch has to cross the solar drop. `opt:routingRefinement=1`, as the chunk notes suggested.
+**Result:** Setpoint, then PI, then house, with zero_ff feeding u_ff from above and the measurement feedback looping under the house. 2 crossings, both forced by the topology: the pid->house->pid loop has to enclose either the T_ambient wire or the solar wire, and the Q_heater output branch has to cross the solar drop. `opt:routingRefinement=1`.
 
 | before | after |
 |---|---|

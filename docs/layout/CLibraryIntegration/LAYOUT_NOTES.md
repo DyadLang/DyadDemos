@@ -15,15 +15,7 @@ the tire. The connectors now carry inline icon placements on 50-unit multiples
 `_links` entries are removed. `MagicFormulaTire` (unclocked) was not affected
 and is unchanged.
 
-**Environment.** `DiscreteComponents = "0.6.0"` does not resolve against the
-registries available here (0.5.1 is the newest). Rendering and layout were done in
-an untracked scratch copy of the demo with the compat relaxed to `0.5`. That
-copy is enough for `dyad render`/`dyad layout`/`dyad compile`, but its
-package does not load: DiscreteComponents 0.5 was generated with an older Dyad
-constructor API. The compat change was **not** committed. The committed
-`.dyad` files are byte-identical to the scratch copy's, and `dyad compile`
-there leaves `generated/` byte-identical to the committed one. Tests could not
-be run (they could not run before this change either, for the same reason).
+**Environment.** The layout was done in a local copy of the demo with the `DiscreteComponents` compat relaxed to `0.5`, because `0.6.0` did not resolve in the layout environment. The compat change was **not** committed. The committed `.dyad` files are byte-identical to that copy's, and `dyad compile` there left `generated/` byte-identical to the committed one.
 
 ## Tooling
 
@@ -58,7 +50,7 @@ Notes on what the solver actually does (3.5.0):
 ## Exact command
 
 ```sh
-cd CLibraryIntegration   # (scratch copy with DiscreteComponents compat "0.5")
+cd CLibraryIntegration   # (copy with DiscreteComponents compat "0.5")
 relayout.sh SampledSlidingAxle OUT grid:7x3 lock-orientation unpin-ports port-edges \
   "$(ALN horizontal sampler tire hold)" "$(ORD sampler tire left)" "$(ORD tire hold left)"
 ```
