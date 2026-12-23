@@ -171,6 +171,7 @@ metadata {
     "tests": {
       "case1": {
         "stop": 4.75,
+        "automatic_discontinuity_detection": true,
         "atol": {"inertia.w": 0.001, "brake.disk.Q_flow": 0.001, "brake.pad.Q_flow": 0.001},
         "expect": {
           "initial": {"inertia.w": 10},

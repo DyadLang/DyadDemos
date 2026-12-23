@@ -74,6 +74,8 @@ Each analysis's `ODEProblem` was built once with `DyadInterface.setup_analysis` 
 
 `Pkg.test(; allow_reresolve=false)` **passed: 2121 assertions** (same as 3.5), with the regenerated code and the unchanged snapshots, both with all analyses on the 3.6 default and after the solver choice. The tests are generated from the test components, not from the analyses, so the solver choice does not reach them. The `docs/` environment instantiates on 3.6 (Documenter 1.20.0). `scripts/` has no `Project.toml` (listed in the workspace but absent, as in 3.5).
 
+Follow-up: the `FrictionBrakeTest` `case1` test now sets `"automatic_discontinuity_detection": true`, so the solver steps onto the brake step at t = 4 s. Its three snapshots were refreshed and match the exact solution (w = 10 + 25t up to 4 s, then 110 − 125(t − 4); disk and pad `Q_flow` = −180 w and −120 w after 4 s) to within 2.5e-14 relative. The old snapshots were off by a constant 3.5e-3 rad/s in `inertia.w` after 4 s (2.2e-4 relative). `Pkg.test` still passes 2121 assertions.
+
 From this project:
 
 ```sh
@@ -89,4 +91,4 @@ julia +dyad-3.6.0 scripts/compare_upgrade.jl /path/to/out35 /path/to/out36
 
 ## Not run
 
-No training or optimization analyses are defined. Interactive notebook cells, documentation HTML rendering and the manual plotting scripts (`scripts/simulate_*.jl`) were not run; their underlying analyses and the regression suite were exercised as above. No snapshots were refreshed.
+No training or optimization analyses are defined. Interactive notebook cells, documentation HTML rendering and the manual plotting scripts (`scripts/simulate_*.jl`) were not run; their underlying analyses and the regression suite were exercised as above. No snapshots were refreshed during the upgrade (the `FrictionBrakeTest` `case1` snapshots were refreshed in a follow-up; see Tests).
