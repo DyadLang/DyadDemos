@@ -54,11 +54,11 @@ Event 3 harness: tip-in with motor ripple (30 -> 150 Nm at t = 0.5 s plus 3 Nm a
 
   ### Components
   # Subcomponent model of type DrivelineSciML.DrivelineSystem
-  model_overrides = __pop_subcomponent_overrides!(__overrides, "model")
-  push!(__systems, @named model = DrivelineSciML.DrivelineSystem(; __overrides = model_overrides))
+  __sub_model_overrides = __pop_subcomponent_overrides!(__overrides, "model")
+  push!(__systems, @named model = DrivelineSciML.DrivelineSystem(; __overrides = __sub_model_overrides))
   # Subcomponent tipin of type DrivelineSciML.TipInTorque
-  tipin_overrides = __pop_subcomponent_overrides!(__overrides, "tipin")
-  push!(__systems, @named tipin = DrivelineSciML.TipInTorque(; __overrides = tipin_overrides))
+  __sub_tipin_overrides = __pop_subcomponent_overrides!(__overrides, "tipin")
+  push!(__systems, @named tipin = DrivelineSciML.TipInTorque(; __overrides = __sub_tipin_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))

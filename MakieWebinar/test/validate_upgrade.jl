@@ -1,5 +1,7 @@
-# Run from the project with: julia --project=. test/validate_upgrade.jl results.toml
+# Run from the project with: julia +dyad-3.6.0 --project=. test/validate_upgrade.jl results.toml [Analysis ...]
 # The output stores sampled trajectories for old/new comparisons, not snapshot refs.
+# Set VALIDATE_ALG=Auto (any ODEAlg name) to override the declared solver, e.g. to
+# separate the Dyad 3.6 default-solver change (Auto -> AutoImplicit) from other changes.
 using TOML
 using ModelingToolkit
 using DyadInterface
@@ -20,13 +22,16 @@ for (root, _, files) in walkdir(joinpath(project_root, "dyad")), file in files
 end
 sort!(analysis_names)
 results = Dict{String, Any}("project" => project_name, "julia" => string(VERSION),
+    "alg_override" => get(ENV, "VALIDATE_ALG", ""),
     "analyses" => Dict{String, Any}())
 for name in analysis_names
     !isnothing(selected) && !(name in selected) && continue
     println("START ", name); flush(stdout)
     entry = Dict{String, Any}()
     elapsed = @elapsed try
-        result = getfield(project_module, Symbol(name))()
+        alg_name = get(ENV, "VALIDATE_ALG", "")
+        kwargs = isempty(alg_name) ? (;) : (; alg=getfield(DyadInterface.ODEAlg, Symbol(alg_name))())
+        result = getfield(project_module, Symbol(name))(; kwargs...)
         sol = DyadInterface.rebuild_sol(result)
         @test ModelingToolkit.SciMLBase.successful_retcode(sol)
         times = collect(range(first(sol.t), last(sol.t); length=51))

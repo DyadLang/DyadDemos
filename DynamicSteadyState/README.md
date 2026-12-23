@@ -18,9 +18,10 @@ Doing sizing and operation off one model is the point of the demo.
 
 ## Getting Started
 
-Use Dyad 3.5 (Julia 1.13.2). The editor is pinned to the validation channel
-`dyad-3.5.0`. See [upgrade validation](docs/upgrade-3.5-validation.md)
-for analysis coverage and results.
+Use Dyad 3.6 (Julia 1.13.4). The editor is pinned to the validation channel
+`dyad-3.6.0`. See [Dyad 3.6 upgrade validation](docs/upgrade-3.6-validation.md)
+for analysis coverage and results (the [Dyad 3.5 report](docs/upgrade-3.5-validation.md)
+is kept as a record).
 
 Download this folder to your machine and open it in VS Code with the [Dyad
 extension](https://help.juliahub.com/dyad/dev/getting_started/).

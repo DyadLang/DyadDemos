@@ -130,7 +130,7 @@
 
   ### Equations
   push!(__eqs, total_power ~ mg1_power + mg2_power)
-  push!(__eqs, ModelingToolkit.D_nounits(SOC) ~ -total_power / (V_nom * Q_nom * 3600.0))
+  push!(__eqs, ModelingToolkit.D_nounits(SOC) ~ -(total_power / (V_nom * Q_nom * 3600.0)))
   push!(__eqs, ModelingToolkit.D_nounits(energy_discharged) ~ total_power / 3600.0)
   push!(__eqs, soc_output ~ SOC)
 

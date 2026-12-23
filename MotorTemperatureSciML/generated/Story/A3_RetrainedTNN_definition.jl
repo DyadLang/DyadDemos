@@ -77,8 +77,8 @@ using MotorTemperatureSciML: AbstractTNNFreeRunAnalysisSpec, TNNFreeRunAnalysisS
 
   ### Components
   # Subcomponent model of type MotorTemperatureSciML.Models.Tests.TestTNNProfile
-  model_overrides = __pop_subcomponent_overrides!(__overrides, "model")
-  push!(__systems, @named model = MotorTemperatureSciML.Models.Tests.TestTNNProfile(; __overrides = model_overrides))
+  __sub_model_overrides = __pop_subcomponent_overrides!(__overrides, "model")
+  push!(__systems, @named model = MotorTemperatureSciML.Models.Tests.TestTNNProfile(; __overrides = __sub_model_overrides))
 
   ### Check there are no unmatched overrides
   isempty(__overrides) || throw(ArgumentError("overrides: [$(join(keys(__overrides), ", "))] don't match names found in model. These names may exist in the model but could have been conditionally excluded. Override keys are dotted paths as written in Dyad source (e.g. inner.rate)."))
@@ -110,6 +110,7 @@ export A3_RetrainedTNN__System
   var"stop"::Float64 = 0.0
   var"abstol"::Float64 = 0.000001
   var"reltol"::Float64 = 0.000001
+  # 
   # Data-driven harness for `TNNModel`: one drive profile of the Paderborn PMSM
   # temperature dataset ("Electric Motor Temperature" on Kaggle) feeds the model.
   # The default `data_file` is `profile_id = 17`, the training profile; the

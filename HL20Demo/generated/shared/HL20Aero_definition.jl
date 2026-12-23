@@ -678,7 +678,7 @@ HL-20 aerodynamic model. TM-4302 coefficient buildup via registered symbolic fun
   push!(__eqs, CR_damp ~ (CLP0 + CLP1 * alpha_deg + CLP2 * alpha_deg ^ 2 + CLP3 * alpha_deg ^ 3) * pb * damp_b2v + (CLR0 + CLR1 * alpha_deg + CLR2 * alpha_deg ^ 2 + CLR3 * alpha_deg ^ 3) * rb * damp_b2v)
   push!(__eqs, CR_total ~ CR_base + CR_bfl + CR_bfu + CR_wf + CR_rud + CR_damp)
   push!(__eqs, CX ~ CL_total * sin_alpha - CD_total * cos_alpha)
-  push!(__eqs, CZ ~ -CL_total * cos_alpha - CD_total * sin_alpha)
+  push!(__eqs, CZ ~ -(CL_total * cos_alpha) - CD_total * sin_alpha)
   push!(__eqs, CY ~ CY_total)
   push!(__eqs, Cl ~ CR_total)
   push!(__eqs, Cm ~ CM_total)

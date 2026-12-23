@@ -7,6 +7,7 @@
 @doc Markdown.doc"""
    SatelliteBody6DOF(; name, Ixx, Iyy, Izz, m, mu, __overrides)
 
+
 6-DOF rigid body satellite dynamics.
 
 Translational: Two-body Keplerian orbit in ECI frame with thrust.
