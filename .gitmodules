@@ -43,3 +43,6 @@
 [submodule "electrification/MotorTemperatureSciML"]
 	path = electrification/MotorTemperatureSciML
 	url = https://github.com/DyadLang/MotorTemperatureSciML.git
+[submodule "electrification/LinearActuatorSystem"]
+	path = electrification/LinearActuatorSystem
+	url = https://github.com/DyadLang/LinearActuatorSystem.git
