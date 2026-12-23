@@ -139,7 +139,7 @@ The same new-cycle failure occurs in generated behavior blocks for:
 SatelliteGNC has seven failed generated blocks, rather than the three initially
 listed. The remaining four exact emitted blocks pass against the original 3.4
 sources in 5.078403 s (exit 0), without catching errors. See
-[SatelliteGNC validation](SatelliteGNC/docs/followup-validation.md#generated-documentation)
+[SatelliteGNC validation](https://github.com/DyadLang/SatelliteGNC/blob/main/docs/followup-validation.md#generated-documentation)
 for the retained harness and logs. This extends the symbolic old/new comparison;
 it does not establish a successful complete old documentation build.
 
@@ -176,15 +176,15 @@ that also affects the old runtime with the same SVG content. An independent
 asset/model was preserved.
 
 **Self-contained reproduction from this checkout:** the committed
-[`reproduce_inline_svg.jl`](FrictionBrakeDemo/docs/reproduce_inline_svg.jl) reads
+[`reproduce_inline_svg.jl`](https://github.com/DyadLang/FrictionBrakeDemo/blob/main/docs/reproduce_inline_svg.jl) reads
 `FrictionBrakeDemo/assets/brake_caliper.svg` directly, creates a temporary
 Documenter site with one raw-HTML SVG block, and calls `makedocs` with the default
 `Documenter.HTML()` limits. It requires only Documenter and the checked-in asset;
 no compiler, model, generated docs or task-local harness is needed.
 
 ```sh
-julia --project=FrictionBrakeDemo/docs -e 'using Pkg; Pkg.instantiate()'
-julia --project=FrictionBrakeDemo/docs FrictionBrakeDemo/docs/reproduce_inline_svg.jl
+julia --project=automotive/FrictionBrakeDemo/docs -e 'using Pkg; Pkg.instantiate()'
+julia --project=automotive/FrictionBrakeDemo/docs automotive/FrictionBrakeDemo/docs/reproduce_inline_svg.jl
 ```
 
 Expected result: a nonzero exit with `HTMLSizeThresholdError` for `index.html`,

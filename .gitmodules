@@ -1,3 +1,57 @@
 [submodule "capabilities/MultibodyDemo"]
 	path = capabilities/MultibodyDemo
 	url = https://github.com/DyadLang/MultibodyDemo.git
+[submodule "capabilities/FIRFilterComponents"]
+	path = capabilities/FIRFilterComponents
+	url = https://github.com/DyadLang/FIRFilterComponents.git
+[submodule "capabilities/CLibraryIntegration"]
+	path = capabilities/CLibraryIntegration
+	url = https://github.com/DyadLang/CLibraryIntegration.git
+[submodule "capabilities/MakieWebinar"]
+	path = capabilities/MakieWebinar
+	url = https://github.com/DyadLang/MakieWebinar.git
+[submodule "automotive/FrictionBrakeDemo"]
+	path = automotive/FrictionBrakeDemo
+	url = https://github.com/DyadLang/FrictionBrakeDemo.git
+[submodule "automotive/HybridTransmission"]
+	path = automotive/HybridTransmission
+	url = https://github.com/DyadLang/HybridTransmission.git
+[submodule "automotive/DrivelineSciML"]
+	path = automotive/DrivelineSciML
+	url = https://github.com/DyadLang/DrivelineSciML.git
+[submodule "automotive/QuarterTruckSciML"]
+	path = automotive/QuarterTruckSciML
+	url = https://github.com/DyadLang/QuarterTruckSciML.git
+[submodule "automotive/PassiveSuspension"]
+	path = automotive/PassiveSuspension
+	url = https://github.com/DyadLang/PassiveSuspension.git
+[submodule "automotive/SedanDemo"]
+	path = automotive/SedanDemo
+	url = https://github.com/DyadLang/SedanDemo.git
+[submodule "aerospace/HL20Demo"]
+	path = aerospace/HL20Demo
+	url = https://github.com/DyadLang/HL20Demo.git
+[submodule "aerospace/SatelliteGNC"]
+	path = aerospace/SatelliteGNC
+	url = https://github.com/DyadLang/SatelliteGNC.git
+[submodule "buildings/ThermalHouseDemo"]
+	path = buildings/ThermalHouseDemo
+	url = https://github.com/DyadLang/ThermalHouseDemo.git
+[submodule "buildings/DynamicSteadyState"]
+	path = buildings/DynamicSteadyState
+	url = https://github.com/DyadLang/DynamicSteadyState.git
+[submodule "electrification/MotorTemperatureSciML"]
+	path = electrification/MotorTemperatureSciML
+	url = https://github.com/DyadLang/MotorTemperatureSciML.git
+[submodule "electrification/LinearActuatorSystem"]
+	path = electrification/LinearActuatorSystem
+	url = https://github.com/DyadLang/LinearActuatorSystem.git
+[submodule "thermal-fluids/CFDReducedOrderModeling"]
+	path = thermal-fluids/CFDReducedOrderModeling
+	url = https://github.com/DyadLang/CFDReducedOrderModeling.git
+[submodule "thermal-fluids/TurkeyDemo"]
+	path = thermal-fluids/TurkeyDemo
+	url = https://github.com/DyadLang/TurkeyDemo.git
+[submodule "thermal-fluids/CoffeeMugDemo"]
+	path = thermal-fluids/CoffeeMugDemo
+	url = https://github.com/DyadLang/CoffeeMugDemo.git

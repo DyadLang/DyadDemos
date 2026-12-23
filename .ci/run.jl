@@ -5,9 +5,12 @@ get(ENV, "GITHUB_ACTIONS", "false") == "true" && global_logger(GitHubActionsLogg
 import Pkg
 import DyadHarness
 
-folders = filter(readdir(dirname(@__DIR__); join = true)) do path
-    isdir(path) && !startswith(basename(path), ".") && isdir(joinpath(path, "dyad"))
-end
+# Every demo is a git submodule (see .gitmodules); the workflow checks them out recursively.
+root = dirname(@__DIR__)
+folders = [joinpath(root, strip(split(line, "=")[2]))
+           for line in eachline(joinpath(root, ".gitmodules")) if occursin(r"^\s*path\s*=", line)]
+filter!(path -> isdir(joinpath(path, "dyad")), folders)
+isempty(folders) && error("No demo submodules checked out; run `git submodule update --init`")
 
 function test_demo(folder)
     try
