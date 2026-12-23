@@ -40,3 +40,6 @@
 [submodule "buildings/DynamicSteadyState"]
 	path = buildings/DynamicSteadyState
 	url = https://github.com/DyadLang/DynamicSteadyState.git
+[submodule "electrification/MotorTemperatureSciML"]
+	path = electrification/MotorTemperatureSciML
+	url = https://github.com/DyadLang/MotorTemperatureSciML.git
