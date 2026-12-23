@@ -183,8 +183,8 @@ Documenter site with one raw-HTML SVG block, and calls `makedocs` with the defau
 no compiler, model, generated docs or task-local harness is needed.
 
 ```sh
-julia --project=FrictionBrakeDemo/docs -e 'using Pkg; Pkg.instantiate()'
-julia --project=FrictionBrakeDemo/docs FrictionBrakeDemo/docs/reproduce_inline_svg.jl
+julia --project=automotive/FrictionBrakeDemo/docs -e 'using Pkg; Pkg.instantiate()'
+julia --project=automotive/FrictionBrakeDemo/docs automotive/FrictionBrakeDemo/docs/reproduce_inline_svg.jl
 ```
 
 Expected result: a nonzero exit with `HTMLSizeThresholdError` for `index.html`,
