@@ -65,7 +65,7 @@ SatelliteGNC has **seven** failed generated blocks: `AttitudeController` (`Kp_x`
 the original 3.4 model. The review follow-up tested the last four (5.078403 s,
 exit 0); the initial audit tested the first three. This is a symbolic block
 comparison, not a complete old site build. See the
-[component table and evidence](SatelliteGNC/docs/followup-validation.md#generated-documentation).
+[component table and evidence](https://github.com/DyadLang/SatelliteGNC/blob/main/docs/followup-validation.md#generated-documentation).
 
 Original HL20 construction instead fails earlier on undefined
 `ChallengeComponent`; no successful original full-flight baseline exists.

@@ -31,3 +31,6 @@
 [submodule "aerospace/HL20Demo"]
 	path = aerospace/HL20Demo
 	url = https://github.com/DyadLang/HL20Demo.git
+[submodule "aerospace/SatelliteGNC"]
+	path = aerospace/SatelliteGNC
+	url = https://github.com/DyadLang/SatelliteGNC.git

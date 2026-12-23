@@ -139,7 +139,7 @@ The same new-cycle failure occurs in generated behavior blocks for:
 SatelliteGNC has seven failed generated blocks, rather than the three initially
 listed. The remaining four exact emitted blocks pass against the original 3.4
 sources in 5.078403 s (exit 0), without catching errors. See
-[SatelliteGNC validation](SatelliteGNC/docs/followup-validation.md#generated-documentation)
+[SatelliteGNC validation](https://github.com/DyadLang/SatelliteGNC/blob/main/docs/followup-validation.md#generated-documentation)
 for the retained harness and logs. This extends the symbolic old/new comparison;
 it does not establish a successful complete old documentation build.
 
