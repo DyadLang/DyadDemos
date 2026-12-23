@@ -6,3 +6,6 @@
 
 **/Manifest*.toml
 **/.dyadcache
+
+__pycache__/
+*.pyc
