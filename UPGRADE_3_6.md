@@ -124,8 +124,8 @@ Deferred to follow-up work:
 
 - **QuarterTruckSciML "Physical calibration converges" test** fails on both 3.5.0 and
   3.6.0: MadNLP stops at the 100-iteration limit with parameters within 0.1% of truth.
-  The README's "Success in 43 iterations" was measured on 3.5-RC2. **CI will fail on this
-  test** until the budget, test or algorithm changes.
+  The README's "Success in 43 iterations" was measured on 3.5-RC2. Resolved
+  after the upgrade by tightening the calibration's ODE tolerances to `1e-10`.
 - **MakieWebinar PID autotune.** On 3.6 it succeeds with a near-identical cost
   (0.000232913 vs 0.000232781), but Ipopt stops at "Solved To Acceptable Level" and kp/ki
   differ greatly from 3.5 (kp about 8e6×, ki about 150×). This is likely a flat cost
