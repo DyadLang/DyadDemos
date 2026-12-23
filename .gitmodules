@@ -4,3 +4,6 @@
 [submodule "capabilities/FIRFilterComponents"]
 	path = capabilities/FIRFilterComponents
 	url = https://github.com/DyadLang/FIRFilterComponents.git
+[submodule "capabilities/CLibraryIntegration"]
+	path = capabilities/CLibraryIntegration
+	url = https://github.com/DyadLang/CLibraryIntegration.git
