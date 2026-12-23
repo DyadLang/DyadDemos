@@ -132,6 +132,11 @@ regenerated. The calibration and NN training analyses keep their own settings.
 
 ### Physical calibration (declared 100-iteration limit)
 
+**Update (2026-12-21):** the analysis now declares `abstol = reltol = 1e-10`. On 3.6 it
+returns `Success` (`SOLVE_SUCCEEDED`) in 64 iterations, with parameters within 0.085%
+of truth and objective 0.00585098. The rest of this section records the earlier runs at
+`1e-8`.
+
 **Neither version converges.** Both reach the 100-iteration limit with
 `MaxIters` (MadNLP status `MAXIMUM_ITERATIONS_EXCEEDED`), with finite
 parameters and `likely_wrong=false`. The project's acceptance check
