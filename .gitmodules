@@ -34,3 +34,6 @@
 [submodule "aerospace/SatelliteGNC"]
 	path = aerospace/SatelliteGNC
 	url = https://github.com/DyadLang/SatelliteGNC.git
+[submodule "buildings/ThermalHouseDemo"]
+	path = buildings/ThermalHouseDemo
+	url = https://github.com/DyadLang/ThermalHouseDemo.git
