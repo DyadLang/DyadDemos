@@ -4,10 +4,10 @@ How the HL20Demo diagrams are laid out and what to know before re-running
 the layout tooling. Rendered PNGs live in [`diagrams/`](diagrams/); they are
 screenshots of Dyad Studio 3.5.1's diagram view, and each was inspected by eye.
 
-## This pass (structural re-layout)
+## Structural re-layout
 
-The goal of this round was genuine readability, measured by internal
-layout metrics (crossings, wires through blocks/ports, overlaps,
+The goal of the structural re-layout was genuine readability, measured by
+`layout-report` (`tools/layout-report/`; crossings, wires through blocks/ports, overlaps,
 diagonals, false junctions, shared runs, unrouted connects) and by Studio
 screenshots — not by the solver's own objective. The dense components were
 **restructured into sub-components** rather than re-routed in place; every
@@ -48,7 +48,7 @@ Verified by:
   randomized input cases** (baseline was 4.44e-16).
 - `dyad compile` clean; **1549/1549 generated tests + 20/20 aero tests
   pass**, including TestQuatDirection, TestQuatRoundTrip, TestMixerAssist.
-- Internal layout metrics (the current Studio-geometry gate — measures
+- `layout-report` (`tools/layout-report/`, the current Studio-geometry gate — measures
   label text ink and boundary-port captions) on all 45 public diagrams:
   **zero** in every scored class — overlapping ports/blocks, wires
   through blocks or port glyphs, diagonal segments, false junctions,
@@ -75,11 +75,11 @@ all 45 diagrams except six structural label/wire contacts on five
 diagrams (a bottom-edge pin above its own block's name-label band).
 **These numbers are superseded**: the metrics table below records the
 current measurements; the aero family was re-laid a third time (see
-"Aero comb restructure", the newest pass), the quaternion diagrams were
+"Aero comb restructure" below), the quaternion diagrams were
 restructured (`QuatKinematics` 55→21 via `QuatDerRow`, `AeroCLCD`
 45→0), and `HL20Vehicle` was re-laid a fourth time
 (119→124→6 via the `VehicleDynamics` icon repin). All remaining
-label/wire contacts and detour wires were cleared in the latest pass,
+label/wire contacts and detour wires were cleared in the passes below,
 so every scored defect class is now zero on all 45 diagrams.
 
 ## New component hierarchy
@@ -122,7 +122,7 @@ diagrams deviate where the routing demanded it.
 - Multi-way `connect()` nets for shared-input fan-outs (single trunks with
   junction dots), verified equivalent by the partition check.
 
-## Before/after metrics (internal layout metrics)
+## Before/after metrics (layout-report)
 
 | diagram | crossings before | crossings after¹ | defects after² |
 |---|---:|---:|---|
@@ -181,7 +181,7 @@ segments + false junctions + label overlaps + unrouted connects +
 wires leaving the diagram bounds + wires through glyphs/labels. Every
 scored class is zero on all 45 diagrams as of this writing.
 
-Diagrams still carrying a crossing count above zero, one line each:
+Notes on the larger residual crossing counts:
 
 - **HL20FullSystem (42)** — DLEDEG's mixer→pitch wire pays ~13X: it
   leaves the bottom of the mixer's seven-deep output comb (~7X
@@ -198,7 +198,7 @@ Diagrams still carrying a crossing count above zero, one line each:
 - **HL20Mixer (33), QuatToDCM (25)** — residual fan-in crossings at the
   planarity floor for their fixed pin orders.
 
-## Final gate pass (internal layout metrics)
+## Final gate pass (layout-report)
 
 The last round zeroed every scored class the stricter Studio-geometry
 gate measures, on all 45 public diagrams:
@@ -328,8 +328,8 @@ and rewired all 37 `HL20Vehicle` connects around the real pin map:
   y 90–110 and drops to vd's top pins; `vd → vout` uses staggered
   lanes below the vd block.
 
-Result: **124 → 6 crossings**, zero in every other scored class
-(badness 28.5). The six are structural tap-riser crossings in the
+Result: **124 → 6 crossings**, zero in every other scored class.
+The six are structural tap-riser crossings in the
 four-net shared tap.
 
 `VehicleDynamics`'s own diagram was also re-routed to its floor of
@@ -372,9 +372,9 @@ components present in the reference pass the flattened-graph gate
 directly, and the 16 extracted components (including `VehicleDynamics`
 itself) are covered through the flattened comparisons of the components
 that instantiate them; every `connect()` in the two rewritten diagrams
-carries explicit edge metadata (`verify_edges.py`: 37/37 and 39/39).
+carries explicit edge metadata (`tools/verify_edges.py`: 37/37 and 39/39).
 
-## Aero comb restructure (internal layout metrics, this pass)
+## Aero comb restructure
 
 The four densest aero diagrams were re-laid with the same
 trunk-and-tap discipline — the problem everywhere was a 10–13-wire
@@ -416,7 +416,7 @@ in sync. One caveat worth knowing: `lg.library_pins` caches its
 result, so any in-process repin must clear the cache before
 re-reading pins (the generators do this deliberately).
 
-After this pass **every scored class is zero on all 45 diagrams**
+After the aero comb restructure **every scored class is zero on all 45 diagrams**
 (crossings excepted — the metric table above is current).
 
 ## Older notes (superseded by the restructure above)
@@ -528,14 +528,11 @@ and save now round-trip byte-for-byte, and pin positions are rounded to
 the same grid as bend points so generated files stay stable.
 
 ## Generated Julia artifacts
-
 The Dyad CLI emits `generated/*_definition.jl` alongside the sources.
-A recompile with the 3.6.0 CLI had flipped the transient solver default
-from `ODEAlg.Auto()` to `ODEAlg.AutoImplicit()` in the five `*Sim`
-files with no source change; they are restored to `ODEAlg.Auto()`,
-byte-identical to what the 3.5.x CLI emits for the current sources
-(the solver default was one of two codegen differences between the
-CLI versions on this model — the other was the `nz` gain
-parenthesisation in `VehicleOutputs_definition.jl`, emitted by the
-3.6.0 CLI as `k=-(1.0 / (mass * g))` where 3.5.x emits
-`k=-1.0 / (mass * g)`).
+Every file in `generated/` is the Dyad 3.6.0 CLI's output for the
+current sources; regenerate with `dyad compile` after editing a
+`.dyad` file rather than editing them by hand. Solver choice for the
+five transient analyses is declared in the source, not patched into
+the generated code: `TestControllersSim` sets `alg = ODEAlg.Auto()`
+and the other four use the 3.6 default `ODEAlg.AutoImplicit()` (see
+[`HL20Demo/docs/upgrade-3.6-validation.md`](../../../HL20Demo/docs/upgrade-3.6-validation.md)).

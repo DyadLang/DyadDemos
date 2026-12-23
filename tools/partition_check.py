@@ -164,7 +164,7 @@ RENAMES = {comp: {k: v for prefix, kind in specs
                   for k, v in _extraction(prefix, kind).items()}
            for comp, specs in _EXTRACTIONS.items()}
 
-# Controller instance renames made in this PR (ref `*_ctrl` -> cur
+# Controller instance renames relative to the 2e80df8 ref (ref `*_ctrl` -> cur
 # short names); the inverse _PATH_EQUIV entries keep children attached.
 for _pfx, _comps in (('', ['HL20FullSystem']),
                      ('sys.', ['TestHL20FullSystem'])):
@@ -410,7 +410,7 @@ def _norm_paths(p, comp):
     only when NO candidate — not its literal name, not any normalisation —
     exists on the REF side, so the same CUR file compares exactly against
     both the pre-layout ref (2e80df8: no `vd`, `airdata`, `lon`/`lat`
-    wrappers, `*_ctrl` names) and the PR-base ref (227734c: `airdata`,
+    wrappers, `*_ctrl` names) and the later ref (227734c: `airdata`,
     `lon`/`lat` present, still no `vd`)."""
     out = {p}
     for old, (new, selfmap) in _PATH_EQUIV.get(comp, {}).items():
@@ -989,12 +989,12 @@ def _swap2(text, a, b):
 
 
 def _selftest_real():
-    """Every mutation a reviewer flagged must fail the gate on the real
+    """Every seeded mutation must fail the gate on the real
     model. Returns 0 if all are caught, 1 otherwise."""
     dyaddir = os.path.join(HERE, '..', 'HL20Demo', 'dyad')
     refdir, tmp = resolve_ref(DEFAULT_REF, dyaddir)
-    # QuatKinematics exists only from 227734c on (it is an extraction of
-    # this PR relative to the default ref), so mutations aimed at the
+    # QuatKinematics exists only from 227734c on (it was extracted after
+    # the default ref), so mutations aimed at the
     # component itself are checked against that second reference.
     refdir2, tmp2 = resolve_ref('227734c', dyaddir)
     try:
@@ -1024,7 +1024,7 @@ def _selftest_mutations(lib_r, lib_r2, lib_c):
         if lvl == 'match':
             fails.append((comp, f'not caught: {subs!r}\n{info}'))
 
-    # cross-row QuatDerRow wiring swaps (item 1)
+    # cross-row QuatDerRow wiring swaps
     mut('RigidBody6DOF', 'QuatKinematics',
         ('connect(r0.dq, int_q0.u)', 'connect(r1.dq, int_q0.u)'),
         ('connect(r1.dq, int_q1.u)', 'connect(r0.dq, int_q1.u)'))
@@ -1055,7 +1055,7 @@ def _selftest_mutations(lib_r, lib_r2, lib_c):
     # changed top-level parameter default -3048 -> -3000 (semantic params)
     mut('HL20Vehicle', 'HL20Vehicle',
         ('parameter p3_0::Real = -3048.0', 'parameter p3_0::Real = -3000.0'))
-    # aero coefficient-block input swap cl.DBFUR <-> cl.DWFL (item 2)
+    # aero coefficient-block input swap cl.DBFUR <-> cl.DWFL
     lib_m = dict(lib_c)
     lib_m['AeroCLCD'] = _swap2(lib_m['AeroCLCD'], 'cl.DBFUR', 'cl.DWFL')
     lvl, _, _ = compare(lib_r, lib_m, 'HL20Aero')
