@@ -19,3 +19,6 @@
 [submodule "automotive/DrivelineSciML"]
 	path = automotive/DrivelineSciML
 	url = https://github.com/DyadLang/DrivelineSciML.git
+[submodule "automotive/QuarterTruckSciML"]
+	path = automotive/QuarterTruckSciML
+	url = https://github.com/DyadLang/QuarterTruckSciML.git
