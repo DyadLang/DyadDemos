@@ -83,7 +83,7 @@ on a shared machine). DrivelineSciML SlowCycle (1.55×) is right at the threshol
 ## Validation results
 
 92 analyses were run, and tests passed 4,166 assertions with one failure. The failure
-also occurs on 3.5.0 (QuarterTruckSciML, see below).
+also occurs on 3.5.0 (QuarterTruckSciML) and has since been fixed; see Decisions.
 
 | Project / detailed results | Analyses | Result and observed 3.5 → 3.6 changes |
 |---|---:|---|
@@ -122,10 +122,6 @@ Accepted:
 
 Deferred to follow-up work:
 
-- **QuarterTruckSciML "Physical calibration converges" test** fails on both 3.5.0 and
-  3.6.0: MadNLP stops at the 100-iteration limit with parameters within 0.1% of truth.
-  The README's "Success in 43 iterations" was measured on 3.5-RC2. **CI will fail on this
-  test** until the budget, test or algorithm changes.
 - **MakieWebinar PID autotune.** On 3.6 it succeeds with a near-identical cost
   (0.000232913 vs 0.000232781), but Ipopt stops at "Solved To Acceptable Level" and kp/ki
   differ greatly from 3.5 (kp about 8e6×, ki about 150×). This is likely a flat cost
@@ -137,6 +133,12 @@ Resolved in a follow-up:
   `MakieWebinar/scripts`, which existed only to hold the 3.5 pin. DyadControlSystems'
   own compat now decides the version: 1.6.3, with an identical autotune result. Existing
   checkouts should run `Pkg.resolve()` once at the repository root.
+- **QuarterTruckSciML calibration test:** at `optimizer_abstol = 1e-8`, MadNLP stopped
+  at the 100-iteration limit on both 3.5.0 and 3.6.0 (parameters within 0.1% of truth),
+  so the "Physical calibration converges" test failed. `optimizer_abstol` is now 1e-6:
+  on 3.6 the calibration returns MadNLP `SOLVE_SUCCEEDED` in 40 iterations, still
+  recovers all four parameters within 0.1% of truth, and the test, which now also
+  checks the raw MadNLP status, passes.
 
 ## Notes
 

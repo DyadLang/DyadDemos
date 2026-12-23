@@ -46,10 +46,11 @@ analysis QuarterTruckCalibrationAnalysis
     search_space_ub    = [330.0,  24e3, 2100.0, 1000.0],
     calibration_alg = DyadModelOptimizer.CalibrationAlg.SingleShooting(),
     optimizer = DyadModelOptimizer.OptimizerAlg.Auto(),
-    # Squared residuals avoid the L2 norm cusp; retain a strict gradient tolerance
-    # so the small damping/friction sensitivities also reach the optimum.
+    # Squared residuals avoid the L2 norm cusp. At 1e-8, MadNLP on the Dyad 3.5.0 and
+    # 3.6.0 distributions stops at the iteration limit; 1e-6 reaches SOLVE_SUCCEEDED on
+    # 3.6 and still recovers all four parameters within 0.1% of truth.
     loss_func = DyadModelOptimizer.LossFunc.SquaredL2Loss(),
-    optimizer_abstol = 1e-8,
+    optimizer_abstol = 1e-6,
     optimizer_maxiters = 100)
   model = TestQuarterTruckNonlinearISOA()
 end

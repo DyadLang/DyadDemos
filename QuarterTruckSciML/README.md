@@ -140,15 +140,13 @@ perturbed nonlinear truth (mass +5%, stiffness +10%, damping +20%, friction +50%
 julia +dyad-3.6.0 --project scripts/run_calibration.jl
 ```
 
-The calibration uses squared residuals and a strict optimizer tolerance to recover
-all four parameters within 0.1% of truth and return `Success` in 43 iterations on
-RC2. On the Dyad 3.5.0 and 3.6.0 distributions it instead reaches the
-100-iteration limit (`MaxIters`, MadNLP `MAXIMUM_ITERATIONS_EXCEEDED`) with the
-parameters still within 0.1% of truth, so `run_calibration.jl` and the
-calibration test currently report failure; see the
-[3.6 validation](docs/upgrade-3.6-validation.md). The weak damping/friction
-distinction makes a loose stopping tolerance inadequate. See [follow-up validation](docs/followup-validation.md) for residuals
-and limitations. To deliberately regenerate the synthetic measurements, use
+The calibration uses squared residuals and an optimizer tolerance of `1e-6`. On
+Dyad 3.6.0 it returns `Success` (MadNLP `SOLVE_SUCCEEDED`) in 40 iterations and
+recovers all four parameters within 0.1% of truth. The earlier `1e-8` tolerance
+returned `Success` in 43 iterations on RC2, but on the Dyad 3.5.0 and 3.6.0
+distributions MadNLP stagnated there and stopped at the 100-iteration limit
+(`MaxIters`); see the [3.6 validation](docs/upgrade-3.6-validation.md). See
+[follow-up validation](docs/followup-validation.md) for residuals and limitations. To deliberately regenerate the synthetic measurements, use
 `scripts/generate_calibration_data.jl`; an optional output filename preserves
 the committed file. The generator checks integration success and uses explicit
 `1e-10` solver tolerances for future regeneration. The committed measurements
@@ -176,8 +174,8 @@ Verifies that:
 - all three ISO 8608 test harnesses simulate
 - the pre-trained NN weights load, and beat a zero-weight NN against the
   nonlinear truth
-- physical calibration returns success and recovers the synthetic parameters
-  within 0.1%
+- physical calibration returns success (MadNLP `SOLVE_SUCCEEDED`) and recovers
+  the synthetic parameters within 0.1%
 
 The follow-up validation records measured test-set times, including the full
 physical-calibration regression.
