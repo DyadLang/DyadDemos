@@ -15,6 +15,7 @@ __dyad_run_test_case!(
   abstol=1e-6,
   reltol=1e-6,
   solver=ODEAlg.Auto(),
+  automatic_discontinuity_detection=true,
   params=Dict{String, Any}(),
   initial_conditions=Tuple[],
   expected_initial=Tuple[(m -> m.inertia.w, "inertia.w", 10, 0.001, 1e-5)],
