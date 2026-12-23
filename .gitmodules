@@ -25,3 +25,6 @@
 [submodule "automotive/PassiveSuspension"]
 	path = automotive/PassiveSuspension
 	url = https://github.com/DyadLang/PassiveSuspension.git
+[submodule "automotive/SedanDemo"]
+	path = automotive/SedanDemo
+	url = https://github.com/DyadLang/SedanDemo.git
