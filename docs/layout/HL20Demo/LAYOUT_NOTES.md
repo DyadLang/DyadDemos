@@ -2,8 +2,7 @@
 
 How the HL20Demo diagrams are laid out and what to know before re-running
 the layout tooling. Rendered PNGs live in [`diagrams/`](diagrams/); they are
-captured by `dyad-ui-shot`, i.e. they are exactly what Dyad Studio 3.5.1's
-diagram view draws, and each was inspected by eye.
+screenshots of Dyad Studio 3.5.1's diagram view, and each was inspected by eye.
 
 ## This pass (structural re-layout)
 
@@ -270,19 +269,6 @@ still scored 16 `labels_hit_by_wires` on 10 diagrams plus
 (AeroLateralCoeffs 1, AeroLongitudinal 2); the final gate pass below
 cleared all of them.
 
-## Review items fixed in this pass
-
-- **Block-crossing routes** (`shared/AeroLateral.dyad`, `shared/AeroCoefficients.dyad`):
-  the `pb` routes through the product blocks and the `sum3.u1` approaches
-  from the right now take orthogonal waypoints around the blocks.
-- **Diagonals** (`shared/AeroLateral.dyad`): every `base.y → sum1.u1`
-  connect has explicit orthogonal waypoints.
-- **Snapshot tolerances** (`dyad/TestHarnesses.dyad`): original tolerances
-  restored for alpha, NZ and all trim signals; relaxed atol kept only for
-  pitchpulse QDEG, DECMD and DLE (reproducible ~1.3–1.7e-4 solver jitter,
-  documented next to each tolerance); blanket 0.01 g / 0.5 m allowances
-  removed.
-
 ## Older notes (superseded by the restructure above)
 
 The previous two layout rounds used the `dyad layout` solver
@@ -320,7 +306,7 @@ re-threaded; affected diagrams:
 - `TransDynamics` — `v2`, `v3`; 0 crossings.
 - `FlightState` — `u_body`, `v_body`, `w_body`; crossings 29 → 25.
 
-Studio PNGs for all five were re-captured via `dyad-ui-shot` and verified
+Studio PNGs for all five were re-captured from Dyad Studio and verified
 label-readable; `layout-report` shows zero label/block, label/label and
 label/wire collisions on each.
 
@@ -342,8 +328,8 @@ label/wire collisions on each.
   `k = 0.7071067811865476` captions need the wider offset). All moves
   are placement-only; every connect keeps its endpoints and orthogonal
   route.
-- **Floating branch ends — Studio rendering quirk, not geometry.** An
-  external screenshot review reported branch wires stopping ~5 units
+- **Floating branch ends — Studio rendering quirk, not geometry.** Studio
+  screenshots show branch wires stopping ~5 units
   short of their trunk with no junction dot in `TransDynamics`,
   `RotDynamics`, `RollControl`, `YawControl`, `SpeedControl`,
   `Atmosphere1976`, `HL20Aero` and `QuatToInertial`. The route metadata

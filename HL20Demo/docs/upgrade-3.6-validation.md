@@ -1,5 +1,7 @@
 # Dyad 3.6 upgrade validation
 
+> **Note (after PR #51).** This record describes HL20Demo before PR #51: the aerodynamic core only, 20 test assertions and no declared analyses. The project now contains the fully graphical vehicle, atmosphere, controllers and mixer, and five declared analyses (`TestGravityOnlySim`, `AeroSweepTransient`, `TestHL20SubsonicSim`, `TestControllersSim`, `TestHL20FullSystemSim`). `generated/` was regenerated with the Dyad 3.6.0 CLI and `Pkg.test(; allow_reresolve=false)` passes 1569/1569 assertions on dyad-3.6.0. `TestControllersSim` declares `alg = ODEAlg.Auto()` (about 6× more accurate than the 3.6 default against a tight reference); the other four use the 3.6 default `AutoImplicit()`. No 3.5 → 3.6 trajectory comparison exists for the new analyses, because they did not exist on 3.5.
+
 Validated on 2026-12-16 with the **Dyad 3.6.0 CLI** and the **dyad-3.6.0** Julia distribution (Julia 1.13.4). Two Julia threads. The baseline is the Dyad 3.5 `main` branch; the earlier [3.5 record](upgrade-3.5-validation.md) is kept unchanged.
 
 Resolved libraries (project manifest, ignored): DyadInterface 7.6.0, DyadData 2.3.0, DyadEcosystemDependencies 1.1.0 (test target), ModelingToolkit 11.46.1, SciMLBase 3.58.0, Symbolics 7.49.0, Interpolations 0.16.3, EzXML 1.2.3, OrdinaryDiffEqDefault 2.6.2.
