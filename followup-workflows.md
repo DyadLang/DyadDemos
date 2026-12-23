@@ -43,7 +43,7 @@ Full HTML passes: CoffeeMugDemo, TurkeyDemo, ThermalHouseDemo, DynamicSteadyStat
 
 All selected notebook solves return Success, reach the declared stop time, and have finite states. Orchestrator returns predefined Plotly plot artifacts; an additional run serializes each artifact as HTML. Hybrid’s conditional-bootstrap notebook was also run without a bootstrap shortcut (11.592 s). DynamicSteadyState’s absent-package fallback was corrected from Orchestrator 0.6.1 to the distribution’s 0.15.0. These notebooks were selection templates; the placeholder itself was not a solver bug. HL20 loading/discovery returns zero analyses (3.272 s); its later selection/plot cells remain inapplicable until the documented prompts build analyses.
 
-Complete scripts executed: CoffeeMug (both variants, 6000 s), Turkey (14400 s), FrictionBrake thermal (1800 s), coast-down (100 s), and vehicle cycle (2000 s). All numerical solves passed full-horizon/finite-state checks; every script plot expression executed. FrictionBrake’s old default method exhausted its step budget on both runtimes and its heat-flow plot used nonexistent `.Q` fields. The corrected script uses Rodas5P and `.Q_flow`, and now raises explicit errors for unsuccessful return codes, missing samples, incomplete horizons, or non-finite time/state samples. Its [accuracy evidence](FrictionBrakeDemo/docs/followup-validation.md) includes a 2001-point comparison with a tighter reference: maximum speed/disk/pad differences 1.94057e-6 m/s, 9.81024e-5 K, and 2.70796e-5 K.
+Complete scripts executed: CoffeeMug (both variants, 6000 s), Turkey (14400 s), FrictionBrake thermal (1800 s), coast-down (100 s), and vehicle cycle (2000 s). All numerical solves passed full-horizon/finite-state checks; every script plot expression executed. FrictionBrake’s old default method exhausted its step budget on both runtimes and its heat-flow plot used nonexistent `.Q` fields. The corrected script uses Rodas5P and `.Q_flow`, and now raises explicit errors for unsuccessful return codes, missing samples, incomplete horizons, or non-finite time/state samples. Its [accuracy evidence](https://github.com/DyadLang/FrictionBrakeDemo/blob/main/docs/followup-validation.md) includes a 2001-point comparison with a tighter reference: maximum speed/disk/pad differences 1.94057e-6 m/s, 9.81024e-5 K, and 2.70796e-5 K.
 
 DynamicSteadyState’s complete 240-frame GIF export: 204.705 s, result `0`. The full-day numerical solve is retained. Two earlier attempts timed out at 180/240 s. Old-stack two-frame export smoke: 60.473 s, result `0`; no complete 240-frame old export is claimed. Both use a task-local font cache. CairoMakie handwritten example SVG export: 50.202 s, result `0`.
 
@@ -65,7 +65,7 @@ SatelliteGNC has **seven** failed generated blocks: `AttitudeController` (`Kp_x`
 the original 3.4 model. The review follow-up tested the last four (5.078403 s,
 exit 0); the initial audit tested the first three. This is a symbolic block
 comparison, not a complete old site build. See the
-[component table and evidence](SatelliteGNC/docs/followup-validation.md#generated-documentation).
+[component table and evidence](https://github.com/DyadLang/SatelliteGNC/blob/main/docs/followup-validation.md#generated-documentation).
 
 Original HL20 construction instead fails earlier on undefined
 `ChallengeComponent`; no successful original full-flight baseline exists.
@@ -123,7 +123,7 @@ The outstanding MakieWebinar artifact download was retried after the task's
 `github.com` access grant. `document-MakieWebinar-access-retry` still exited
 **1** after **13.352420 s**, with the same HTTP 403 CONNECT-tunnel rejection of
 the DyadDAQP_jll 0.10.3 release URL. Generation/HTML coverage was still
-blocked at that point; the later release-assets retry below supersedes it. The [project report](MakieWebinar/docs/followup-validation.md#artifact-access-retry)
+blocked at that point; the later release-assets retry below supersedes it. The [project report](https://github.com/DyadLang/MakieWebinar/blob/main/docs/followup-validation.md#artifact-access-retry)
 records the exact command, logs and limits. No source/model/dependency workaround
 was applied and no numerical result changed.
 
@@ -164,7 +164,7 @@ the emitted component blocks in separate modules. All exact argv, cwd, process
 limits, per-block outcomes, and wall times remain under `.task/workflows/` in
 the named job files, matching `.log` files, and `results.jsonl`. No generated
 source, artifact payload, manifest, or HTML is committed. See the updated
-[MakieWebinar report](MakieWebinar/docs/followup-validation.md#release-assets-access-retry).
+[MakieWebinar report](https://github.com/DyadLang/MakieWebinar/blob/main/docs/followup-validation.md#release-assets-access-retry).
 
 ## Review follow-up: notebook gates
 
@@ -199,7 +199,7 @@ code, empty samples, exact final time and time/state finiteness before plotting.
 The actual script rerun returned `Success`, end `2000.0`, finite states, and
 executed every plot expression (10.637459 s, exit 0).
 
-The committed [inline SVG reproducer](FrictionBrakeDemo/docs/reproduce_inline_svg.jl)
+The committed [inline SVG reproducer](https://github.com/DyadLang/FrictionBrakeDemo/blob/main/docs/reproduce_inline_svg.jl)
 uses `FrictionBrakeDemo/assets/brake_caliper.svg` (731703 bytes) directly and
 builds one temporary Documenter page with default HTML limits. This removes the
 upstream draft’s dependency on a task-local generated fixture. Both runtime
