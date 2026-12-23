@@ -16,3 +16,6 @@
 [submodule "automotive/HybridTransmission"]
 	path = automotive/HybridTransmission
 	url = https://github.com/DyadLang/HybridTransmission.git
+[submodule "automotive/DrivelineSciML"]
+	path = automotive/DrivelineSciML
+	url = https://github.com/DyadLang/DrivelineSciML.git
