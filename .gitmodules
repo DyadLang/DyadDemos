@@ -37,3 +37,6 @@
 [submodule "buildings/ThermalHouseDemo"]
 	path = buildings/ThermalHouseDemo
 	url = https://github.com/DyadLang/ThermalHouseDemo.git
+[submodule "buildings/DynamicSteadyState"]
+	path = buildings/DynamicSteadyState
+	url = https://github.com/DyadLang/DynamicSteadyState.git

@@ -71,7 +71,7 @@ for every analysis, metrics, baseline adjustments, and reproduction commands.
 | [CoffeeMugDemo](CoffeeMugDemo/docs/upgrade-3.5-validation.md) | 2 | Both pass; maximum sampled temperature change 3.25e-9 °C. |
 | [TurkeyDemo](TurkeyDemo/docs/upgrade-3.5-validation.md) | 1 | Pass; maximum sampled temperature change 1.33e-6 K. |
 | [ThermalHouseDemo](https://github.com/DyadLang/ThermalHouseDemo/blob/main/docs/upgrade-3.5-validation.md) | 2 | Both pass; maximum sampled change 1.05e-8 K / 1.19e-4 W. |
-| [DynamicSteadyState](DynamicSteadyState/docs/upgrade-3.5-validation.md) | 3 | All pass; transient change up to 0.00363 K, sizing change up to 2.28e-13 W. |
+| [DynamicSteadyState](https://github.com/DyadLang/DynamicSteadyState/blob/main/docs/upgrade-3.5-validation.md) | 3 | All pass; transient change up to 0.00363 K, sizing change up to 2.28e-13 W. |
 | [FrictionBrakeDemo](https://github.com/DyadLang/FrictionBrakeDemo/blob/main/docs/upgrade-3.5-validation.md) | 9 | All pass; disk-temperature change up to 0.0375801 K, final change 1.97e-7 K. |
 | [HybridTransmission](https://github.com/DyadLang/HybridTransmission/blob/main/docs/upgrade-3.5-validation.md) | 1 | Pass; final fuel +0.0453073 g (0.00351%); controller speed changes up to 16.4933 rad/s at transitions at the shipped reltol=1e-3. |
 | [PassiveSuspension](https://github.com/DyadLang/PassiveSuspension/blob/main/docs/upgrade-3.5-validation.md) | 2 | Both pass; maximum passive wheel-velocity change 3.22414e-7 m/s. |
