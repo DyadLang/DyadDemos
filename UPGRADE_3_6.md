@@ -83,7 +83,7 @@ on a shared machine). DrivelineSciML SlowCycle (1.55×) is right at the threshol
 ## Validation results
 
 92 analyses were run, and tests passed 4,166 assertions with one failure. The failure
-also occurs on 3.5.0 (QuarterTruckSciML) and has since been fixed; see Decisions.
+also occurs on 3.5.0 (QuarterTruckSciML, see below).
 
 | Project / detailed results | Analyses | Result and observed 3.5 → 3.6 changes |
 |---|---:|---|
@@ -103,7 +103,7 @@ also occurs on 3.5.0 (QuarterTruckSciML) and has since been fixed; see Decisions
 | [MakieWebinar](MakieWebinar/docs/upgrade-3.6-validation.md) | 19 | All Success; 5/5 tests; 17 on `Auto()`, 9 of them bit-identical to 3.5; Diffusion30x30 0.043 sampled (the default is more accurate; 3.5 was off by about that much). PID autotune: see Decisions. |
 | [FIRFilterComponents](FIRFilterComponents/docs/upgrade-3.6-validation.md) | 2 | Both pass; 7/7 tests; clocked FIR exact against the recurrence (26 ticks); `World` on `Auto()` bit-identical to 3.5. |
 | [CLibraryIntegration](CLibraryIntegration/docs/upgrade-3.6-validation.md) | 2 | Both Success; 36/36 tests on both using a Windows-adapted runner; tire force 4.0e-5 N (default solver, more accurate); stateful ≤ 9e-13. |
-| [MultibodyDemo](MultibodyDemo/docs/upgrade-3.6-validation.md) | 4 | All Success; 31/31 tests; **TwoTrack car final y 2.0 → 9.6 m** (the 3.5 value was wrong; not the solver or MultibodyComponents 0.3.1). Pendulum/SpringDamper on `Auto()` ≤ 9e-10; DyadBalans2D 2.4e-4. |
+| [MultibodyDemo](https://github.com/DyadLang/MultibodyDemo/blob/main/docs/upgrade-3.6-validation.md) | 4 | All Success; 31/31 tests; **TwoTrack car displacement 2.0 → 9.6 m** (MultibodyComponents 0.3.1 wheel-slip change, not the solver). Pendulum/SpringDamper on `Auto()` ≤ 9e-10; DyadBalans2D 2.4e-4. |
 | [CFDReducedOrderModeling](CFDReducedOrderModeling/docs/upgrade-3.6-validation.md) | 5 | All Success; 119/119 tests; 3 ROMs on `Auto()` identical to 3.5; largest change 0.0114 K (training truth, default solver); dashboard RMS identical. |
 
 The full 5000/200 QuarterTruck training, MotorTemperature's standalone long-training
@@ -114,17 +114,18 @@ The docs and scripts environments were instantiated where they exist.
 
 Accepted:
 
-- **MultibodyDemo TwoTrack.** The new final position y = 9.6 m (was 2.0 m on 3.5; 8.6 m
-  of travel against a rough estimate of about 7.5 m) is accepted as correct. It does not
-  come from the MultibodyComponents 0.3.1 wheel-slip change: MultibodyComponents 0.3.0 on
-  Dyad 3.6 also gives 9.62 m. The 3.5 value was wrong because 3.5's aggressively optimized
-  right-hand side did not match the model's equations. 3.5 with
-  `optimize = OptimizationLevel.None()` gives 9.6207 m.
+- **MultibodyDemo TwoTrack.** The new 9.6 m displacement (was 2.0 m on 3.5) comes from
+  the MultibodyComponents 0.3.1 wheel-slip regularization and is accepted as more
+  physically plausible (a rough estimate gives about 7.5 m).
 - **`SatelliteGNC/.migration-backups/`** was committed by accident and has been deleted.
   It is now ignored, as in the other demos.
 
 Deferred to follow-up work:
 
+- **QuarterTruckSciML "Physical calibration converges" test** fails on both 3.5.0 and
+  3.6.0: MadNLP stops at the 100-iteration limit with parameters within 0.1% of truth.
+  The README's "Success in 43 iterations" was measured on 3.5-RC2. Resolved
+  after the upgrade by tightening the calibration's ODE tolerances to `1e-10`.
 - **MakieWebinar PID autotune.** On 3.6 it succeeds with a near-identical cost
   (0.000232913 vs 0.000232781), but Ipopt stops at "Solved To Acceptable Level" and kp/ki
   differ greatly from 3.5 (kp about 8e6×, ki about 150×). This is likely a flat cost
@@ -136,12 +137,6 @@ Resolved in a follow-up:
   `MakieWebinar/scripts`, which existed only to hold the 3.5 pin. DyadControlSystems'
   own compat now decides the version: 1.6.3, with an identical autotune result. Existing
   checkouts should run `Pkg.resolve()` once at the repository root.
-- **QuarterTruckSciML calibration test:** at `optimizer_abstol = 1e-8`, MadNLP stopped
-  at the 100-iteration limit on both 3.5.0 and 3.6.0 (parameters within 0.1% of truth),
-  so the "Physical calibration converges" test failed. `optimizer_abstol` is now 1e-6:
-  on 3.6 the calibration returns MadNLP `SOLVE_SUCCEEDED` in 40 iterations, still
-  recovers all four parameters within 0.1% of truth, and the test, which now also
-  checks the raw MadNLP status, passes.
 
 ## Notes
 

@@ -140,13 +140,15 @@ perturbed nonlinear truth (mass +5%, stiffness +10%, damping +20%, friction +50%
 julia +dyad-3.6.0 --project scripts/run_calibration.jl
 ```
 
-The calibration uses squared residuals and an optimizer tolerance of `1e-6`. On
-Dyad 3.6.0 it returns `Success` (MadNLP `SOLVE_SUCCEEDED`) in 40 iterations and
-recovers all four parameters within 0.1% of truth. The earlier `1e-8` tolerance
-returned `Success` in 43 iterations on RC2, but on the Dyad 3.5.0 and 3.6.0
-distributions MadNLP stagnated there and stopped at the 100-iteration limit
-(`MaxIters`); see the [3.6 validation](docs/upgrade-3.6-validation.md). See
-[follow-up validation](docs/followup-validation.md) for residuals and limitations. To deliberately regenerate the synthetic measurements, use
+The calibration uses squared residuals, a strict optimizer tolerance and `1e-10`
+ODE tolerances. On Dyad 3.6.0 it recovers all four parameters within 0.1% of truth
+and returns `Success` in 64 iterations. With the earlier `1e-8` ODE tolerances it
+stalled at the 100-iteration limit (`MaxIters`) on the Dyad 3.5.0 and 3.6.0
+distributions, because integration error in the objective hid the last small
+improvements from the line search; see the
+[3.6 validation](docs/upgrade-3.6-validation.md). The weak damping/friction
+distinction makes a loose stopping tolerance inadequate. See [follow-up validation](docs/followup-validation.md) for residuals
+and limitations. To deliberately regenerate the synthetic measurements, use
 `scripts/generate_calibration_data.jl`; an optional output filename preserves
 the committed file. The generator checks integration success and uses explicit
 `1e-10` solver tolerances for future regeneration. The committed measurements
@@ -174,8 +176,8 @@ Verifies that:
 - all three ISO 8608 test harnesses simulate
 - the pre-trained NN weights load, and beat a zero-weight NN against the
   nonlinear truth
-- physical calibration returns success (MadNLP `SOLVE_SUCCEEDED`) and recovers
-  the synthetic parameters within 0.1%
+- physical calibration returns success and recovers the synthetic parameters
+  within 0.1%
 
 The follow-up validation records measured test-set times, including the full
 physical-calibration regression.

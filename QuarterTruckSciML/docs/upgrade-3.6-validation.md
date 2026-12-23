@@ -48,10 +48,8 @@ bundles NNlib 0.9.60 and uses LuxLib 1.16.0 without problems.
   all eight analyses construct and run on 3.6, including the calibration and both
   NN training analyses.
 - `README.md`: commands now use `julia +dyad-3.6.0`, the recompile section no
-  longer requires the fix script, the calibration section recorded the `MaxIters`
-  outcome (below; since fixed, see
-  [Follow-up: calibration tolerance](#follow-up-calibration-tolerance)), and the
-  validation section points here.
+  longer requires the fix script, the calibration section records the current
+  `MaxIters` outcome (below), and the validation section points here.
 
 No model physics, parameters, solver settings, horizons or optimizer budgets
 were changed.
@@ -133,6 +131,11 @@ of the committed training set `assets/data/truck_sin_full_train.csv`
 regenerated. The calibration and NN training analyses keep their own settings.
 
 ### Physical calibration (declared 100-iteration limit)
+
+**Update (2026-12-21):** the analysis now declares `abstol = reltol = 1e-10`. On 3.6 it
+returns `Success` (`SOLVE_SUCCEEDED`) in 64 iterations, with parameters within 0.085%
+of truth and objective 0.00585098. The rest of this section records the earlier runs at
+`1e-8`.
 
 **Neither version converges.** Both reach the 100-iteration limit with
 `MaxIters` (MadNLP status `MAXIMUM_ITERATIONS_EXCEEDED`), with finite
@@ -224,15 +227,6 @@ same analysis returns `MaxIters` there (see above), so the failing assertion
 would fail on 3.5 as well. The test and the calibration settings are unchanged.
 Making it pass would need a deliberate budget, tolerance or algorithm decision.
 
-## Follow-up: calibration tolerance
-
-After this validation, `optimizer_abstol` in `dyad/calibration.dyad` was loosened
-from 1e-8 to 1e-6 (the `generated/` default changed with it). On 3.6 the calibration
-now returns MadNLP `SOLVE_SUCCEEDED` in 40 iterations and still recovers all four
-parameters within 0.1% of truth. The calibration test now also checks the raw MadNLP
-status, and `Pkg.test` passes 36/36. The calibration results above were measured at
-1e-8.
-
 ## Reproduction
 
 ```sh
@@ -249,10 +243,10 @@ DYAD_UPGRADE_OUTPUT=/path/to/v36 julia +dyad-3.6.0 --startup-file=no --project=.
 QUARTERTRUCK_VALIDATION_OUTPUT=/path/to/heldout36 julia +dyad-3.6.0 --startup-file=no --project=. scripts/validate.jl
 ```
 
-At the original 1e-8 tolerance the validator exited 1 because calibration failed
-`check_calibration`. Its evidence files are still written. The baseline used the
-same commands from the 3.5 checkout with `julia +dyad-3.5.0`. Bounded training
-used a scratch driver equivalent to:
+The validator exits 1 because calibration fails `check_calibration`. Its
+evidence files are still written. The baseline used the same commands from the
+3.5 checkout with `julia +dyad-3.5.0`. Bounded training used a scratch driver
+equivalent to:
 
 ```julia
 using QuarterTruckSciML, DyadInterface

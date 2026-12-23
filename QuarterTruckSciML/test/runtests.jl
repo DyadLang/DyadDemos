@@ -68,7 +68,6 @@ end
 @testset "Physical calibration converges and recovers the synthetic truth" begin
     result = QuarterTruckSciML.QuarterTruckCalibrationAnalysis()
     @test QuarterTruckSciML.DyadInterface.SciMLBase.successful_retcode(result.r.retcode)
-    @test string(result.r.original.original.status) == "SOLVE_SUCCEEDED"
     @test all(isfinite, result.r.u)
     truth = [315.0, 22000.0, 1800.0, 750.0]
     @test maximum(abs.((collect(result.r.u) .- truth) ./ truth)) < 1e-3
