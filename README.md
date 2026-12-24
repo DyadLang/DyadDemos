@@ -69,6 +69,12 @@ To change a demo, open a pull request in that demo's repository.
 | <img src="https://raw.githubusercontent.com/DyadLang/MotorTemperatureSciML/main/assets/icon.svg" width="48"/> | [**MotorTemperatureSciML**](https://github.com/DyadLang/MotorTemperatureSciML) | A Thermal Neural Network estimating four motor temperatures on the public Paderborn dataset: neural networks inside a lumped-parameter thermal ODE, trained with stochastic mini-batch multiple shooting and validated free-running against the PyTorch reference. |
 | <img src="https://raw.githubusercontent.com/DyadLang/LinearActuatorSystem/main/assets/icon.svg" width="48"/> | [**LinearActuatorSystem**](https://github.com/DyadLang/LinearActuatorSystem) | A 24 V DC motor drives a lead screw that pushes a carriage back and forth, held at speed by a cascaded speed and current controller with Hall-sensor feedback. |
 
+## Energy
+
+| | Demo | Description |
+|---|---|---|
+| <img src="https://raw.githubusercontent.com/DyadLang/GasTurbineEngineComponents/main/assets/icon.svg" width="48"/> | [**GasTurbineEngineComponents**](https://github.com/DyadLang/GasTurbineEngineComponents) | A power-plant gas turbine whose turbine section wears out during an hour of changing load, and an estimator that works out what went wrong, how badly and when from six noisy sensors. |
+
 ## Thermal and fluids
 
 | | Demo | Description |

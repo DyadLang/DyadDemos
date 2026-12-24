@@ -61,3 +61,6 @@
 [submodule "aerospace/F16FlightControls"]
 	path = aerospace/F16FlightControls
 	url = https://github.com/DyadLang/F16FlightControls.git
+[submodule "energy/GasTurbineEngineComponents"]
+	path = energy/GasTurbineEngineComponents
+	url = https://github.com/DyadLang/GasTurbineEngineComponents.git
