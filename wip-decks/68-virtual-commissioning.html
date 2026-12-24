@@ -54,9 +54,9 @@ body { font-family: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-s
 .cover { background: #050033; padding: 128px; }
 .cover .bg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; }
 .cover .logo { position: absolute; left: 128px; top: 112px; width: 300px; height: 51px; object-fit: contain; }
-.cover .kicker { position: absolute; left: 128px; top: 380px; width: 760px; font-size: 24px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: #9faded; margin: 0; }
-.cover h1 { position: absolute; left: 128px; top: 440px; width: 760px; font-size: 88px; font-weight: 400; line-height: 1.1; letter-spacing: -0.01em; color: #ffffff; margin: 0; }
-.cover .sub { position: absolute; left: 128px; top: 700px; width: 720px; font-size: 32px; line-height: 1.35; color: #9faded; margin: 0; }
+.cover .kicker { position: absolute; left: 128px; top: 290px; width: 760px; font-size: 24px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: #9faded; margin: 0; }
+.cover h1 { position: absolute; left: 128px; top: 370px; width: 760px; font-size: 88px; font-weight: 400; line-height: 1.1; letter-spacing: -0.01em; color: #ffffff; margin: 0; }
+.cover .sub { position: absolute; left: 128px; top: 705px; width: 720px; font-size: 32px; line-height: 1.35; color: #9faded; margin: 0; }
 
 /* Cards: square corners, brand-primary top rule (StageCard), no shadows */
 .cards { display: flex; gap: 32px; }
@@ -104,10 +104,10 @@ section::after { content: "WIP · draft"; position: absolute; top: 48px; right: 
 <img class="logo" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIj8+PHN2ZyB2aWV3Qm94PSIwIDAgMTUwMCAyNTUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgICA8cGF0aCBpZD0iUGF0aCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSJub25lIiBkPSJNIDEzNi44NDc4MjQgMTMyLjc2MjcyNiBDIDExNS4yNzMzMDggMTMwLjk4NDc1NiA5NC43NTMxNDMgMTQyLjM2NjY5OSA4NC44NjkyNCAxNjEuNTkzNjg5IEMgNzQuOTg1MzM2IDE4MC44MjA3NCA3Ny42ODc1NzYgMjA0LjA5OTg2OSA5MS43MTQxMzQgMjIwLjU2MDc2IEMgMTA1Ljc0MDcxNSAyMzcuMDIxNzEzIDEyOC4zMjQ0OTMgMjQzLjQxNzE3NSAxNDguOTE5OTM3IDIzNi43NjA2ODEgQyAxNjkuNTE1MzY2IDIzMC4xMDQyNzkgMTg0LjA1OTQ5NCAyMTEuNzA5MDc2IDE4NS43NjA4NjQgMTkwLjE2NDkxNyBDIDE4OC4wNzYwOCAxNjAuODQ3ODI0IDE2Ni4yMDYxMzEgMTM1LjE4MjIyIDEzNi44NDc4MjQgMTMyLjc2MjcyNiBaIE0gMTMwLjk3ODI1NiAyMDYuODc1NTQ5IEMgMTIyLjQ4NzQ2NSAyMDYuMjMzMzgzIDExNS4yMjIyOSAyMDAuNTQzNzYyIDExMi41NzU5ODkgMTkyLjQ2Mzk4OSBDIDEwOS45Mjk2ODggMTg0LjM4NDMwOCAxMTIuNDI0NDc3IDE3NS41MDg5NTcgMTE4Ljg5NTE1NyAxNjkuOTgzMTcgQyAxMjUuMzY1ODE0IDE2NC40NTc0NTggMTM0LjUzNTQ3NyAxNjMuMzcxNzk2IDE0Mi4xMjEzNTMgMTY3LjIzMzI3NiBDIDE0OS43MDcyMyAxNzEuMDk0NzU3IDE1NC4yMTIzNzIgMTc5LjE0MTQwMyAxNTMuNTMyNjA4IDE4Ny42MTQ4OTkgQyAxNTIuNjA4MTI0IDE5OS4xMzg5NDcgMTQyLjUyNTg2NCAyMDcuNzQ4ODcxIDEzMC45NzgyNTYgMjA2Ljg3NTU0OSBaIj48L3BhdGg+CiAgICA8cGF0aCBpZD0icGF0aDEiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0ibm9uZSIgZD0iTSA3MC45NzgyNzEgMTI0Ljc4NzIzMSBDIDcwLjk3ODI3MSAxMzYuMzgzNDIzIDYxLjU2MTY0NiAxNDUuNzg0MDI3IDQ5Ljk0NTY0NCAxNDUuNzg0MDI3IEMgMzguMzI5NjYyIDE0NS43ODQwMjcgMjguOTEzMDQyIDEzNi4zODM0MjMgMjguOTEzMDQyIDEyNC43ODcyMzEgQyAyOC45MTMwNDIgMTEzLjE5MTAxIDM4LjMyOTY2MiAxMDMuNzkwNDA1IDQ5Ljk0NTY0NCAxMDMuNzkwNDA1IEMgNjEuNTYxNjQ2IDEwMy43OTA0MDUgNzAuOTc4MjcxIDExMy4xOTEwMSA3MC45NzgyNzEgMTI0Ljc4NzIzMSBaIj48L3BhdGg+CiAgICA8cGF0aCBpZD0icGF0aDIiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0ibm9uZSIgZD0iTSAzOTQuNTEwODY0IDEyNC43ODcyMzEgQyAzOTQuNTEwODY0IDEzNi4zODM0MjMgMzg1LjA5NDI2OSAxNDUuNzg0MDI3IDM3My40NzgyNzEgMTQ1Ljc4NDAyNyBDIDM2MS44NjIyNzQgMTQ1Ljc4NDAyNyAzNTIuNDQ1NjQ4IDEzNi4zODM0MjMgMzUyLjQ0NTY0OCAxMjQuNzg3MjMxIEMgMzUyLjQ0NTY0OCAxMTMuMTkxMDEgMzYxLjg2MjI3NCAxMDMuNzkwNDA1IDM3My40NzgyNzEgMTAzLjc5MDQwNSBDIDM4NS4wOTQyNjkgMTAzLjc5MDQwNSAzOTQuNTEwODY0IDExMy4xOTEwMSAzOTQuNTEwODY0IDEyNC43ODcyMzEgWiI+PC9wYXRoPgogICAgPHBhdGggaWQ9InBhdGgzIiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9Im5vbmUiIGQ9Ik0gMjYxLjk1NjUxMiAyMi43MzI5NTYgQyAyMTkuODc0NzEgMjAuMDYyNjk4IDE4My41OTA1MTUgNTEuOTUwMTUgMTgwLjkwODY2MSA5My45NTk5IEMgMTc4LjIyNjc3NiAxMzUuOTY5NjUgMjEwLjE2MjUzNyAxNzIuMTk3Mzg4IDI1Mi4yNDM0NTQgMTc0Ljg4MTc2IEMgMjk0LjMyNDM3MSAxNzcuNTY2MTMyIDMzMC42MTkyNjMgMTQ1LjY5MDc2NSAzMzMuMzE1MjE2IDEwMy42ODE4NyBDIDMzNC42MTA0NDMgODMuNDk5NTU3IDMyNy44MTg4NzggNjMuNjMwNTM5IDMxNC40MzU1MTYgNDguNDQ4NDcxIEMgMzAxLjA1MjA5NCAzMy4yNjY0NDkgMjgyLjE3Mzk1IDI0LjAxNTg1NCAyNjEuOTU2NTEyIDIyLjczMjk1NiBaIE0gMjk3LjExOTU2OCAxMDEuNDAzMTY4IEMgMjk1LjY5MzAyNCAxMjMuNDcwNTUxIDI3Ni42MTcyMTggMTQwLjIwNTQxNCAyNTQuNTEyMTYxIDEzOC43ODE4OTEgQyAyMzIuNDA3MTIgMTM3LjM1ODM2OCAyMTUuNjQzMjE5IDExOC4zMTU1MjEgMjE3LjA2ODU0MiA5Ni4yNDgwNjIgQyAyMTguNDkzOTEyIDc0LjE4MDU4OCAyMzcuNTY4NzcxIDU3LjQ0NDY4NyAyNTkuNjczOTIgNTguODY3MDIgQyAyNzAuMjg5OTQ4IDU5LjU1MDA5NSAyODAuMTk5MzEgNjQuNDE1NDM2IDI4Ny4yMjE3NzEgNzIuMzkyNTkzIEMgMjk0LjI0NDMyNCA4MC4zNjk3OTcgMjk3LjgwNDY1NyA5MC44MDUyNjcgMjk3LjExOTU2OCAxMDEuNDAzMTY4IFoiPjwvcGF0aD4KICAgIDxwYXRoIGlkPSJwYXRoNCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSJub25lIiBkPSJNIDE1Ny44MjYwOTYgNzQuMDA0MjU3IEMgMTU3LjgyNjA5NiA5Ni4xMTc5NSAxMzkuODY4ODIgMTE0LjA0NDY2MiAxMTcuNzE3MzkyIDExNC4wNDQ2NjIgQyA5NS41NjU5NjQgMTE0LjA0NDY2MiA3Ny42MDg2ODggOTYuMTE3OTUgNzcuNjA4Njg4IDc0LjAwNDI1NyBDIDc3LjYwODY4OCA1MS44OTA1NDkgOTUuNTY1OTY0IDMzLjk2MzgzNyAxMTcuNzE3MzkyIDMzLjk2MzgzNyBDIDEzOS44Njg4MiAzMy45NjM4MzcgMTU3LjgyNjA5NiA1MS44OTA1NDkgMTU3LjgyNjA5NiA3NC4wMDQyNTcgWiI+PC9wYXRoPgogICAgPHBhdGggaWQ9InBhdGg1IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9Im5vbmUiIGQ9Ik0gNTAwLjk3ODI3MSAzMi42MDc0NTIgQyA1MDUuNjE2NDg2IDMwLjk5MjQ0NyA1MTAuNTMzNDE3IDMwLjMyODEyNSA1MTUuNDM0NzUzIDMwLjY1NDI2NiBDIDUyMC4zMTI3NDQgMzAuNDY1MDEyIDUyNS4xODY0MDEgMzEuMTI1OTc3IDUyOS44MzY5NzUgMzIuNjA3NDUyIEwgNTI5LjgzNjk3NSAxNzkuODU2MzU0IEMgNTI5LjgzNjk3NSAyMTguMjY5MTM1IDUwNy43NzE3MjkgMjM2LjYwNzQ1MiA0NzUuNDg5MTA1IDIzNi42MDc0NTIgQyA0NjEuMzIzNjA4IDIzNi40NDQyNzUgNDQ3LjMyMDgwMSAyMzMuNTcxMTUyIDQzNC4yMzkxMzYgMjI4LjE0MzYzMSBDIDQzMy42OTQzMDUgMjIwLjE3NTA0OSA0MzYuNDQ0MTUzIDIxMi4zMzE2MzUgNDQxLjg0NzgzOSAyMDYuNDQxNDk4IEMgNDUwLjU2NjAxIDIwOS42MTE2NjQgNDU5Ljc0NTU0NCAyMTEuMzM0NDczIDQ2OS4wMjE3NTkgMjExLjU0MTUxOSBDIDQ4Ny4xMTk1MzcgMjExLjU0MTUxOSA1MDAuOTIzODg5IDIwMy44OTE0OTUgNTAwLjkyMzg4OSAxODAuNzc4NzYzIFoiPjwvcGF0aD4KICAgIDxwYXRoIGlkPSJwYXRoNiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSJub25lIiBkPSJNIDU3MS4wODY5NzUgODcuMzUxMDU5IEMgNTc1LjYzNzM5IDg1LjgzNzAwNiA1ODAuNDI0NSA4NS4xNTY5MDYgNTg1LjIxNzM0NiA4NS4zNDM1OTcgQyA1OTAuMDEyMjA3IDg1LjExNjgwNiA1OTQuODA2NzYzIDg1Ljc5Nzk3NCA1OTkuMzQ3ODM5IDg3LjM1MTA1OSBMIDU5OS4zNDc4MzkgMTg4LjkxNzA1MyBDIDU5OS4zNDc4MzkgMjA0LjcwNTI5MiA2MDcuNTU0MzIxIDIxMy43MTE3IDYyNS42NTIxNjEgMjEzLjcxMTcgQyA2MzguNjc5MjYgMjEzLjUyMTg2NiA2NTAuNzE3MDQxIDIwNi43MzY1NTcgNjU3LjYwODcwNCAxOTUuNjk4OTc1IEwgNjU3LjYwODcwNCA4Ny4xODgyOTMgQyA2NjIuMTY5Njc4IDg1LjcxOTQ1MiA2NjYuOTQ4NzMgODUuMDQwNTEyIDY3MS43MzkxMzYgODUuMTgwODMyIEMgNjc2LjUzNTk1IDg0LjkwODU1NCA2ODEuMzM5Mjk0IDg1LjU5MDkyNyA2ODUuODY5NTY4IDg3LjE4ODI5MyBMIDY4NS44Njk1NjggMjMxLjc3ODczMiBDIDY4MS4zMzkyOTQgMjMzLjM3NjA5OSA2NzYuNTM1OTUgMjM0LjA1ODQ0MSA2NzEuNzM5MTM2IDIzMy43ODYxNDggQyA2NjYuOTQ4NzMgMjMzLjkyNjU1OSA2NjIuMTY5Njc4IDIzMy4yNDc1NDMgNjU3LjYwODcwNCAyMzEuNzc4NzMyIEwgNjU3LjYwODcwNCAyMTguODExNzA3IEMgNjQ2LjY3OTk5MyAyMzAuNjg4MTcxIDYzMS4wODk2IDIzNy4xOTEzNDUgNjE0Ljk0NTYxOCAyMzYuNjA3NDUyIEMgNTg2LjY4NDc1MyAyMzYuNjA3NDUyIDU3MS4xNDEyOTYgMjE5LjM1NDI5NCA1NzEuMTQxMjk2IDE5My45NjI3NjkgWiI+PC9wYXRoPgogICAgPHBhdGggaWQ9InBhdGg3IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9Im5vbmUiIGQ9Ik0gNzU2LjE5NTY3OSAyMzEuNzc4NzMyIEMgNzUxLjY0NTIwMyAyMzMuMjkyODE2IDc0Ni44NTgwOTMgMjMzLjk3MjkxNiA3NDIuMDY1MTg2IDIzMy43ODYxNDggQyA3MzcuMjY4MzcyIDIzNC4wNTg0NDEgNzMyLjQ2NTE0OSAyMzMuMzc2MDk5IDcyNy45MzQ4MTQgMjMxLjc3ODczMiBMIDcyNy45MzQ4MTQgMjQuMTQzNiBDIDczMi40NzQ0MjYgMjIuNTg3OTk3IDczNy4yNzI5NDkgMjEuOTI0Njk4IDc0Mi4wNjUxODYgMjIuMTkwMzk5IEMgNzQ2Ljg1Mzc2IDIyLjAwNzIwMiA3NTEuNjM3MTQ2IDIyLjY2ODQxMSA3NTYuMTk1Njc5IDI0LjE0MzYgWiI+PC9wYXRoPgogICAgPHBhdGggaWQ9InBhdGg4IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9Im5vbmUiIGQ9Ik0gODI3LjcxNzQwNyA1Ni44NTk1NTggQyA4MjIuOTU3ODg2IDU4LjM1OTQwNiA4MTcuOTc3MTczIDU5LjAzODI1NCA4MTIuOTg5MTM2IDU4Ljg2NzAyIEMgODA4LjAxNTAxNSA1OS4xMjMzMjIgODAzLjAzNjkyNiA1OC40NDIzMjIgNzk4LjMxNTE4NiA1Ni44NTk1NTggTCA3OTguMzE1MTg2IDMwLjMyODcwNSBDIDgwMy4wNDU1MzIgMjguNzg2NTQ1IDgwOC4wMTkyODcgMjguMTI0NTQyIDgxMi45ODkxMzYgMjguMzc1NTA0IEMgODE3Ljk3MzAyMiAyOC4yMDc0MTMgODIyLjk1MDI1NiAyOC44Njc0NzcgODI3LjcxNzQwNyAzMC4zMjg3MDUgWiBNIDgyNy4xMTk1NjggMjMxLjc3ODczMiBDIDgyMi41NjkxNTMgMjMzLjI5MjgxNiA4MTcuNzgxOTIxIDIzMy45NzI5MTYgODEyLjk4OTEzNiAyMzMuNzg2MTQ4IEMgODA4LjE5MjMyMiAyMzQuMDU4NDQxIDgwMy4zODkwMzggMjMzLjM3NjA5OSA3OTguODU4NzA0IDIzMS43Nzg3MzIgTCA3OTguODU4NzA0IDg3LjM1MTA1OSBDIDgwMy4zODkwMzggODUuNzUzNjc3IDgwOC4xOTIzMjIgODUuMDcxMzA0IDgxMi45ODkxMzYgODUuMzQzNTk3IEMgODE3Ljc4MTkyMSA4NS4xNTY5MDYgODIyLjU2OTE1MyA4NS44MzcwMDYgODI3LjExOTU2OCA4Ny4zNTEwNTkgWiI+PC9wYXRoPgogICAgPHBhdGggaWQ9InBhdGg5IiBmaWxsPSIjZmZmZmZmIiBzdHJva2U9Im5vbmUiIGQ9Ik0gOTIwLjM4MDQ5MyA4Mi41MjIzMzkgQyA5NjEuMzU4NzA0IDgyLjUyMjMzOSA5NzQuMzQ3ODM5IDEwMC44NjA2MTEgOTc0LjM0NzgzOSAxMzcuMjY1OTMgTCA5NzQuMzQ3ODM5IDIzMS43Nzg3MzIgQyA5NzAuOTU4NDM1IDIzMy4zNzE2NDMgOTY3LjIxNDE3MiAyMzQuMDYzMTU2IDk2My40NzgyNzEgMjMzLjc4NjE0OCBDIDk1OS42MTI3OTMgMjMzLjg4ODY0MSA5NTUuNzY2ODQ2IDIzMy4yMDU2NDMgOTUyLjE3Mzg4OSAyMzEuNzc4NzMyIEwgOTQ3LjkzNDc1MyAyMTMuNzExNyBDIDk0MC41NDM0NTcgMjI4LjY4NjE0MiA5MjUgMjM2LjYwNzQ1MiA5MDMuNTMyNTkzIDIzNi42MDc0NTIgQyA4NzYuOTU2NTQzIDIzNi42MDc0NTIgODU5LjcyODI3MSAyMjEuMDkwNDI0IDg1OS43MjgyNzEgMTg5LjQ1OTU2NCBDIDg1OS43MjgyNzEgMTU4LjY5NjgwOCA4NzguNjk1NjE4IDE0NS4xODcxOTUgOTE0LjA3NjExMSAxNDUuMTg3MTk1IEMgOTI0LjgyMzM2NCAxNDUuMTY1MzkgOTM1LjU2Mzc4MiAxNDUuNzI2ODUyIDk0Ni4yNSAxNDYuODY5MTQxIEwgOTQ2LjI1IDEzNi40NTIwODcgQyA5NDYuMjUgMTE3LjI0NTcxMiA5MzguOTEzMDI1IDEwNi4yMzE4ODggOTE3LjE3Mzg4OSAxMDYuMjMxODg4IEMgOTA0LjE5MDA2MyAxMDYuNDczOTk5IDg5MS4zMzU2MzIgMTA4Ljg1NzE3OCA4NzkuMTMwNDMyIDExMy4yODUwOTUgQyA4NzYuMzAzNTI4IDExMS4wMzEyMTkgODc0LjA2NTczNSAxMDguMTI3MDkgODcyLjYwODcwNCAxMDQuODIxMjc0IEMgODcxLjA5MTk4IDEwMS4wNzQxMjcgODcwLjUxMzY3MiA5Ny4wMTQyNTIgODcwLjkyMzg4OSA5Mi45OTM2MDcgQyA4ODYuNDk5NzU2IDg2LjEwNTExOCA5MDMuMzQ0NjA0IDgyLjUzODYwNSA5MjAuMzgwNDkzIDgyLjUyMjMzOSBaIE0gOTE3LjU1NDM4MiAxNjQuMjMwODM1IEMgODk4LjY0MTM1NyAxNjQuMjMwODM1IDg4OC43NSAxNzEuNjA5NjA0IDg4OC43NSAxODkuMzUxMDI4IEMgODg4Ljc1IDIwNy4wOTI1NDUgODk4LjA0MzUxOCAyMTQuNzQyNTU0IDkxMy4zMTUyNDcgMjE0Ljc0MjU1NCBDIDkzNS42NTIyMjIgMjE0Ljc0MjU1NCA5NDUuOTIzOTUgMTk1Ljg2MTc0IDk0NS45MjM5NSAxNzUuODQxNTA3IEwgOTQ1LjkyMzk1IDE2Ni4wNzU1IEMgOTM5LjYxOTU2OCAxNjUuNDc4NzI5IDkyOC4zMTUxODYgMTY0LjIzMDgzNSA5MTcuNTU0MzgyIDE2NC4yMzA4MzUgWiI+PC9wYXRoPgogICAgPHBhdGggaWQ9InBhdGgxMCIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSJub25lIiBkPSJNIDExMzAuOTIzOTUgMzIuNjA3NDUyIEMgMTE0MC4zNjc2NzYgMzAuMDExMjE1IDExNTAuMzM4NzQ1IDMwLjAxMTIxNSAxMTU5Ljc4MjU5MyAzMi42MDc0NTIgTCAxMTU5Ljc4MjU5MyAyMzEuNzc4NzMyIEMgMTE1NS4yMzA1OTEgMjMzLjI4NTg3MyAxMTUwLjQ0NDcwMiAyMzMuOTY1NzkgMTE0NS42NTIyMjIgMjMzLjc4NjE0OCBDIDExNDAuNjU2NzM4IDIzNC4xMzM2MDYgMTEzNS42NDMxODggMjMzLjQ1MDI4NyAxMTMwLjkyMzk1IDIzMS43Nzg3MzIgTCAxMTMwLjkyMzk1IDE0Mi4wOTQ2NSBMIDEwNDYuMTQxMzU3IDE0Mi4wOTQ2NSBMIDEwNDYuMTQxMzU3IDIzMS43Nzg3MzIgQyAxMDQxLjQ5MTY5OSAyMzMuMjY4ODkgMTAzNi42MTk3NTEgMjMzLjk0Nzk5OCAxMDMxLjczOTEzNiAyMzMuNzg2MTQ4IEMgMTAyNi44NTI3ODMgMjM0LjA3MTUxOCAxMDIxLjk1ODEzIDIzMy4zODkyNjcgMTAxNy4zMzY5NzUgMjMxLjc3ODczMiBMIDEwMTcuMzM2OTc1IDMyLjYwNzQ1MiBDIDEwMjEuODk1NDQ3IDMxLjEzMjIzMyAxMDI2LjY3ODgzMyAzMC40NzEwNTQgMTAzMS40Njc0MDcgMzAuNjU0MjY2IEMgMTAzNi40MzM3MTYgMzAuNDgyMDI1IDEwNDEuMzkzNjc3IDMxLjE0MjI1OCAxMDQ2LjE0MTM1NyAzMi42MDc0NTIgTCAxMDQ2LjE0MTM1NyAxMTcuMjQ1NzEyIEwgMTEzMC45MjM5NSAxMTcuMjQ1NzEyIFoiPjwvcGF0aD4KICAgIDxwYXRoIGlkPSJwYXRoMTEiIGZpbGw9IiNmZmZmZmYiIHN0cm9rZT0ibm9uZSIgZD0iTSAxMjAyLjcxNzQwNyA4Ny4zNTEwNTkgQyAxMjA3LjI2NzcgODUuODM3MDA2IDEyMTIuMDU0OTMyIDg1LjE1NjkwNiAxMjE2Ljg0Nzc3OCA4NS4zNDM1OTcgQyAxMjIxLjY0MjU3OCA4NS4xMTY4MDYgMTIyNi40MzcyNTYgODUuNzk3OTc0IDEyMzAuOTc4MjcxIDg3LjM1MTA1OSBMIDEyMzAuOTc4MjcxIDE4OC45MTcwNTMgQyAxMjMwLjk3ODI3MSAyMDQuNzA1MjkyIDEyMzkuMTg0ODE0IDIxMy43MTE3IDEyNTcuMjgyNTkzIDIxMy43MTE3IEMgMTI3MC4yOTAxNjEgMjEzLjUwMzU3MSAxMjgyLjMwMzQ2NyAyMDYuNzIwNTgxIDEyODkuMTg0NjkyIDE5NS42OTg5NzUgTCAxMjg5LjE4NDY5MiA4Ny4xODgyOTMgQyAxMjkzLjc0NTcyOCA4NS43MTk0NTIgMTI5OC41MjQ3OCA4NS4wNDA1MTIgMTMwMy4zMTUxODYgODUuMTgwODMyIEMgMTMwOC4xMTIwNjEgODQuOTA4NTU0IDEzMTIuOTE1MjgzIDg1LjU5MDkyNyAxMzE3LjQ0NTY3OSA4Ny4xODgyOTMgTCAxMzE3LjQ0NTY3OSAyMzEuNzc4NzMyIEMgMTMxMi45MTUyODMgMjMzLjM3NjA5OSAxMzA4LjExMjA2MSAyMzQuMDU4NDQxIDEzMDMuMzE1MTg2IDIzMy43ODYxNDggQyAxMjk4LjUyNDc4IDIzMy45MjY1NTkgMTI5My43NDU3MjggMjMzLjI0NzU0MyAxMjg5LjE4NDY5MiAyMzEuNzc4NzMyIEwgMTI4OS4xODQ2OTIgMjE4LjgxMTcwNyBDIDEyNzguMjU2MTA0IDIzMC42ODgxNzEgMTI2Mi42NjU2NDkgMjM3LjE5MTM0NSAxMjQ2LjUyMTYwNiAyMzYuNjA3NDUyIEMgMTIxOC4yNjA4NjQgMjM2LjYwNzQ1MiAxMjAyLjcxNzQwNyAyMTkuMzU0Mjk0IDEyMDIuNzE3NDA3IDE5My45NjI3NjkgWiI+PC9wYXRoPgogICAgPHBhdGggaWQ9InBhdGgxMiIgZmlsbD0iI2ZmZmZmZiIgc3Ryb2tlPSJub25lIiBkPSJNIDEzODYuOTU2NTQzIDEwMC44NjA2MTEgQyAxMzk0Ljg5MTM1NyA4OS4zMDQyNDUgMTQwNy42MDg2NDMgODIuNTIyMzM5IDE0MjcuNjYzMDg2IDgyLjUyMjMzOSBDIDE0NTkuODkxMjM1IDgyLjUyMjMzOSAxNDgwLjgxNTE4NiAxMDEuOTk5OTY5IDE0ODAuODE1MTg2IDE1OS41NjQ4OCBDIDE0ODAuODE1MTg2IDIxNy4xMjk4MDcgMTQ1OS44OTEyMzUgMjM2LjYwNzQ1MiAxNDI3LjY2MzA4NiAyMzYuNjA3NDUyIEMgMTQwNy42MDg2NDMgMjM2LjYwNzQ1MiAxMzk1LjA1NDMyMSAyMjkuODI1NTMxIDEzODYuOTU2NTQzIDIxOC4yNjkxMzUgTCAxMzg2Ljk1NjU0MyAyMzEuNzc4NzMyIEMgMTM4Mi4zMTU5MTggMjMzLjMwNzcyNCAxMzc3LjQzNjg5IDIzMy45ODc4MjMgMTM3Mi41NTQzMjEgMjMzLjc4NjE0OCBDIDEzNjcuODQ5MTIxIDIzMy45OTk1NzMgMTM2My4xNDYxMTggMjMzLjMxODMyOSAxMzU4LjY5NTY3OSAyMzEuNzc4NzMyIEwgMTM1OC42OTU2NzkgMjQuMTQzNiBDIDEzNjMuMTU0NTQxIDIyLjY0MjU0OCAxMzY3Ljg1MzYzOCAyMS45ODAyNTUgMTM3Mi41NTQzMjEgMjIuMTkwMzk5IEMgMTM3Ny40MzI2MTcgMjEuOTkzMzc4IDEzODIuMzA3NjE3IDIyLjY1NDUxIDEzODYuOTU2NTQzIDI0LjE0MzYgWiBNIDE0MTcuNzcxNzI5IDEwNS42ODkzMzEgQyAxMzk3Ljk4OTEzNiAxMDUuNjg5MzMxIDEzODYuOTU2NTQzIDEyMS45NjU5MjcgMTM4Ni45NTY1NDMgMTQxLjIyNjU5MyBMIDEzODYuOTU2NTQzIDE3Ny4zNjA2NTcgQyAxMzg2Ljk1NjU0MyAxOTYuNzg0MDU4IDEzOTcuODI2MTcyIDIxMy40NDAzOTkgMTQxNy43NzE3MjkgMjEzLjQ0MDM5OSBDIDE0NDAuMzgwMzcxIDIxMy40NDAzOTkgMTQ1MS42ODQ2OTIgMjAxLjYxMjc5MyAxNDUxLjY4NDY5MiAxNTkuNTY0ODggQyAxNDUxLjY4NDY5MiAxMTcuNTE2OTk4IDE0NDAuMjE3NDA3IDEwNS42ODkzMzEgMTQxNy43NzE3MjkgMTA1LjY4OTMzMSBaIj48L3BhdGg+Cjwvc3ZnPg==" alt="JuliaHub">
 <p class="kicker">WIP · Dyad demo · Factory automation</p>
 <h1>Virtual commissioning of a production cell</h1>
-<p class="sub">Test the cell’s control logic against real physics before any hardware is on the floor</p>
-<aside>This deck introduces one of the Dyad demos for factory automation: a pick-and-place production cell with a conveyor, a reject gate and a robot, run by logic equivalent to a PLC program. The demo is in development; values in brackets get filled in once it is measured.</aside>
+<p class="sub">Find a control-logic fault on a simulated production cell, before it damages a real one</p>
+<aside>This deck introduces a planned Dyad demo for factory automation: a pick-and-place cell with a conveyor, a reject gate and a robot, run by logic modelled on a PLC program. The first version uses a simple timed robot; the arm from the robot demo comes later. Brackets get filled in once the demo is measured.</aside>
 </section>
-</div><details class="notes"><summary>Speaker notes</summary><p>This deck introduces one of the Dyad demos for factory automation: a pick-and-place production cell with a conveyor, a reject gate and a robot, run by logic equivalent to a PLC program. The demo is in development; values in brackets get filled in once it is measured.</p></details></div>
+</div><details class="notes"><summary>Speaker notes</summary><p>This deck introduces a planned Dyad demo for factory automation: a pick-and-place cell with a conveyor, a reject gate and a robot, run by logic modelled on a PLC program. The first version uses a simple timed robot; the arm from the robot demo comes later. Brackets get filled in once the demo is measured.</p></details></div>
 <div class="slot"><div class="frame"><section id="why" class="slide" data-transition="fade">
 <p class="eyebrow">Why it matters</p>
 <h2>Logic bugs found on site are found at the worst time</h2>
@@ -136,7 +136,7 @@ section::after { content: "WIP · draft"; position: absolute; top: 48px; right: 
 <p class="eyebrow">The system</p>
 <h2>A pick-and-place cell, run by PLC-style logic</h2>
 <div class="panel" style="position:relative; width:1664px; height:560px">
-<svg aria-label="Top view of a production cell: parts travel left to right on a belt conveyor past a photo-eye and a vision check, a reject gate pushes flagged parts into a reject chute, and a six-axis robot at the end picks good parts onto an outfeed. A logic box with a 10 millisecond scan reads the sensors and drives the conveyor, gate and robot." width="1664" height="560" viewBox="0 0 1664 560" style="position:absolute; left:0; top:0">
+<svg aria-label="Top view of a production cell: parts travel left to right on a belt conveyor past a photo-eye and a vision check, a reject gate pushes flagged parts into a reject chute, and a robot next to the gate picks good parts onto an outfeed. The gate and robot share a zone. A logic box with a 10 millisecond scan reads the sensors and drives the conveyor, gate and robot." width="1664" height="560" viewBox="0 0 1664 560" style="position:absolute; left:0; top:0">
 <rect x="60" y="230" width="1060" height="90" fill="#d6d6d6"/>
 <g fill="#ffffff" stroke="#050033" stroke-width="3">
 <rect x="110" y="249" width="52" height="52"/><rect x="330" y="249" width="52" height="52"/><rect x="760" y="249" width="52" height="52"/>
@@ -146,170 +146,135 @@ section::after { content: "WIP · draft"; position: absolute; top: 48px; right: 
 <rect x="286" y="184" width="28" height="18" fill="#050033"/><rect x="286" y="348" width="28" height="18" fill="#050033"/>
 <rect x="610" y="150" width="90" height="28" fill="#372cd5"/><rect x="648" y="178" width="14" height="52" fill="#372cd5"/>
 <rect x="610" y="340" width="90" height="130" fill="#9faded"/>
-<rect x="960" y="110" width="130" height="34" fill="#050033"/><rect x="1017" y="144" width="16" height="70" fill="#050033"/><rect x="995" y="210" width="60" height="12" fill="#050033"/>
+<rect x="600" y="214" width="330" height="122" fill="none" stroke="#372cd5" stroke-width="3" stroke-dasharray="12 9"/><rect x="810" y="110" width="130" height="34" fill="#050033"/><rect x="867" y="144" width="16" height="70" fill="#050033"/><rect x="845" y="210" width="60" height="12" fill="#050033"/>
 <rect x="1180" y="110" width="160" height="90" fill="#9faded"/>
 <rect x="1240" y="300" width="340" height="170" fill="#ffffff" stroke="#372cd5" stroke-width="3"/>
 <g fill="none" stroke="#696969" stroke-width="2">
-<path d="M1240 340 L330 340 L330 366"/><path d="M1240 380 L655 380 L655 340"/><path d="M1240 420 L1025 420 L1025 320"/><path d="M1580 440 L1600 440 L1600 290 L1120 290"/>
+<path d="M1240 340 L330 340 L330 366"/><path d="M1240 380 L655 380 L655 340"/><path d="M1240 420 L875 420 L875 320"/><path d="M1580 440 L1600 440 L1600 290 L1120 290"/>
 </g>
 <path d="M120 275 L1100 275" stroke="#637aff" stroke-width="3" stroke-dasharray="14 12" fill="none">
 <animate attributeName="stroke-dashoffset" from="0" to="-52" dur="1.2s" repeatCount="indefinite"/>
 </path>
 </svg>
-<p class="dl strong" style="left:60px; top:186px">Belt conveyor, 0.3 m/s</p>
+<p class="dl strong" style="left:60px; top:186px">Belt, 0.3 m/s</p>
 <p class="dl" style="left:236px; top:140px">Photo-eye + vision check</p>
 <p class="dl" style="left:574px; top:106px">Reject gate</p>
 <p class="dl" style="left:610px; top:480px">Reject chute</p>
-<p class="dl strong" style="left:930px; top:66px">6-axis robot (from #62)</p>
+<p class="dl blue" style="left:720px; top:388px">Shared zone</p>
+<p class="dl strong" style="left:810px; top:66px">Robot (timed model first)</p>
 <p class="dl" style="left:1180px; top:214px">Outfeed</p>
 <p class="dl strong" style="left:1262px; top:318px">Cell logic</p>
 <p class="dl" style="left:1262px; top:360px">State machine, 10 ms scan</p>
 <p class="dl" style="left:1262px; top:398px">Timers, interlocks,</p>
 <p class="dl" style="left:1262px; top:430px">part tracking</p>
 </div>
-<p class="body muted">The logic reads the photo-eye and vision result, tracks each part, fires the gate and hands good parts to the robot. The physics decides whether its timing holds.</p>
-<aside>Walk through the cell. Parts ride the belt past a photo-eye and a vision check. Flagged parts are pushed off by a pneumatic reject gate; good parts are picked by the six-axis robot from the companion robot-arm demo and placed on an outfeed. The cell logic is a state machine equivalent to a PLC program, scanning every ten milliseconds, with timers, interlocks and part tracking. Everything here is modelled: belt, parts, sensor response, gate stroke and robot timing.</aside>
+<p class="body muted">The logic reads the photo-eye and vision result, tracks each part, fires the gate and hands good parts to the robot. The gate and robot share a zone, so timing matters.</p>
+<aside>Walk through the cell. Parts ride the belt past a photo-eye and a vision check. Flagged parts are pushed off by a pneumatic reject gate; good parts are held by a stop blade, picked by the robot and placed on an outfeed. The gate and the robot share a zone, so the logic must never move one while the other is there. The cell logic is a state machine modelled on a PLC program, scanning every ten milliseconds, with timers, interlocks and part tracking. Everything here is modelled: belt, parts, sensor response, gate stroke and robot timing.</aside>
 </section>
-</div><details class="notes"><summary>Speaker notes</summary><p>Walk through the cell. Parts ride the belt past a photo-eye and a vision check. Flagged parts are pushed off by a pneumatic reject gate; good parts are picked by the six-axis robot from the companion robot-arm demo and placed on an outfeed. The cell logic is a state machine equivalent to a PLC program, scanning every ten milliseconds, with timers, interlocks and part tracking. Everything here is modelled: belt, parts, sensor response, gate stroke and robot timing.</p></details></div>
+</div><details class="notes"><summary>Speaker notes</summary><p>Walk through the cell. Parts ride the belt past a photo-eye and a vision check. Flagged parts are pushed off by a pneumatic reject gate; good parts are held by a stop blade, picked by the robot and placed on an outfeed. The gate and the robot share a zone, so the logic must never move one while the other is there. The cell logic is a state machine modelled on a PLC program, scanning every ten milliseconds, with timers, interlocks and part tracking. Everything here is modelled: belt, parts, sensor response, gate stroke and robot timing.</p></details></div>
 <div class="slot"><div class="frame"><section id="live" class="slide" data-transition="fade">
 <p class="eyebrow">Watch the logic under test</p>
-<h2>The same jam, two versions of the logic</h2>
-<iframe class="embed" sandbox="allow-scripts" style="position:absolute; left:128px; top:330px; width:1664px; height:560px" srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;style&gt;
-html,body{margin:0;height:100%;background:#f0f4ff}canvas{display:block;width:100%;height:100%}
-&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;canvas id=&quot;c&quot;&gt;&lt;/canvas&gt;&lt;script&gt;
+<h2>Normal production hides the missing interlock</h2>
+<iframe class="embed" sandbox="allow-scripts" style="position:absolute; left:128px; top:330px; width:1664px; height:560px" srcdoc="&lt;!doctype html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;style&gt;html,body{margin:0;height:100%;background:#f0f4ff}canvas{display:block;width:100%;height:100%}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;canvas id=&quot;c&quot;&gt;&lt;/canvas&gt;&lt;script&gt;
 (function(){
 var c=document.getElementById(&#x27;c&#x27;),x=c.getContext(&#x27;2d&#x27;),W=1664,H=560,dpr=Math.min(2,window.devicePixelRatio||1);
 c.width=W*dpr;c.height=H*dpr;x.scale(dpr,dpr);
-var F=&#x27;system-ui,-apple-system,&quot;Segoe UI&quot;,Arial,sans-serif&#x27;;
-var EYE=300,GATE=620,PICK=960,BELT_Y=230,V=230,GAP=74,SPAWN=0.9,PH=11;
-var PHASES=[{name:&#x27;Nominal production&#x27;,jam:false,fixed:false},{name:&#x27;Jam, logic without interlock&#x27;,jam:true,fixed:false},{name:&#x27;Jam, corrected logic&#x27;,jam:true,fixed:true}];
-var res=[&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;],S;
-function reset(p){S={p:p,t:0,parts:[],next:0.9,n:0,run:true,state:&#x27;RUN&#x27;,gate:0,arm:0,msg:&#x27;&#x27;,jamT:0,inhibit:false,fail:false,fires:[]};for(var i=4;i&gt;=0;i--){spawn();var q=S.parts[S.parts.length-1];q.x=40+i*190;if(q.x&gt;=EYE){q.flag=false;q.seen=true;}}}
-function spawn(){S.parts.push({x:40,y:BELT_Y,flag:S.n%4===2,st:&#x27;belt&#x27;,k:0});S.n++;}
-function step(dt){
- var P=PHASES[S.p];S.t+=dt;
- if(S.run&amp;&amp;S.t&gt;=S.next&amp;&amp;S.t&lt;PH-2){spawn();S.next+=SPAWN;}
- var belt=S.parts.filter(function(q){return q.st===&#x27;belt&#x27;;}).sort(function(a,b){return b.x-a.x;});
- var jamNow=P.jam&amp;&amp;S.t&gt;1.0;
- if(S.run){var lim=1e9;
-  for(var i=0;i&lt;belt.length;i++){var q=belt[i];var stop=jamNow?PICK:1e9;
-   q.x=Math.min(q.x+V*dt,lim,stop);lim=q.x-GAP;}
+var F=&#x27;system-ui,-apple-system,&quot;Segoe UI&quot;,Arial,sans-serif&#x27;,NAVY=&#x27;#050033&#x27;,BLUE=&#x27;#372cd5&#x27;,PALE=&#x27;#f0f4ff&#x27;,GREY=&#x27;#d6d6d6&#x27;,MID=&#x27;#9faded&#x27;;
+var EYE=330,GATE=750,PICK=900,Y=230,V=150,END=6.6;
+var PH=[{n:&#x27;Normal, interlock missing&#x27;,late:0,lock:false},{n:&#x27;Late robot, interlock missing&#x27;,late:1.6,lock:false},{n:&#x27;Late robot, interlock in place&#x27;,late:1.6,lock:true}];
+var FLAG=[false,true,false,false],res=[&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;],S;
+function reset(p){S={p:p,t:0,b:0,st:[0,0,0,0],k:[0,0,0,0],busy:0,gate:0,hold:false,fail:false,end:0,log:[]};}
+function pos(i){return PICK-V*(i*2+1-S.b);}
+function step(d){
+ var P=PH[S.p];S.t+=d;
+ if(S.end&gt;0){S.end-=d;if(S.end&lt;=0)next();return;}
+ S.busy=Math.max(0,S.busy-d);S.gate=Math.max(0,S.gate-d);S.hold=false;
+ for(var i=0;i&lt;4;i++){
+  if(S.st[i]===0){
+   if(FLAG[i]&amp;&amp;pos(i)&gt;=GATE){
+    if(P.lock&amp;&amp;S.busy&gt;0)S.hold=true;
+    else{S.gate=0.5;S.st[i]=2;if(S.busy&gt;0){S.fail=true;res[S.p]=&#x27;FAIL&#x27;;S.end=3;}}
+   }else if(!FLAG[i]&amp;&amp;pos(i)&gt;=PICK){S.st[i]=1;S.busy=0.8+(i===0?P.late:0);}
+  }else S.k[i]+=d;
  }
- // logic: vision at the photo-eye flags a part; the gate fires after the belt travel time (timer tracking)
- S.state=S.run?&#x27;RUN&#x27;:&#x27;FAULT&#x27;;
- belt.forEach(function(q){
-  if(Math.abs(q.x-EYE)&lt;12)S.state=&#x27;TRACK&#x27;;
-  if(q.flag&amp;&amp;!q.seen&amp;&amp;q.x&gt;=EYE){q.seen=true;S.fires.push({at:S.t+(GATE-EYE)/V,part:q});}
-  if(!jamNow&amp;&amp;q.x&gt;=PICK){q.st=&#x27;pick&#x27;;q.k=0;S.arm=0.6;}
- });
- S.fires=S.fires.filter(function(f){
-  if(S.t&lt;f.at)return true;
-  if(S.inhibit)return false;
-  S.gate=0.45;S.state=&#x27;REJECT&#x27;;var q=f.part;
-  if(q.st===&#x27;belt&#x27;&amp;&amp;Math.abs(q.x-GATE)&lt;40){q.st=&#x27;reject&#x27;;q.k=0;}
-  else if(!S.fail){S.fail=true;S.msg=&#x27;Gate fired at an empty slot: flagged part held in the stalled queue&#x27;;res[S.p]=&#x27;FAIL&#x27;;}
-  return false;
- });
- // jam detection in corrected logic: part held at pick zone &gt; 1 s (on-delay timer)
- if(jamNow){var held=belt.some(function(q){return !q.flag&amp;&amp;q.x&gt;=PICK-1;});
-  if(held)S.jamT+=dt;else S.jamT=0;
-  if(P.fixed&amp;&amp;S.jamT&gt;1.0&amp;&amp;S.run){S.run=false;S.inhibit=true;S.fires=[];S.msg=&#x27;Jam detected: belt stopped, gate locked out&#x27;;}
- }
- if(!S.run)S.state=&#x27;FAULT&#x27;;
- S.parts.forEach(function(q){
-  if(q.st===&#x27;reject&#x27;){q.k+=dt;q.y=BELT_Y+Math.min(1,q.k/0.45)*170;if(q.k&gt;1.2)q.st=&#x27;gone&#x27;;}
-  if(q.st===&#x27;pick&#x27;){q.k+=dt;q.y=BELT_Y-Math.min(1,q.k/0.5)*150;if(q.k&gt;0.9)q.st=&#x27;gone&#x27;;}
- });
- if(S.gate&gt;0)S.gate-=dt;if(S.arm&gt;0)S.arm-=dt;
- if(S.t&gt;=PH){if(!res[S.p])res[S.p]=S.fail?&#x27;FAIL&#x27;:&#x27;PASS&#x27;;if(S.p&lt;2)reset(S.p+1);else{res=[&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;];reset(0);}}
+ if(!S.hold)S.b+=d;
+ S.log.push([S.t,S.busy&gt;0,S.gate&gt;0]);
+ if(S.b&gt;=END){res[S.p]=&#x27;PASS&#x27;;S.end=1.2;}
 }
-function txt(s,X,Y,sz,w,col,al){x.font=(w||400)+&#x27; &#x27;+sz+&#x27;px &#x27;+F;x.fillStyle=col||&#x27;#111&#x27;;x.textAlign=al||&#x27;left&#x27;;x.fillText(s,X,Y);}
+function next(){if(S.p&lt;2)reset(S.p+1);else{res=[&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;];reset(0);}}
+function txt(s,X,Yy,sz,w,col,al){x.font=(w||400)+&#x27; &#x27;+sz+&#x27;px &#x27;+F;x.fillStyle=col||&#x27;#111&#x27;;x.textAlign=al||&#x27;left&#x27;;x.fillText(s,X,Yy);}
+function box(X,Yy,flag){x.fillStyle=flag?NAVY:&#x27;#fff&#x27;;x.fillRect(X-26,Yy-26,52,52);x.strokeStyle=NAVY;x.lineWidth=3;x.strokeRect(X-26,Yy-26,52,52);}
 function draw(){
- x.fillStyle=&#x27;#f0f4ff&#x27;;x.fillRect(0,0,W,H);
- var P=PHASES[S.p];
- txt(&#x27;Scenario &#x27;+(S.p+1)+&#x27; of 3: &#x27;+P.name,40,58,30,600,&#x27;#050033&#x27;);txt(&#x27;Concept animation, not Dyad results&#x27;,W-30,58,24,600,&#x27;#372cd5&#x27;,&#x27;right&#x27;);
- // belt
- x.fillStyle=&#x27;#d6d6d6&#x27;;x.fillRect(30,BELT_Y-40,1040,80);
- x.strokeStyle=&#x27;#ffffff&#x27;;x.lineWidth=2;var off=S.run?(S.t*V)%60:0;
- for(var bx=30+off;bx&lt;1070;bx+=60){x.beginPath();x.moveTo(bx,BELT_Y-40);x.lineTo(bx,BELT_Y+40);x.stroke();}
- // reject chute
- x.fillStyle=&#x27;#9faded&#x27;;x.fillRect(GATE-45,BELT_Y+60,90,170);
- txt(&#x27;Reject&#x27;,GATE,BELT_Y+270,24,400,&#x27;#111&#x27;,&#x27;center&#x27;);
- // photo-eye beam
- x.strokeStyle=&#x27;#372cd5&#x27;;x.lineWidth=3;x.setLineDash([10,8]);x.beginPath();x.moveTo(EYE,BELT_Y-70);x.lineTo(EYE,BELT_Y+70);x.stroke();x.setLineDash([]);
- x.fillStyle=&#x27;#050033&#x27;;x.fillRect(EYE-14,BELT_Y-86,28,18);x.fillRect(EYE-14,BELT_Y+68,28,18);
- txt(&#x27;Photo-eye&#x27;,EYE,BELT_Y-100,24,400,&#x27;#111&#x27;,&#x27;center&#x27;);
- // gate pusher
- var ext=S.gate&gt;0?60:0;x.fillStyle=&#x27;#372cd5&#x27;;x.fillRect(GATE-40,BELT_Y-110+ext,80,26);x.fillRect(GATE-6,BELT_Y-140,12,30+ext);
- txt(&#x27;Reject gate&#x27;,GATE,BELT_Y-150,24,400,&#x27;#111&#x27;,&#x27;center&#x27;);
- // robot
- var reach=S.arm&gt;0?70:0;x.fillStyle=&#x27;#050033&#x27;;x.fillRect(PICK-60,BELT_Y-190,120,30);x.fillRect(PICK-8,BELT_Y-160,16,50+reach);
- x.fillRect(PICK-28,BELT_Y-112+reach,56,12);
- txt(&#x27;Robot pick&#x27;,PICK,BELT_Y-200,24,400,&#x27;#111&#x27;,&#x27;center&#x27;);
- // parts
- S.parts.forEach(function(q){if(q.st===&#x27;gone&#x27;)return;x.fillStyle=q.flag?&#x27;#050033&#x27;:&#x27;#ffffff&#x27;;x.fillRect(q.x-26,q.y-26,52,52);x.strokeStyle=&#x27;#050033&#x27;;x.lineWidth=3;x.strokeRect(q.x-26,q.y-26,52,52);});
- txt(&#x27;White: good part · Navy: flagged by vision check&#x27;,40,H-36,24,400,&#x27;#696969&#x27;);
- if(S.msg){x.fillStyle=S.fail?&#x27;#050033&#x27;:&#x27;#372cd5&#x27;;x.fillRect(30,BELT_Y+110,530,92);txt(S.msg.split(&#x27;: &#x27;)[0]+&#x27;:&#x27;,46,BELT_Y+148,24,600,&#x27;#fff&#x27;);txt(S.msg.split(&#x27;: &#x27;)[1],46,BELT_Y+184,24,400,&#x27;#fff&#x27;);}
- // logic panel
- var px=1110;x.fillStyle=&#x27;#ffffff&#x27;;x.fillRect(px,90,524,200);
- txt(&#x27;Cell logic state&#x27;,px+24,128,26,600,&#x27;#050033&#x27;);
- [&#x27;RUN&#x27;,&#x27;TRACK&#x27;,&#x27;REJECT&#x27;,&#x27;FAULT&#x27;].forEach(function(s,i){var on=S.state===s,cx=px+24+i*124;
-  x.fillStyle=on?&#x27;#372cd5&#x27;:&#x27;#f0f4ff&#x27;;x.fillRect(cx,150,112,56);txt(s,cx+56,187,24,on?600:400,on?&#x27;#fff&#x27;:&#x27;#111&#x27;,&#x27;center&#x27;);});
- txt(&#x27;Scan cycle, on-delay jam timer&#x27;,px+24,252,24,400,&#x27;#696969&#x27;);
- // tests panel
- x.fillStyle=&#x27;#ffffff&#x27;;x.fillRect(px,306,524,200);
- txt(&#x27;Scenario tests&#x27;,px+24,344,26,600,&#x27;#050033&#x27;);
- PHASES.forEach(function(ph,i){var y=384+i*40,r=res[i]||(i===S.p?&#x27;running&#x27;:&#x27;&#x27;);
-  txt(ph.name,px+24,y,24,i===S.p?600:400,&#x27;#111&#x27;);
-  if(r){var pass=r===&#x27;PASS&#x27;,fail=r===&#x27;FAIL&#x27;;x.fillStyle=pass?&#x27;#372cd5&#x27;:fail?&#x27;#050033&#x27;:&#x27;#d6d6d6&#x27;;x.fillRect(px+400,y-26,104,34);
-   txt(r,px+452,y,24,600,pass||fail?&#x27;#fff&#x27;:&#x27;#111&#x27;,&#x27;center&#x27;);}
- });
+ var P=PH[S.p],i;x.fillStyle=PALE;x.fillRect(0,0,W,H);
+ txt(&#x27;Run &#x27;+(S.p+1)+&#x27; of 3: &#x27;+P.n,40,58,30,600,NAVY);txt(&#x27;Concept animation, not Dyad results&#x27;,W-30,58,24,600,BLUE,&#x27;right&#x27;);
+ x.fillStyle=GREY;x.fillRect(30,Y-40,1040,80);x.strokeStyle=&#x27;#fff&#x27;;x.lineWidth=2;
+ for(var bx=30+(S.b*V)%60;bx&lt;1070;bx+=60){x.beginPath();x.moveTo(bx,Y-40);x.lineTo(bx,Y+40);x.stroke();}
+ var occ=S.busy&gt;0;x.fillStyle=occ?&#x27;rgba(55,44,213,.18)&#x27;:&#x27;rgba(55,44,213,.05)&#x27;;x.fillRect(690,Y-62,270,124);
+ x.strokeStyle=BLUE;x.lineWidth=2;x.setLineDash([10,8]);x.strokeRect(690,Y-62,270,124);
+ x.beginPath();x.moveTo(EYE,Y-70);x.lineTo(EYE,Y+70);x.stroke();x.setLineDash([]);
+ txt(&#x27;Shared zone&#x27;,960,Y+92,24,400,BLUE,&#x27;right&#x27;);
+ x.fillStyle=NAVY;x.fillRect(EYE-14,Y-86,28,18);x.fillRect(EYE-14,Y+68,28,18);txt(&#x27;Photo-eye&#x27;,EYE,Y-100,24,400,&#x27;#111&#x27;,&#x27;center&#x27;);
+ x.fillStyle=MID;x.fillRect(GATE-45,Y+66,90,150);txt(&#x27;Reject&#x27;,GATE,Y+248,24,400,&#x27;#111&#x27;,&#x27;center&#x27;);
+ for(i=0;i&lt;4;i++){var q=pos(i);if(S.st[i]===0){if(q&gt;10)box(q,Y,FLAG[i]);}
+  else if(FLAG[i]){if(!S.fail){if(S.k[i]&lt;1.2)box(GATE,Y+Math.min(1,S.k[i]/0.45)*150,true);}else box(GATE,Y,true);}}
+ var ext=S.gate&gt;0?56:0;x.fillStyle=BLUE;x.fillRect(GATE-40,Y-118+ext,80,24);x.fillRect(GATE-6,Y-146,12,32+ext);txt(&#x27;Reject gate&#x27;,GATE-60,Y-126,24,400,&#x27;#111&#x27;,&#x27;right&#x27;);
+ x.fillStyle=NAVY;x.fillRect(PICK-50,Y-140,100,30);txt(&#x27;Robot&#x27;,PICK+64,Y-118,24,400,&#x27;#111&#x27;);
+ x.strokeStyle=NAVY;x.lineWidth=16;x.beginPath();x.moveTo(PICK,Y-120);if(occ){x.lineTo(PICK,Y-50);x.lineTo(GATE+8,Y-50);}else x.lineTo(PICK,Y-84);x.stroke();
+ if(S.fail){x.fillStyle=NAVY;x.fillRect(30,Y+110,560,92);txt(&#x27;Test failed:&#x27;,46,Y+148,24,600,&#x27;#fff&#x27;);txt(&#x27;the gate moved while the robot was in the way&#x27;,46,Y+184,24,400,&#x27;#fff&#x27;);}
+ else if(S.hold){x.fillStyle=BLUE;x.fillRect(30,Y+110,560,92);txt(&#x27;Interlock:&#x27;,46,Y+148,24,600,&#x27;#fff&#x27;);txt(&#x27;belt and gate wait until the robot is clear&#x27;,46,Y+184,24,400,&#x27;#fff&#x27;);}
+ txt(&#x27;White: good part · Navy: flagged for reject&#x27;,40,H-30,24,400,&#x27;#696969&#x27;);
+ var px=1110;x.fillStyle=&#x27;#fff&#x27;;x.fillRect(px,90,524,200);txt(&#x27;Signals on one time axis&#x27;,px+24,128,26,600,NAVY);
+ txt(&#x27;Robot in zone&#x27;,px+24,184,24);txt(&#x27;Gate moves&#x27;,px+24,244,24);
+ var x0=px+200,sc=300/8.6;x.fillStyle=PALE;x.fillRect(x0,160,300,32);x.fillRect(x0,220,300,32);
+ S.log.forEach(function(l){var a=x0+l[0]*sc;if(a&gt;x0+298)return;if(l[1]){x.fillStyle=NAVY;x.fillRect(a,160,2,32);}if(l[2]){x.fillStyle=BLUE;x.fillRect(a,220,2,32);}});
+ x.fillStyle=&#x27;#fff&#x27;;x.fillRect(px,306,524,200);txt(&#x27;Test: gate waits for the robot&#x27;,px+24,344,24,600,NAVY);
+ PH.forEach(function(h,i){var y=388+i*42,r=res[i]||(i===S.p?&#x27;running&#x27;:&#x27;&#x27;);txt(h.n,px+24,y,24,i===S.p?600:400);
+  if(r){x.fillStyle=r===&#x27;PASS&#x27;?BLUE:r===&#x27;FAIL&#x27;?NAVY:GREY;x.fillRect(px+404,y-26,104,34);txt(r,px+456,y,24,600,r===&#x27;running&#x27;?&#x27;#111&#x27;:&#x27;#fff&#x27;,&#x27;center&#x27;);}});
 }
-var mq=window.matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;),red=mq.matches;
-mq.addEventListener&amp;&amp;mq.addEventListener(&#x27;change&#x27;,function(e){red=e.matches;});
-reset(0);var last=null;
-function still(){res=[&#x27;PASS&#x27;,&#x27;FAIL&#x27;,&#x27;PASS&#x27;];reset(2);while(S.t&lt;PH-0.2)step(0.02);}
+var mq=window.matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;),red=mq.matches,last=null,done=false;
+mq.addEventListener&amp;&amp;mq.addEventListener(&#x27;change&#x27;,function(e){red=e.matches;done=false;last=null;});
+function still(){reset(1);var g=0;while(!S.fail&amp;&amp;g++&lt;2000)step(0.01);res=[&#x27;PASS&#x27;,&#x27;FAIL&#x27;,&#x27;PASS&#x27;];}
 function frame(ts){
- if(red){if(!(S.p===2&amp;&amp;S.t&gt;PH-1))still();draw();last=null;requestAnimationFrame(frame);return;}
- if(last===null)last=ts;var e=Math.min(0.05,(ts-last)/1000);last=ts;
- var n=Math.ceil(e/0.01);for(var i=0;i&lt;n;i++)step(e/n);draw();requestAnimationFrame(frame);
-}
-draw();requestAnimationFrame(frame);
-
+ if(red){if(!done){still();done=true;}draw();requestAnimationFrame(frame);return;}
+ if(done){done=false;res=[&#x27;&#x27;,&#x27;&#x27;,&#x27;&#x27;];reset(0);}
+ if(last===null)last=ts;var e=Math.min(0.05,(ts-last)/1000);last=ts;var n=Math.ceil(e/0.01);for(var i=0;i&lt;n;i++)step(e/n);
+ draw();requestAnimationFrame(frame);}
+reset(0);draw();requestAnimationFrame(frame);
 })();
 &lt;/script&gt;&lt;/body&gt;&lt;/html&gt;" title="Live concept animation"></iframe>
-<p class="footer">Concept animation, not Dyad results. The Dyad demo will run each scenario against the full cell model.</p>
-<aside>This is a concept animation, not output from the Dyad model. Three scenarios play in a loop. First, nominal production: the photo-eye and vision check flag a part, the gate rejects it after the belt travel time, and the robot picks the good parts. Second, a part jams at the robot and the logic has no jam interlock: the belt keeps running, the queue backs up, and the gate fires on its timer at an empty slot while the flagged part is still held in the queue. The test turns to FAIL. Third, the corrected logic: an on-delay timer sees the part held at the robot, stops the belt and locks out the gate, and the test passes. In the built demo these become real test cases that run on every push; their results will come from the Dyad model.</aside>
+<p class="footer">Concept animation, not Dyad results. The Dyad demo will run each scenario against the cell model.</p>
+<aside>This is a concept animation, not output from the Dyad model. Three runs play in a loop. First, normal production with one interlock missing: the robot clears the shared zone in time, so the test passes. Second, the robot is late: the gate moves while the robot is still in the way, and the test fails. Third, the same late robot with the interlock in place: the belt and gate wait until the robot is clear, and the test passes.</aside>
 </section>
-</div><details class="notes"><summary>Speaker notes</summary><p>This is a concept animation, not output from the Dyad model. Three scenarios play in a loop. First, nominal production: the photo-eye and vision check flag a part, the gate rejects it after the belt travel time, and the robot picks the good parts. Second, a part jams at the robot and the logic has no jam interlock: the belt keeps running, the queue backs up, and the gate fires on its timer at an empty slot while the flagged part is still held in the queue. The test turns to FAIL. Third, the corrected logic: an on-delay timer sees the part held at the robot, stops the belt and locks out the gate, and the test passes. In the built demo these become real test cases that run on every push; their results will come from the Dyad model.</p></details></div>
+</div><details class="notes"><summary>Speaker notes</summary><p>This is a concept animation, not output from the Dyad model. Three runs play in a loop. First, normal production with one interlock missing: the robot clears the shared zone in time, so the test passes. Second, the robot is late: the gate moves while the robot is still in the way, and the test fails. Third, the same late robot with the interlock in place: the belt and gate wait until the robot is clear, and the test passes.</p></details></div>
 <div class="slot"><div class="frame"><section id="model" class="slide" data-transition="fade">
 <p class="eyebrow">The model in Dyad</p>
-<h2>Built mostly from parts that already exist</h2>
+<h2>Library parts, plus what this demo adds</h2>
 <div style="display:flex; gap:48px">
 <div style="flex:3">
 <table class="tbl">
 <tr><th style="width:44%">Part of the model</th><th>Comes from</th></tr>
-<tr><td>Six-axis robot arm and joint drives</td><td>Robot arm demo (#62)</td></tr>
 <tr><td>Parts, belt, stops and gate contact</td><td>Dyad translational standard library</td></tr>
 <tr><td>Conveyor motor and gearing</td><td>Dyad rotational and electrical libraries</td></tr>
 <tr><td>Interlocks and logic gates</td><td>Dyad block library</td></tr>
-<tr><td>PLC timers, scan sampling, latches</td><td>Dyad discrete components (on-off delay, sampler)</td></tr>
+<tr><td>PLC timers and scan sampling</td><td>Dyad discrete components add-on</td></tr>
 <tr><td>Presence sensor and scenario harness</td><td>SedanDemo pattern</td></tr>
+<tr><td>Six-axis arm, as a later swap</td><td>Robot arm demo (#62)</td></tr>
 </table>
 </div>
 <div class="card" style="flex:2; background:#f0f4ff; border-color:#f0f4ff; border-top-color:#372cd5">
 <p class="label">New for this demo</p>
 <p class="body">Belt conveyor carrying many parts</p>
-<p class="body">Photo-eye and pneumatic reject gate</p>
-<p class="body">Cell logic state machine, mapped to IEC 61131-3 structured text</p>
-<p class="body">A deliberately buggy logic variant</p>
-<p class="body">Scenario tests and a cycle-time report</p>
+<p class="body">Photo-eye, stop blade and reject gate</p>
+<p class="body">Timed robot with a busy signal and shared zone</p>
+<p class="body">Cell logic, mapped to IEC 61131-3 structured text</p>
+<p class="body">A logic variant with one interlock missing</p>
+<p class="body">Four scenario tests</p>
 </div>
 </div>
 <p class="footer">Design values: 0.3 m/s belt, 10 ms scan, 1 ms photo-eye response, 150 ms gate stroke, 12 parts per minute target</p>
-<aside>Most of the cell is assembled from what already exists: the robot from the companion robot-arm demo, the standard mechanical, electrical and block libraries, and the discrete components library, which already has the timers and samplers a PLC program uses. The new pieces are small: the conveyor, the sensors and gate, the logic itself, a buggy copy of it, and the scenario tests. The logic is written so it maps one to one onto IEC 61131-3 structured text.</aside>
+<aside>A simple timed robot comes first, so this demo doesn’t wait for the full robot arm. It has the same interface, so the arm can be swapped in later. The logic is written to map onto structured text. It is a copy of a PLC program, not the program itself; importing C code or an FMU is the next step.</aside>
 </section>
-</div><details class="notes"><summary>Speaker notes</summary><p>Most of the cell is assembled from what already exists: the robot from the companion robot-arm demo, the standard mechanical, electrical and block libraries, and the discrete components library, which already has the timers and samplers a PLC program uses. The new pieces are small: the conveyor, the sensors and gate, the logic itself, a buggy copy of it, and the scenario tests. The logic is written so it maps one to one onto IEC 61131-3 structured text.</p></details></div>
+</div><details class="notes"><summary>Speaker notes</summary><p>A simple timed robot comes first, so this demo doesn’t wait for the full robot arm. It has the same interface, so the arm can be swapped in later. The logic is written to map onto structured text. It is a copy of a PLC program, not the program itself; importing C code or an FMU is the next step.</p></details></div>
 <div class="slot"><div class="frame"><section id="standout" class="slide" data-transition="fade">
 <p class="eyebrow">Where Dyad stands out</p>
 <h2>Logic, physics and tests in one model</h2>
@@ -317,54 +282,54 @@ draw();requestAnimationFrame(frame);
 <div class="card in" style="--i:1">
 <p class="label">01 · One model</p>
 <h3>Logic and physics together</h3>
-<p class="body">Clocked logic and continuous dynamics of robot, belt, parts and sensors are one Dyad model, with exact event handling and no co-simulation timing artefacts.</p>
+<p class="body">The logic, belt, parts, gate and robot timing run as one Dyad model, with no link between two simulators. The demo has to show this.</p>
 </div>
 <div class="card in" style="--i:2">
 <p class="label">02 · Scenarios as tests</p>
 <h3>Faults you can run on demand</h3>
-<p class="body">Each fault scenario is a declared analysis with expected behaviour, so the whole suite runs in parallel, as often as needed.</p>
+<p class="body">Normal, jam, sensor dropout and late robot are declared analyses with an expected outcome, so the suite can run in parallel.</p>
 </div>
 <div class="card in" style="--i:3">
 <p class="label">03 · Software workflow</p>
-<h3>Reviewed and regression-tested like code</h3>
-<p class="body">Models are text in Git, so a logic change is reviewed in a pull request and the scenario suite runs in CI on every push.</p>
+<h3>Reviewed and tested like code</h3>
+<p class="body">Models are text in Git. A logic change is reviewed like code, and the plan is to run the scenarios on every push.</p>
 </div>
 </div>
-<aside>Three reasons this demo shows Dyad well. First, the discrete logic and the continuous physics live in one model, so timing is exact and there is no coupling of separate simulators. Second, every scenario, nominal or fault, is a test with an expected outcome that runs in parallel. Third, because models are text, logic changes go through the same review and CI as software.</aside>
+<aside>Lead with the missing interlock. Normal production passes, so nobody would notice it on a good day. Only the late-robot scenario shows the fault. If someone asks about their own PLC program: this logic is a copy written in Dyad, and importing C code or an FMU is the next step.</aside>
 </section>
-</div><details class="notes"><summary>Speaker notes</summary><p>Three reasons this demo shows Dyad well. First, the discrete logic and the continuous physics live in one model, so timing is exact and there is no coupling of separate simulators. Second, every scenario, nominal or fault, is a test with an expected outcome that runs in parallel. Third, because models are text, logic changes go through the same review and CI as software.</p></details></div>
+</div><details class="notes"><summary>Speaker notes</summary><p>Lead with the missing interlock. Normal production passes, so nobody would notice it on a good day. Only the late-robot scenario shows the fault. If someone asks about their own PLC program: this logic is a copy written in Dyad, and importing C code or an FMU is the next step.</p></details></div>
 <div class="slot"><div class="frame"><section id="results" class="slide" data-transition="fade">
 <p class="eyebrow">Results to come</p>
 <h2>Results from the Dyad model</h2>
 <div class="cards" style="flex:1">
 <div class="card panel" style="background:#f0f4ff; border-color:#f0f4ff; border-top-color:#372cd5; justify-content:flex-end">
-<p class="body muted">[Figure: scenario suite results and wall-clock time, run in parallel in CI, from the Dyad model]</p>
+<p class="body muted">[Figure: gate position and robot zone on one time axis, interlock missing and in place, from the Dyad model]</p>
 </div>
 <div class="card panel" style="background:#f0f4ff; border-color:#f0f4ff; border-top-color:#372cd5; justify-content:flex-end">
-<p class="body muted">[Figure: buggy vs corrected logic, scenario by scenario, from the Dyad model]</p>
+<p class="body muted">[Figure: four scenarios, faulty and correct logic, pass or fail, from the Dyad model]</p>
 </div>
 <div class="card panel" style="background:#f0f4ff; border-color:#f0f4ff; border-top-color:#372cd5; justify-content:flex-end">
-<p class="body muted">[Figure: logic transitions vs part arrivals on one time axis, from the Dyad model]</p>
+<p class="body muted">[Figure: suite run time, total and per scenario, from the Dyad model]</p>
 </div>
 </div>
-<aside>These frames are deliberately empty. Each one will hold a plot from the built Dyad demo that backs one claim from the previous slide: the scenario suite and its run time in CI, the buggy logic failing where the corrected logic passes, and event-accurate timing of logic against part arrivals. They are filled in from the built demo, not estimated.</aside>
+<aside>These frames are empty on purpose. Each one will hold a plot from the built Dyad demo: gate position and robot zone on one time axis, interlock missing and in place; four scenarios, faulty and correct logic, pass or fail; suite run time, total and per scenario. Nothing here is estimated.</aside>
 </section>
-</div><details class="notes"><summary>Speaker notes</summary><p>These frames are deliberately empty. Each one will hold a plot from the built Dyad demo that backs one claim from the previous slide: the scenario suite and its run time in CI, the buggy logic failing where the corrected logic passes, and event-accurate timing of logic against part arrivals. They are filled in from the built demo, not estimated.</p></details></div>
+</div><details class="notes"><summary>Speaker notes</summary><p>These frames are empty on purpose. Each one will hold a plot from the built Dyad demo: gate position and robot zone on one time axis, interlock missing and in place; four scenarios, faulty and correct logic, pass or fail; suite run time, total and per scenario. Nothing here is estimated.</p></details></div>
 <div class="slot"><div class="frame"><section id="measure" class="slide" data-transition="fade">
 <p class="eyebrow">What the demo will prove</p>
 <h2>Every claim comes with a measurement</h2>
 <table class="tbl">
 <tr><th style="width:42%">Measurement</th><th style="width:38%">Shows</th><th>Result</th></tr>
-<tr><td>Scenario suite run in parallel: total and per-scenario wall-clock time</td><td>Faults on demand, fast</td><td>[__ s total]</td></tr>
-<tr><td>Buggy logic vs corrected logic across the suite</td><td>Tests catch real logic faults</td><td>[__ of __ fail → all pass]</td></tr>
-<tr><td>Suite running in the repo’s CI on each push</td><td>Software-grade workflow</td><td>[CI run __ min]</td></tr>
-<tr><td>Logic transitions vs part arrivals on one time axis</td><td>Event-accurate timing</td><td>[plot]</td></tr>
-<tr><td>Throughput and cycle time, nominal scenario</td><td>Cell meets its target</td><td>[__ parts/min]</td></tr>
+<tr><td>Correct logic on all four scenarios</td><td>The logic works</td><td>[__ of 4 pass]</td></tr>
+<tr><td>Logic with one interlock missing</td><td>Only the late-robot test fails</td><td>[which test failed]</td></tr>
+<tr><td>Every part in 5 minutes placed or rejected</td><td>None lost, picked twice or misrouted</td><td>[__ of __]</td></tr>
+<tr><td>Throughput, normal production</td><td>Cell meets its target (12 ± 0.5)</td><td>[__ parts/min]</td></tr>
+<tr><td>Suite run time, total and per scenario</td><td>Faults on demand, fast</td><td>[__ s]</td></tr>
 </table>
 <p class="body muted">Results are filled in once the demo is built and measured. Brackets mark values not yet measured.</p>
-<aside>This is the evidence plan. Each claim on the previous slide maps to something the demo will produce: suite timing, the buggy-versus-corrected comparison, a CI run, a timing plot and the cell’s throughput. The brackets stay empty until the demo produces the numbers.</aside>
+<aside>This is the test plan. The targets in the middle column were set before any run, so the demo can miss them. The brackets stay empty until the demo produces the numbers.</aside>
 </section>
-</div><details class="notes"><summary>Speaker notes</summary><p>This is the evidence plan. Each claim on the previous slide maps to something the demo will produce: suite timing, the buggy-versus-corrected comparison, a CI run, a timing plot and the cell’s throughput. The brackets stay empty until the demo produces the numbers.</p></details></div>
+</div><details class="notes"><summary>Speaker notes</summary><p>This is the test plan. The targets in the middle column were set before any run, so the demo can miss them. The brackets stay empty until the demo produces the numbers.</p></details></div>
 <div class="slot"><div class="frame"><section id="close" class="close">
 <img class="logo" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIj8+PHN2ZyB2aWV3Qm94PSIwIDAgMTUwMCAyNTUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgICA8cGF0aCBpZD0iUGF0aCIgZmlsbD0iIzM3MmNkNSIgc3Ryb2tlPSJub25lIiBkPSJNIDEzNi44NDc4MjQgMTMyLjc2MjcyNiBDIDExNS4yNzMzMDggMTMwLjk4NDc1NiA5NC43NTMxNDMgMTQyLjM2NjY5OSA4NC44NjkyNCAxNjEuNTkzNjg5IEMgNzQuOTg1MzM2IDE4MC44MjA3NCA3Ny42ODc1NzYgMjA0LjA5OTg2OSA5MS43MTQxMzQgMjIwLjU2MDc2IEMgMTA1Ljc0MDcxNSAyMzcuMDIxNzEzIDEyOC4zMjQ0OTMgMjQzLjQxNzE3NSAxNDguOTE5OTM3IDIzNi43NjA2ODEgQyAxNjkuNTE1MzY2IDIzMC4xMDQyNzkgMTg0LjA1OTQ5NCAyMTEuNzA5MDc2IDE4NS43NjA4NjQgMTkwLjE2NDkxNyBDIDE4OC4wNzYwOCAxNjAuODQ3ODI0IDE2Ni4yMDYxMzEgMTM1LjE4MjIyIDEzNi44NDc4MjQgMTMyLjc2MjcyNiBaIE0gMTMwLjk3ODI1NiAyMDYuODc1NTQ5IEMgMTIyLjQ4NzQ2NSAyMDYuMjMzMzgzIDExNS4yMjIyOSAyMDAuNTQzNzYyIDExMi41NzU5ODkgMTkyLjQ2Mzk4OSBDIDEwOS45Mjk2ODggMTg0LjM4NDMwOCAxMTIuNDI0NDc3IDE3NS41MDg5NTcgMTE4Ljg5NTE1NyAxNjkuOTgzMTcgQyAxMjUuMzY1ODE0IDE2NC40NTc0NTggMTM0LjUzNTQ3NyAxNjMuMzcxNzk2IDE0Mi4xMjEzNTMgMTY3LjIzMzI3NiBDIDE0OS43MDcyMyAxNzEuMDk0NzU3IDE1NC4yMTIzNzIgMTc5LjE0MTQwMyAxNTMuNTMyNjA4IDE4Ny42MTQ4OTkgQyAxNTIuNjA4MTI0IDE5OS4xMzg5NDcgMTQyLjUyNTg2NCAyMDcuNzQ4ODcxIDEzMC45NzgyNTYgMjA2Ljg3NTU0OSBaIj48L3BhdGg+CiAgICA8cGF0aCBpZD0icGF0aDEiIGZpbGw9IiMzNzJjZDUiIHN0cm9rZT0ibm9uZSIgZD0iTSA3MC45NzgyNzEgMTI0Ljc4NzIzMSBDIDcwLjk3ODI3MSAxMzYuMzgzNDIzIDYxLjU2MTY0NiAxNDUuNzg0MDI3IDQ5Ljk0NTY0NCAxNDUuNzg0MDI3IEMgMzguMzI5NjYyIDE0NS43ODQwMjcgMjguOTEzMDQyIDEzNi4zODM0MjMgMjguOTEzMDQyIDEyNC43ODcyMzEgQyAyOC45MTMwNDIgMTEzLjE5MTAxIDM4LjMyOTY2MiAxMDMuNzkwNDA1IDQ5Ljk0NTY0NCAxMDMuNzkwNDA1IEMgNjEuNTYxNjQ2IDEwMy43OTA0MDUgNzAuOTc4MjcxIDExMy4xOTEwMSA3MC45NzgyNzEgMTI0Ljc4NzIzMSBaIj48L3BhdGg+CiAgICA8cGF0aCBpZD0icGF0aDIiIGZpbGw9IiMzNzJjZDUiIHN0cm9rZT0ibm9uZSIgZD0iTSAzOTQuNTEwODY0IDEyNC43ODcyMzEgQyAzOTQuNTEwODY0IDEzNi4zODM0MjMgMzg1LjA5NDI2OSAxNDUuNzg0MDI3IDM3My40NzgyNzEgMTQ1Ljc4NDAyNyBDIDM2MS44NjIyNzQgMTQ1Ljc4NDAyNyAzNTIuNDQ1NjQ4IDEzNi4zODM0MjMgMzUyLjQ0NTY0OCAxMjQuNzg3MjMxIEMgMzUyLjQ0NTY0OCAxMTMuMTkxMDEgMzYxLjg2MjI3NCAxMDMuNzkwNDA1IDM3My40NzgyNzEgMTAzLjc5MDQwNSBDIDM4NS4wOTQyNjkgMTAzLjc5MDQwNSAzOTQuNTEwODY0IDExMy4xOTEwMSAzOTQuNTEwODY0IDEyNC43ODcyMzEgWiI+PC9wYXRoPgogICAgPHBhdGggaWQ9InBhdGgzIiBmaWxsPSIjMzcyY2Q1IiBzdHJva2U9Im5vbmUiIGQ9Ik0gMjYxLjk1NjUxMiAyMi43MzI5NTYgQyAyMTkuODc0NzEgMjAuMDYyNjk4IDE4My41OTA1MTUgNTEuOTUwMTUgMTgwLjkwODY2MSA5My45NTk5IEMgMTc4LjIyNjc3NiAxMzUuOTY5NjUgMjEwLjE2MjUzNyAxNzIuMTk3Mzg4IDI1Mi4yNDM0NTQgMTc0Ljg4MTc2IEMgMjk0LjMyNDM3MSAxNzcuNTY2MTMyIDMzMC42MTkyNjMgMTQ1LjY5MDc2NSAzMzMuMzE1MjE2IDEwMy42ODE4NyBDIDMzNC42MTA0NDMgODMuNDk5NTU3IDMyNy44MTg4NzggNjMuNjMwNTM5IDMxNC40MzU1MTYgNDguNDQ4NDcxIEMgMzAxLjA1MjA5NCAzMy4yNjY0NDkgMjgyLjE3Mzk1IDI0LjAxNTg1NCAyNjEuOTU2NTEyIDIyLjczMjk1NiBaIE0gMjk3LjExOTU2OCAxMDEuNDAzMTY4IEMgMjk1LjY5MzAyNCAxMjMuNDcwNTUxIDI3Ni42MTcyMTggMTQwLjIwNTQxNCAyNTQuNTEyMTYxIDEzOC43ODE4OTEgQyAyMzIuNDA3MTIgMTM3LjM1ODM2OCAyMTUuNjQzMjE5IDExOC4zMTU1MjEgMjE3LjA2ODU0MiA5Ni4yNDgwNjIgQyAyMTguNDkzOTEyIDc0LjE4MDU4OCAyMzcuNTY4NzcxIDU3LjQ0NDY4NyAyNTkuNjczOTIgNTguODY3MDIgQyAyNzAuMjg5OTQ4IDU5LjU1MDA5NSAyODAuMTk5MzEgNjQuNDE1NDM2IDI4Ny4yMjE3NzEgNzIuMzkyNTkzIEMgMjk0LjI0NDMyNCA4MC4zNjk3OTcgMjk3LjgwNDY1NyA5MC44MDUyNjcgMjk3LjExOTU2OCAxMDEuNDAzMTY4IFoiPjwvcGF0aD4KICAgIDxwYXRoIGlkPSJwYXRoNCIgZmlsbD0iIzM3MmNkNSIgc3Ryb2tlPSJub25lIiBkPSJNIDE1Ny44MjYwOTYgNzQuMDA0MjU3IEMgMTU3LjgyNjA5NiA5Ni4xMTc5NSAxMzkuODY4ODIgMTE0LjA0NDY2MiAxMTcuNzE3MzkyIDExNC4wNDQ2NjIgQyA5NS41NjU5NjQgMTE0LjA0NDY2MiA3Ny42MDg2ODggOTYuMTE3OTUgNzcuNjA4Njg4IDc0LjAwNDI1NyBDIDc3LjYwODY4OCA1MS44OTA1NDkgOTUuNTY1OTY0IDMzLjk2MzgzNyAxMTcuNzE3MzkyIDMzLjk2MzgzNyBDIDEzOS44Njg4MiAzMy45NjM4MzcgMTU3LjgyNjA5NiA1MS44OTA1NDkgMTU3LjgyNjA5NiA3NC4wMDQyNTcgWiI+PC9wYXRoPgogICAgPHBhdGggaWQ9InBhdGg1IiBmaWxsPSIjMDAwMDAwIiBzdHJva2U9Im5vbmUiIGQ9Ik0gNTAwLjk3ODI3MSAzMi42MDc0NTIgQyA1MDUuNjE2NDg2IDMwLjk5MjQ0NyA1MTAuNTMzNDE3IDMwLjMyODEyNSA1MTUuNDM0NzUzIDMwLjY1NDI2NiBDIDUyMC4zMTI3NDQgMzAuNDY1MDEyIDUyNS4xODY0MDEgMzEuMTI1OTc3IDUyOS44MzY5NzUgMzIuNjA3NDUyIEwgNTI5LjgzNjk3NSAxNzkuODU2MzU0IEMgNTI5LjgzNjk3NSAyMTguMjY5MTM1IDUwNy43NzE3MjkgMjM2LjYwNzQ1MiA0NzUuNDg5MTA1IDIzNi42MDc0NTIgQyA0NjEuMzIzNjA4IDIzNi40NDQyNzUgNDQ3LjMyMDgwMSAyMzMuNTcxMTUyIDQzNC4yMzkxMzYgMjI4LjE0MzYzMSBDIDQzMy42OTQzMDUgMjIwLjE3NTA0OSA0MzYuNDQ0MTUzIDIxMi4zMzE2MzUgNDQxLjg0NzgzOSAyMDYuNDQxNDk4IEMgNDUwLjU2NjAxIDIwOS42MTE2NjQgNDU5Ljc0NTU0NCAyMTEuMzM0NDczIDQ2OS4wMjE3NTkgMjExLjU0MTUxOSBDIDQ4Ny4xMTk1MzcgMjExLjU0MTUxOSA1MDAuOTIzODg5IDIwMy44OTE0OTUgNTAwLjkyMzg4OSAxODAuNzc4NzYzIFoiPjwvcGF0aD4KICAgIDxwYXRoIGlkPSJwYXRoNiIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSJub25lIiBkPSJNIDU3MS4wODY5NzUgODcuMzUxMDU5IEMgNTc1LjYzNzM5IDg1LjgzNzAwNiA1ODAuNDI0NSA4NS4xNTY5MDYgNTg1LjIxNzM0NiA4NS4zNDM1OTcgQyA1OTAuMDEyMjA3IDg1LjExNjgwNiA1OTQuODA2NzYzIDg1Ljc5Nzk3NCA1OTkuMzQ3ODM5IDg3LjM1MTA1OSBMIDU5OS4zNDc4MzkgMTg4LjkxNzA1MyBDIDU5OS4zNDc4MzkgMjA0LjcwNTI5MiA2MDcuNTU0MzIxIDIxMy43MTE3IDYyNS42NTIxNjEgMjEzLjcxMTcgQyA2MzguNjc5MjYgMjEzLjUyMTg2NiA2NTAuNzE3MDQxIDIwNi43MzY1NTcgNjU3LjYwODcwNCAxOTUuNjk4OTc1IEwgNjU3LjYwODcwNCA4Ny4xODgyOTMgQyA2NjIuMTY5Njc4IDg1LjcxOTQ1MiA2NjYuOTQ4NzMgODUuMDQwNTEyIDY3MS43MzkxMzYgODUuMTgwODMyIEMgNjc2LjUzNTk1IDg0LjkwODU1NCA2ODEuMzM5Mjk0IDg1LjU5MDkyNyA2ODUuODY5NTY4IDg3LjE4ODI5MyBMIDY4NS44Njk1NjggMjMxLjc3ODczMiBDIDY4MS4zMzkyOTQgMjMzLjM3NjA5OSA2NzYuNTM1OTUgMjM0LjA1ODQ0MSA2NzEuNzM5MTM2IDIzMy43ODYxNDggQyA2NjYuOTQ4NzMgMjMzLjkyNjU1OSA2NjIuMTY5Njc4IDIzMy4yNDc1NDMgNjU3LjYwODcwNCAyMzEuNzc4NzMyIEwgNjU3LjYwODcwNCAyMTguODExNzA3IEMgNjQ2LjY3OTk5MyAyMzAuNjg4MTcxIDYzMS4wODk2IDIzNy4xOTEzNDUgNjE0Ljk0NTYxOCAyMzYuNjA3NDUyIEMgNTg2LjY4NDc1MyAyMzYuNjA3NDUyIDU3MS4xNDEyOTYgMjE5LjM1NDI5NCA1NzEuMTQxMjk2IDE5My45NjI3NjkgWiI+PC9wYXRoPgogICAgPHBhdGggaWQ9InBhdGg3IiBmaWxsPSIjMDAwMDAwIiBzdHJva2U9Im5vbmUiIGQ9Ik0gNzU2LjE5NTY3OSAyMzEuNzc4NzMyIEMgNzUxLjY0NTIwMyAyMzMuMjkyODE2IDc0Ni44NTgwOTMgMjMzLjk3MjkxNiA3NDIuMDY1MTg2IDIzMy43ODYxNDggQyA3MzcuMjY4MzcyIDIzNC4wNTg0NDEgNzMyLjQ2NTE0OSAyMzMuMzc2MDk5IDcyNy45MzQ4MTQgMjMxLjc3ODczMiBMIDcyNy45MzQ4MTQgMjQuMTQzNiBDIDczMi40NzQ0MjYgMjIuNTg3OTk3IDczNy4yNzI5NDkgMjEuOTI0Njk4IDc0Mi4wNjUxODYgMjIuMTkwMzk5IEMgNzQ2Ljg1Mzc2IDIyLjAwNzIwMiA3NTEuNjM3MTQ2IDIyLjY2ODQxMSA3NTYuMTk1Njc5IDI0LjE0MzYgWiI+PC9wYXRoPgogICAgPHBhdGggaWQ9InBhdGg4IiBmaWxsPSIjMDAwMDAwIiBzdHJva2U9Im5vbmUiIGQ9Ik0gODI3LjcxNzQwNyA1Ni44NTk1NTggQyA4MjIuOTU3ODg2IDU4LjM1OTQwNiA4MTcuOTc3MTczIDU5LjAzODI1NCA4MTIuOTg5MTM2IDU4Ljg2NzAyIEMgODA4LjAxNTAxNSA1OS4xMjMzMjIgODAzLjAzNjkyNiA1OC40NDIzMjIgNzk4LjMxNTE4NiA1Ni44NTk1NTggTCA3OTguMzE1MTg2IDMwLjMyODcwNSBDIDgwMy4wNDU1MzIgMjguNzg2NTQ1IDgwOC4wMTkyODcgMjguMTI0NTQyIDgxMi45ODkxMzYgMjguMzc1NTA0IEMgODE3Ljk3MzAyMiAyOC4yMDc0MTMgODIyLjk1MDI1NiAyOC44Njc0NzcgODI3LjcxNzQwNyAzMC4zMjg3MDUgWiBNIDgyNy4xMTk1NjggMjMxLjc3ODczMiBDIDgyMi41NjkxNTMgMjMzLjI5MjgxNiA4MTcuNzgxOTIxIDIzMy45NzI5MTYgODEyLjk4OTEzNiAyMzMuNzg2MTQ4IEMgODA4LjE5MjMyMiAyMzQuMDU4NDQxIDgwMy4zODkwMzggMjMzLjM3NjA5OSA3OTguODU4NzA0IDIzMS43Nzg3MzIgTCA3OTguODU4NzA0IDg3LjM1MTA1OSBDIDgwMy4zODkwMzggODUuNzUzNjc3IDgwOC4xOTIzMjIgODUuMDcxMzA0IDgxMi45ODkxMzYgODUuMzQzNTk3IEMgODE3Ljc4MTkyMSA4NS4xNTY5MDYgODIyLjU2OTE1MyA4NS44MzcwMDYgODI3LjExOTU2OCA4Ny4zNTEwNTkgWiI+PC9wYXRoPgogICAgPHBhdGggaWQ9InBhdGg5IiBmaWxsPSIjMDAwMDAwIiBzdHJva2U9Im5vbmUiIGQ9Ik0gOTIwLjM4MDQ5MyA4Mi41MjIzMzkgQyA5NjEuMzU4NzA0IDgyLjUyMjMzOSA5NzQuMzQ3ODM5IDEwMC44NjA2MTEgOTc0LjM0NzgzOSAxMzcuMjY1OTMgTCA5NzQuMzQ3ODM5IDIzMS43Nzg3MzIgQyA5NzAuOTU4NDM1IDIzMy4zNzE2NDMgOTY3LjIxNDE3MiAyMzQuMDYzMTU2IDk2My40NzgyNzEgMjMzLjc4NjE0OCBDIDk1OS42MTI3OTMgMjMzLjg4ODY0MSA5NTUuNzY2ODQ2IDIzMy4yMDU2NDMgOTUyLjE3Mzg4OSAyMzEuNzc4NzMyIEwgOTQ3LjkzNDc1MyAyMTMuNzExNyBDIDk0MC41NDM0NTcgMjI4LjY4NjE0MiA5MjUgMjM2LjYwNzQ1MiA5MDMuNTMyNTkzIDIzNi42MDc0NTIgQyA4NzYuOTU2NTQzIDIzNi42MDc0NTIgODU5LjcyODI3MSAyMjEuMDkwNDI0IDg1OS43MjgyNzEgMTg5LjQ1OTU2NCBDIDg1OS43MjgyNzEgMTU4LjY5NjgwOCA4NzguNjk1NjE4IDE0NS4xODcxOTUgOTE0LjA3NjExMSAxNDUuMTg3MTk1IEMgOTI0LjgyMzM2NCAxNDUuMTY1MzkgOTM1LjU2Mzc4MiAxNDUuNzI2ODUyIDk0Ni4yNSAxNDYuODY5MTQxIEwgOTQ2LjI1IDEzNi40NTIwODcgQyA5NDYuMjUgMTE3LjI0NTcxMiA5MzguOTEzMDI1IDEwNi4yMzE4ODggOTE3LjE3Mzg4OSAxMDYuMjMxODg4IEMgOTA0LjE5MDA2MyAxMDYuNDczOTk5IDg5MS4zMzU2MzIgMTA4Ljg1NzE3OCA4NzkuMTMwNDMyIDExMy4yODUwOTUgQyA4NzYuMzAzNTI4IDExMS4wMzEyMTkgODc0LjA2NTczNSAxMDguMTI3MDkgODcyLjYwODcwNCAxMDQuODIxMjc0IEMgODcxLjA5MTk4IDEwMS4wNzQxMjcgODcwLjUxMzY3MiA5Ny4wMTQyNTIgODcwLjkyMzg4OSA5Mi45OTM2MDcgQyA4ODYuNDk5NzU2IDg2LjEwNTExOCA5MDMuMzQ0NjA0IDgyLjUzODYwNSA5MjAuMzgwNDkzIDgyLjUyMjMzOSBaIE0gOTE3LjU1NDM4MiAxNjQuMjMwODM1IEMgODk4LjY0MTM1NyAxNjQuMjMwODM1IDg4OC43NSAxNzEuNjA5NjA0IDg4OC43NSAxODkuMzUxMDI4IEMgODg4Ljc1IDIwNy4wOTI1NDUgODk4LjA0MzUxOCAyMTQuNzQyNTU0IDkxMy4zMTUyNDcgMjE0Ljc0MjU1NCBDIDkzNS42NTIyMjIgMjE0Ljc0MjU1NCA5NDUuOTIzOTUgMTk1Ljg2MTc0IDk0NS45MjM5NSAxNzUuODQxNTA3IEwgOTQ1LjkyMzk1IDE2Ni4wNzU1IEMgOTM5LjYxOTU2OCAxNjUuNDc4NzI5IDkyOC4zMTUxODYgMTY0LjIzMDgzNSA5MTcuNTU0MzgyIDE2NC4yMzA4MzUgWiI+PC9wYXRoPgogICAgPHBhdGggaWQ9InBhdGgxMCIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSJub25lIiBkPSJNIDExMzAuOTIzOTUgMzIuNjA3NDUyIEMgMTE0MC4zNjc2NzYgMzAuMDExMjE1IDExNTAuMzM4NzQ1IDMwLjAxMTIxNSAxMTU5Ljc4MjU5MyAzMi42MDc0NTIgTCAxMTU5Ljc4MjU5MyAyMzEuNzc4NzMyIEMgMTE1NS4yMzA1OTEgMjMzLjI4NTg3MyAxMTUwLjQ0NDcwMiAyMzMuOTY1NzkgMTE0NS42NTIyMjIgMjMzLjc4NjE0OCBDIDExNDAuNjU2NzM4IDIzNC4xMzM2MDYgMTEzNS42NDMxODggMjMzLjQ1MDI4NyAxMTMwLjkyMzk1IDIzMS43Nzg3MzIgTCAxMTMwLjkyMzk1IDE0Mi4wOTQ2NSBMIDEwNDYuMTQxMzU3IDE0Mi4wOTQ2NSBMIDEwNDYuMTQxMzU3IDIzMS43Nzg3MzIgQyAxMDQxLjQ5MTY5OSAyMzMuMjY4ODkgMTAzNi42MTk3NTEgMjMzLjk0Nzk5OCAxMDMxLjczOTEzNiAyMzMuNzg2MTQ4IEMgMTAyNi44NTI3ODMgMjM0LjA3MTUxOCAxMDIxLjk1ODEzIDIzMy4zODkyNjcgMTAxNy4zMzY5NzUgMjMxLjc3ODczMiBMIDEwMTcuMzM2OTc1IDMyLjYwNzQ1MiBDIDEwMjEuODk1NDQ3IDMxLjEzMjIzMyAxMDI2LjY3ODgzMyAzMC40NzEwNTQgMTAzMS40Njc0MDcgMzAuNjU0MjY2IEMgMTAzNi40MzM3MTYgMzAuNDgyMDI1IDEwNDEuMzkzNjc3IDMxLjE0MjI1OCAxMDQ2LjE0MTM1NyAzMi42MDc0NTIgTCAxMDQ2LjE0MTM1NyAxMTcuMjQ1NzEyIEwgMTEzMC45MjM5NSAxMTcuMjQ1NzEyIFoiPjwvcGF0aD4KICAgIDxwYXRoIGlkPSJwYXRoMTEiIGZpbGw9IiMwMDAwMDAiIHN0cm9rZT0ibm9uZSIgZD0iTSAxMjAyLjcxNzQwNyA4Ny4zNTEwNTkgQyAxMjA3LjI2NzcgODUuODM3MDA2IDEyMTIuMDU0OTMyIDg1LjE1NjkwNiAxMjE2Ljg0Nzc3OCA4NS4zNDM1OTcgQyAxMjIxLjY0MjU3OCA4NS4xMTY4MDYgMTIyNi40MzcyNTYgODUuNzk3OTc0IDEyMzAuOTc4MjcxIDg3LjM1MTA1OSBMIDEyMzAuOTc4MjcxIDE4OC45MTcwNTMgQyAxMjMwLjk3ODI3MSAyMDQuNzA1MjkyIDEyMzkuMTg0ODE0IDIxMy43MTE3IDEyNTcuMjgyNTkzIDIxMy43MTE3IEMgMTI3MC4yOTAxNjEgMjEzLjUwMzU3MSAxMjgyLjMwMzQ2NyAyMDYuNzIwNTgxIDEyODkuMTg0NjkyIDE5NS42OTg5NzUgTCAxMjg5LjE4NDY5MiA4Ny4xODgyOTMgQyAxMjkzLjc0NTcyOCA4NS43MTk0NTIgMTI5OC41MjQ3OCA4NS4wNDA1MTIgMTMwMy4zMTUxODYgODUuMTgwODMyIEMgMTMwOC4xMTIwNjEgODQuOTA4NTU0IDEzMTIuOTE1MjgzIDg1LjU5MDkyNyAxMzE3LjQ0NTY3OSA4Ny4xODgyOTMgTCAxMzE3LjQ0NTY3OSAyMzEuNzc4NzMyIEMgMTMxMi45MTUyODMgMjMzLjM3NjA5OSAxMzA4LjExMjA2MSAyMzQuMDU4NDQxIDEzMDMuMzE1MTg2IDIzMy43ODYxNDggQyAxMjk4LjUyNDc4IDIzMy45MjY1NTkgMTI5My43NDU3MjggMjMzLjI0NzU0MyAxMjg5LjE4NDY5MiAyMzEuNzc4NzMyIEwgMTI4OS4xODQ2OTIgMjE4LjgxMTcwNyBDIDEyNzguMjU2MTA0IDIzMC42ODgxNzEgMTI2Mi42NjU2NDkgMjM3LjE5MTM0NSAxMjQ2LjUyMTYwNiAyMzYuNjA3NDUyIEMgMTIxOC4yNjA4NjQgMjM2LjYwNzQ1MiAxMjAyLjcxNzQwNyAyMTkuMzU0Mjk0IDEyMDIuNzE3NDA3IDE5My45NjI3NjkgWiI+PC9wYXRoPgogICAgPHBhdGggaWQ9InBhdGgxMiIgZmlsbD0iIzAwMDAwMCIgc3Ryb2tlPSJub25lIiBkPSJNIDEzODYuOTU2NTQzIDEwMC44NjA2MTEgQyAxMzk0Ljg5MTM1NyA4OS4zMDQyNDUgMTQwNy42MDg2NDMgODIuNTIyMzM5IDE0MjcuNjYzMDg2IDgyLjUyMjMzOSBDIDE0NTkuODkxMjM1IDgyLjUyMjMzOSAxNDgwLjgxNTE4NiAxMDEuOTk5OTY5IDE0ODAuODE1MTg2IDE1OS41NjQ4OCBDIDE0ODAuODE1MTg2IDIxNy4xMjk4MDcgMTQ1OS44OTEyMzUgMjM2LjYwNzQ1MiAxNDI3LjY2MzA4NiAyMzYuNjA3NDUyIEMgMTQwNy42MDg2NDMgMjM2LjYwNzQ1MiAxMzk1LjA1NDMyMSAyMjkuODI1NTMxIDEzODYuOTU2NTQzIDIxOC4yNjkxMzUgTCAxMzg2Ljk1NjU0MyAyMzEuNzc4NzMyIEMgMTM4Mi4zMTU5MTggMjMzLjMwNzcyNCAxMzc3LjQzNjg5IDIzMy45ODc4MjMgMTM3Mi41NTQzMjEgMjMzLjc4NjE0OCBDIDEzNjcuODQ5MTIxIDIzMy45OTk1NzMgMTM2My4xNDYxMTggMjMzLjMxODMyOSAxMzU4LjY5NTY3OSAyMzEuNzc4NzMyIEwgMTM1OC42OTU2NzkgMjQuMTQzNiBDIDEzNjMuMTU0NTQxIDIyLjY0MjU0OCAxMzY3Ljg1MzYzOCAyMS45ODAyNTUgMTM3Mi41NTQzMjEgMjIuMTkwMzk5IEMgMTM3Ny40MzI2MTcgMjEuOTkzMzc4IDEzODIuMzA3NjE3IDIyLjY1NDUxIDEzODYuOTU2NTQzIDI0LjE0MzYgWiBNIDE0MTcuNzcxNzI5IDEwNS42ODkzMzEgQyAxMzk3Ljk4OTEzNiAxMDUuNjg5MzMxIDEzODYuOTU2NTQzIDEyMS45NjU5MjcgMTM4Ni45NTY1NDMgMTQxLjIyNjU5MyBMIDEzODYuOTU2NTQzIDE3Ny4zNjA2NTcgQyAxMzg2Ljk1NjU0MyAxOTYuNzg0MDU4IDEzOTcuODI2MTcyIDIxMy40NDAzOTkgMTQxNy43NzE3MjkgMjEzLjQ0MDM5OSBDIDE0NDAuMzgwMzcxIDIxMy40NDAzOTkgMTQ1MS42ODQ2OTIgMjAxLjYxMjc5MyAxNDUxLjY4NDY5MiAxNTkuNTY0ODggQyAxNDUxLjY4NDY5MiAxMTcuNTE2OTk4IDE0NDAuMjE3NDA3IDEwNS42ODkzMzEgMTQxNy43NzE3MjkgMTA1LjY4OTMzMSBaIj48L3BhdGg+Cjwvc3ZnPg==" alt="JuliaHub">
 <p class="eyebrow">Next</p>
