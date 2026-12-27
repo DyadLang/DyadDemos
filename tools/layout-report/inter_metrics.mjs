@@ -3,13 +3,15 @@
 //
 //   node inter_metrics.mjs <chrome-headless-shell> <inter-latin-wght-normal.woff2> > inter_metrics.json
 //
-// Needs puppeteer-core (dyad-ui-shot's node_modules has it: run it from there or set NODE_PATH).
+// Needs puppeteer-core: install locally or set PUPPETEER_CORE_PATH to its package directory.
 // The font is in Dyad Studio's .vsix, at extension/out/fonts/.
-import puppeteer from "puppeteer-core";
+import { createRequire } from "module";
 import fs from "fs";
 import os from "os";
 import path from "path";
 
+const require = createRequire(import.meta.url);
+const puppeteer = require(process.env.PUPPETEER_CORE_PATH || "puppeteer-core");
 const [chrome, font] = process.argv.slice(2);
 const b64 = fs.readFileSync(font).toString("base64");
 const browser = await puppeteer.launch({

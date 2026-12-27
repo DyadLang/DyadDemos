@@ -875,7 +875,7 @@ metadata {"Dyad": {}, "_links": {"a": {"Dyad": {"placement": {"diagram": {"x1": 
 # ---------------------------------------------------------------------------
 # Regression fixtures: `dyad render` output of HL20Demo diagrams at 99ffbc0 (draft PR #51), gzipped,
 # with the counts the glyph checks must give. Every listed defect was checked against Dyad Studio's own
-# drawing (dyad-ui-shot); the clean ones look clean there. studio.json holds the geometry Studio drew
+# drawing in a headless browser session; the clean ones look clean there. studio.json holds the geometry Studio drew
 # for them, read from its DOM, which the model must reproduce.
 
 class TextInk(unittest.TestCase):
