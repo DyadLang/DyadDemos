@@ -11,7 +11,9 @@ import os from "os";
 import path from "path";
 
 const require = createRequire(import.meta.url);
-const puppeteer = require(process.env.PUPPETEER_CORE_PATH || "puppeteer-core");
+const loaded = require(process.env.PUPPETEER_CORE_PATH || "puppeteer-core");
+// An ESM build comes back as a module namespace with the API under `default`; CommonJS returns it directly.
+const puppeteer = typeof loaded.launch === "function" ? loaded : loaded.default;
 const [chrome, font] = process.argv.slice(2);
 const b64 = fs.readFileSync(font).toString("base64");
 const browser = await puppeteer.launch({
