@@ -184,7 +184,7 @@ COMP = {"id": "A", "width": 4, "height": 2, "connectors": [{"id": "p", "edge": "
 
 class D4(unittest.TestCase):
     def test_all_eight_states(self):
-        # dyad-layout rust/core/src/d4.rs: flip first (flipH: y -> -y, flipV: x -> -x), then rotate (r90: (x, y) -> (-y, x))
+        # Scoring module D4 states: flip first (flipH: y -> -y, flipV: x -> -x), then rotate (r90: (x, y) -> (-y, x))
         want = {"identity": (2, 0.5), "r90": (-0.5, 2), "r180": (-2, -0.5), "r270": (0.5, -2),
                 "flipH": (2, -0.5), "flipV": (-2, 0.5), "flipH_r90": (0.5, 2), "flipV_r90": (-0.5, -2)}
         self.assertEqual(set(want), set(lr.D4_PTS))
