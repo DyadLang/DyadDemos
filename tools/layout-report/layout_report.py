@@ -4,7 +4,7 @@
 Measures each diagram as Dyad draws it: the `dyad render` SVG gives the wires
 with their real port endpoints, the block boxes and the labels. The `.dyad`
 source gives the connect() statements and whether each one carries route
-metadata. Optionally, `dyad layout extract` and dyad-layout's own WASM scorer
+metadata. Optionally, `dyad layout extract` and Studio's layout scoring module
 add the solver's verdict on the same geometry. See README.md.
 
 Python 3.9+ standard library only. Node >= 18 is needed only for
@@ -24,7 +24,7 @@ import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 
 SVGNS = "{http://www.w3.org/2000/svg}"
-HALF_SQUARE = 50.0  # Dyad units per dyad-layout half-square (DEFAULT_HALF_SQUARE_SIZE)
+HALF_SQUARE = 50.0  # Dyad units per layout half-square (DEFAULT_HALF_SQUARE_SIZE)
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 # ---------------------------------------------------------------------------
@@ -2035,7 +2035,7 @@ def badness(m):
 
 
 # ---------------------------------------------------------------------------
-# dyad CLI and dyad-layout
+# Dyad CLI and Studio's layout scoring module
 
 
 def run_dyad(dyad, args, cwd, timeout=1800):
@@ -2085,7 +2085,7 @@ def first_line(text):
     return next((l for l in lines if "rror" in l), lines[0] if lines else "")
 
 
-# dyad-layout's D4 states, names and maths as in its rust/core/src/d4.rs
+# The scoring module's D4 states: reflect first, then rotate.
 # (apply_d4): the flip comes before the rotation, flipH negates y, flipV
 # negates x, and r90 maps (x, y) to (-y, x).
 D4_PTS = {
@@ -2139,7 +2139,7 @@ def problem_to_layout(prob):
 
 
 def solution_from_drawing(prob, dg):
-    """Express the drawn diagram as a dyad-layout LayoutSolution (half-grid units).
+    """Express the drawn diagram as a scoring module LayoutSolution (half-grid units).
 
     Placements are the extracted seeds (where the diagram draws each block);
     routes are the drawn wire polylines, each matched to the problem
@@ -2241,7 +2241,7 @@ def solution_from_drawing(prob, dg):
     return sol, unmatched
 
 
-# dyad-layout WASM builds this tool has been checked against: release tag ->
+# Layout scoring WASM builds this tool has been checked against: release tag ->
 # the sha256 of the files dyad_layout_score.mjs loads, and the string the
 # WASM's version() returns. v0.1.1 (commit bb4582c) is what the Dyad 3.5.0 and
 # 3.6.0 CLIs ship; its crate version was never bumped, so it reports 0.0.1.
@@ -2257,7 +2257,7 @@ PINNED_SCORERS = {
 
 
 def check_scorer(wasm_dir, allow_unpinned=False, node="node"):
-    """Check the dyad-layout scorer before any diagram is measured.
+    """Check the layout scorer before any diagram is measured.
 
     Returns {"version", "release", "pinned", "sha256"}, plus "error" if it cannot be used. The files must match a
     pinned build unless allow_unpinned; the version the WASM reports must
@@ -2387,7 +2387,7 @@ def markdown(rows, sort_key):
 
 
 def scorer_section(scorer, rows):
-    """Markdown lines on the dyad-layout scorer: which build ran, or why it did not."""
+    """Markdown lines on the layout scorer: which build ran, or why it did not."""
     if not scorer:
         return []
     out = ["", "## dyad-layout scorer", ""]

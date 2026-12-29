@@ -9,16 +9,16 @@ the way Studio's diagram view does (see [Studio geometry](#studio-geometry)),
 not the way `dyad render` stretches them. The `.dyad` source says which
 `connect()` statements have route metadata, and names instances, boundary
 ports and block ports. Optionally, the tool also runs `dyad layout extract`
-and dyad-layout's own WASM scorer, so the solver's crossing and illegal-route
-counts appear next to the tool's own.
+and Dyad Studio's layout scoring module (WASM), so the solver's crossing and
+illegal-route counts appear next to the tool's own.
 
 ```sh
 # every diagram in one library
 python3 tools/layout-report/layout_report.py --dir SedanDemo -o /tmp/sedan-report
 
-# a few components, with dyad-layout's own objective on the same geometry
+# a few components, with Studio's layout objective on the same geometry
 python3 tools/layout-report/layout_report.py --dir SedanDemo -c Sedan -c SedanVehicle \
-    --extract --dyad-layout-wasm ~/node_modules/@juliacomputing/dyad-layout/wasm/pkg -o /tmp/r
+    --extract --dyad-layout-wasm /path/to/wasm/pkg -o /tmp/r
 
 # every library under the repository root, four at a time
 python3 tools/layout-report/layout_report.py --root . -j 4 -o /tmp/all
@@ -38,7 +38,7 @@ Output in `-o DIR`:
   (`--worst N`): the wires with the most crossings, wires through blocks,
   label clashes and detours. *Estimated icon ink* lists the icons whose drawn
   shapes could only be estimated (see [Studio geometry](#studio-geometry)).
-- `report.json`: every metric and detail per diagram, plus dyad-layout's
+- `report.json`: every metric and detail per diagram, plus the layout scorer's
   full objective when it was run.
 - `cache/<diagram>.svg`, the `dyad render` output. `--reuse` skips
   re-rendering.
@@ -65,19 +65,14 @@ Requirements:
   except `--svg`. Checked with the 3.6.0 CLI and the `dyad-3.6.0` channel.
   `--dyad` takes a single executable, so if you run the CLI through `npx`,
   point it at a small wrapper script (`exec npx dyad "$@"`).
-- `JULIA_PKG_SERVER=https://juliahub.com`. `dyad render` instantiates each
-  demo's environment, and several demos depend on private Dyad packages
-  (DyadControlSystems, DyadModelDiscovery, DiscreteComponents, SynchToolkit)
-  that the default public package server cannot serve. Without it, those
-  diagrams fail with a `failed to clone` error.
-- For `--dyad-layout-wasm`: Node 18 or newer and the `wasm/pkg` directory of
-  dyad-layout. The Dyad CLI installs it as an npm dependency, so with the CLI
-  in `~/node_modules` it is at
-  `~/node_modules/@juliacomputing/dyad-layout/wasm/pkg`. Both the 3.5.0 and
-  3.6.0 CLIs ship dyad-layout 0.1.1, the pinned build. Without the CLI's npm
-  install, clone the private
-  [JuliaComputing/dyad-layout](https://github.com/JuliaComputing/dyad-layout):
-  `gh repo clone JuliaComputing/dyad-layout -- --branch v0.1.1 --depth 1`.
+- `dyad render` instantiates each demo's environment. For demos that need
+  packages from a private registry, configure `JULIA_PKG_SERVER` and registry
+  access for your environment. Without access, those diagrams fail (for example,
+  with a `failed to clone` error) and are listed under *Failed*; use
+  `--allow-failures` to continue with a successful exit status.
+- For `--dyad-layout-wasm`: Node 18 or newer and Dyad Studio's layout scoring
+  module, supplied by the user via this argument as a `wasm/pkg` directory.
+  The pinned build is v0.1.1, as shipped with the 3.5.0 and 3.6.0 CLIs.
   The tool checks the sha256 of `dyad_layout_wasm_bg.wasm` and
   `dyad_layout_wasm.js` against the builds it pins (`PINNED_SCORERS`; v0.1.1,
   whose `version()` reports `0.0.1`) and refuses other builds unless you pass
@@ -86,7 +81,7 @@ Requirements:
   why the scorer did not run.
 
 Run the tests with `python3 -m unittest tools/layout-report/test_layout_report.py`.
-Set `LAYOUT_REPORT_WASM` to dyad-layout's `wasm/pkg` to also run the test
+Set `LAYOUT_REPORT_WASM` to the scoring module's `wasm/pkg` to also run the test
 against the real scorer. `fixtures/` holds gzipped `dyad render` output of 23
 HL20Demo diagrams (at 99ffbc0, draft PR #51) and DynamicSteadyState.ZoneRoom
 (PR #49, f47214b) with the counts the glyph checks
@@ -95,13 +90,13 @@ must give (`expected.json`) and the geometry Studio drew for them
 
 ## Metrics
 
-Lengths are in Dyad diagram units. A dyad-layout half-square is 50 units.
+Lengths are in Dyad diagram units. A layout half-square is 50 units.
 
 | column | meaning |
 |---|---|
 | `X` | crossings between wires of different nets. Wires that share an endpoint or a junction dot are one net. |
 | `T` | false junctions: a wire end or bend lying on another net's wire. It reads as a connection. |
-| `ovl` | collinear runs shared by two different nets. dyad-layout counts these as illegal routes. |
+| `ovl` | collinear runs shared by two different nets. The layout scorer counts these as illegal routes. |
 | `thru` | (wire, block) pairs where the wire passes through a block's placement box. |
 | `thru glyph` | `wire_thru_glyph`: (wire, glyph) pairs where a wire of another net runs through a connector glyph. See [Glyph checks](#glyph-checks). `report.json` also keeps `wire_through_port`, the boundary-port part of it. |
 | `diag` | non-orthogonal segments. Stale routes and pins off the routing lattice cause them. |
@@ -125,9 +120,9 @@ Lengths are in Dyad diagram units. A dyad-layout half-square is 50 units.
 | `aspect` | width / height of everything drawn. |
 | `pitch` | the closest two pins on different nets. Under about 10 units the pins are unreadable and the block is too small for its pin count. |
 | `ink est` | `ink_estimated`: icons and glyphs whose drawn shapes could only be estimated (text, or art the tool cannot measure). Not a defect; the glyph checks on them are less certain. |
-| `dl X`, `dl illegal`, `dl turns`, `dl spacing` | dyad-layout's own `score_existing_solution` on the drawn routes. `illegal` = overlapping runs + fallback routes. A `*` marks a partial score (see `dl unmatched`). |
+| `dl X`, `dl illegal`, `dl turns`, `dl spacing` | the layout scorer's `score_existing_solution` on the drawn routes. `illegal` = overlapping runs + fallback routes. A `*` marks a partial score (see `dl unmatched`). |
 | `dl unmatched` | problem connections no drawn wire was matched to. They are left out of the drawn-route score, never replaced by an invented route. |
-| `reroute X`, `reroute illegal` | dyad-layout's `score_layout`: the same placements, routed by its own router. If this is far below `dl X`, the routes are the problem. If it is about the same, the placement is. |
+| `reroute X`, `reroute illegal` | the layout scorer's `score_layout`: the same placements, routed by its own router. If this is far below `dl X`, the routes are the problem. If it is about the same, the placement is. |
 
 `bad` (badness) is the ranking key. It is a plain weighted sum of the counts
 (`WEIGHTS` in `layout_report.py`), weighted by how hard the defect is to read
@@ -149,7 +144,7 @@ costs less than a crossing: it is a cosmetic rounding slip that a reader does
 not notice at normal zoom, while every crossing makes a wire harder to
 follow. Sort by any other column with `--sort`.
 
-The tool's crossing count and dyad-layout's agree to within a few on every
+The tool's crossing count and the layout scorer's agree to within a few on every
 HL20Demo diagram (310 against 312 on HL20Vehicle, 805 against 807 on
 HL20Aero). The small differences are in how touches at shared pins are
 counted.
@@ -303,13 +298,13 @@ the font is in Studio's VSIX under `extension/out/fonts/`. Install
 of your own `puppeteer-core` package directory (for example,
 `/path/to/node_modules/puppeteer-core`).
 
-## How the dyad-layout scoring works
+## How the layout scoring works
 
-`--dyad-layout-wasm` converts the drawn diagram into a dyad-layout
+`--dyad-layout-wasm` converts the drawn diagram into a scoring module
 `LayoutSolution`:
 
 - block centres come from the render, D4 states from the extracted problem
-  (dyad-layout's names: `identity`, `r90`, `r180`, `r270`, `flipH`, `flipV`,
+  (the scoring module's names: `identity`, `r90`, `r180`, `r270`, `flipH`, `flipV`,
   `flipH_r90`, `flipV_r90`; any other state is an error);
 - coordinates are divided by 50 and shifted by the origin that `extract` used;
 - each drawn wire becomes the route of the problem connection whose two
@@ -321,9 +316,9 @@ wire matched get no route. `dl_status` in `report.json` is `complete`,
 `partial` (some connections unmatched: `dl_unmatched` counts them and
 `dyad_layout.unmatchedIds` names them) or `unavailable` (nothing scored, with
 `dyad_layout.error` saying why). `report.md` lists the partial and unscored
-diagrams under *dyad-layout scorer*. The re-routed score (`reroute X`) uses
+diagrams in the scorer section. The re-routed score (`reroute X`) uses
 only the placements, so it covers every connection. If re-routing fails,
-`dyad_layout.reroutedError` in `report.json` and the *dyad-layout scorer*
+`dyad_layout.reroutedError` in `report.json` and the scorer
 section of `report.md` say why.
 
 ## How the SVG is read
