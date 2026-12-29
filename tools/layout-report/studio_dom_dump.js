@@ -1,7 +1,7 @@
 // Dump the geometry Dyad Studio's diagram view drew, for studio_geometry.py.
 //
-// Evaluate this function in the page that runs Studio's diagram view (dyad-ui-shot's page, after
-// captureDiagram has settled it), e.g. `JSON.stringify(await page.evaluate(`(${src})()`))` where
+// Supply a browser page running Studio's diagram view, with the diagram fully rendered.
+// Evaluate this function there, e.g. JSON.stringify(await page.evaluate(`(${src})()`)) where
 // `src` is this file's text, and save the result as <diagram>.dom.json. It walks every element on the
 // canvas, through the shadow roots, and records its tag, attributes, text, visibility, client
 // rectangle and screen CTM. Nothing on the page is changed.

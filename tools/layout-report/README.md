@@ -270,10 +270,12 @@ reach no letter: `LABEL_COVER` sits in that gap.
 
 `studio_geometry.py` compares this model with what Studio drew. It reads
 DOM dumps of Studio's diagram view and the renders of the same diagrams. To
-make a dump, evaluate `studio_dom_dump.js` in the page of `tools/dyad-ui-shot`
-(branch `tools/dyad-ui-shot`) once `captureDiagram` has settled the diagram,
-and save the result as `<diagram>.dom.json`. dyad-ui-shot has no option for
-this yet; the calibration used a two-line local patch after its capture step.
+make a dump, supply a headless browser session of Dyad Studio (not included
+in this repo). Once the diagram is fully rendered, evaluate the function in
+`studio_dom_dump.js` in that page and save the result as `<diagram>.dom.json`.
+For Puppeteer, given your Studio `page` and the file's text as `src`, use
+`` JSON.stringify(await page.evaluate(`(${src})()`)) ``.
+Pass the directory of these saved dumps as `--dom` below.
 
 ```sh
 python3 tools/layout-report/studio_geometry.py --dom DUMPS --svg OUT/cache --lib HL20Demo
@@ -295,9 +297,11 @@ tests compare with.
 node tools/layout-report/inter_metrics.mjs CHROME inter-latin-wght-normal.woff2 > tools/layout-report/inter_metrics.json
 ```
 
-where `CHROME` is a Chrome or chrome-headless-shell binary (dyad-ui-shot
-downloads one) and the font is in Studio's VSIX under
-`extension/out/fonts/`. It needs `puppeteer-core`.
+where `CHROME` is a user-supplied Chrome or chrome-headless-shell binary and
+the font is in Studio's VSIX under `extension/out/fonts/`. Install
+`puppeteer-core` locally, or set `PUPPETEER_CORE_PATH` to the absolute path
+of your own `puppeteer-core` package directory (for example,
+`/path/to/node_modules/puppeteer-core`).
 
 ## How the dyad-layout scoring works
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check layout-report's model of Studio's drawing against what Dyad Studio actually drew.
 
-Reads DOM dumps of Studio's diagram view (studio_dom_dump.js, run in dyad-ui-shot's page) and the
+Reads DOM dumps of Studio's diagram view (studio_dom_dump.js, run in a user-supplied browser page) and the
 `dyad render` SVGs of the same diagrams, and reports where layout_report.parse_svg's geometry (icon
 bodies and connector glyphs, and the full box of every label) differs from Studio's by more than
 --tol units (labels: --label-tol at each edge):
