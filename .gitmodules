@@ -64,3 +64,6 @@
 [submodule "energy/GasTurbineEngineComponents"]
 	path = energy/GasTurbineEngineComponents
 	url = https://github.com/DyadLang/GasTurbineEngineComponents.git
+[submodule "electrification/InverterMotorDriveDemo"]
+	path = electrification/InverterMotorDriveDemo
+	url = https://github.com/DyadLang/InverterMotorDriveDemo.git
