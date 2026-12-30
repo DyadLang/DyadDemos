@@ -68,6 +68,7 @@ To change a demo, open a pull request in that demo's repository.
 |---|---|---|
 | <img src="https://raw.githubusercontent.com/DyadLang/MotorTemperatureSciML/main/assets/icon.svg" width="48"/> | [**MotorTemperatureSciML**](https://github.com/DyadLang/MotorTemperatureSciML) | A Thermal Neural Network estimating four motor temperatures on the public Paderborn dataset: neural networks inside a lumped-parameter thermal ODE, trained with stochastic mini-batch multiple shooting and validated free-running against the PyTorch reference. |
 | <img src="https://raw.githubusercontent.com/DyadLang/LinearActuatorSystem/main/assets/icon.svg" width="48"/> | [**LinearActuatorSystem**](https://github.com/DyadLang/LinearActuatorSystem) | A 24 V DC motor drives a lead screw that pushes a carriage back and forth, held at speed by a cascaded speed and current controller with Hall-sensor feedback. |
+| <img src="https://raw.githubusercontent.com/DyadLang/InverterMotorDriveDemo/main/assets/icon.svg" width="48"/> | [**InverterMotorDriveDemo**](https://github.com/DyadLang/InverterMotorDriveDemo) | An inverter motor drive at 10 kW, 32 N·m and 3000 rpm: switching frequency and power device (IGBT or SiC MOSFET) traded against torque ripple, inverter loss and control margin. The SiC MOSFET at 16 kHz meets all three example limits. |
 
 ## Energy
 
